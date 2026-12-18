@@ -18,6 +18,7 @@ A Presentation Template for XeLaTeX
   - [6.1. Header](#61-header)
   - [6.2. Footer](#62-footer)
   - [6.3. Changing the layout](#63-changing-the-layout)
+  - [6.4. The vertical budget](#64-the-vertical-budget)
 - [7. Colors](#7-colors)
 
 # 3. Repository Structure
@@ -133,6 +134,33 @@ The `frametitle` template sits under the `% Frametitle` banner in the same file.
 sets the padding on all four sides at once. It therefore sets the height of the blue band and
 the indent of the title together. `leftskip` adds to the left side alone, so use it to set the
 indent without a change to the height.
+
+`sep` and `leftskip` must always sum to 0.3cm, which is 8.5358pt. That is the left indent the stock beamer template uses, and the two keys share the job of producing it.
+
+## 6.4. The vertical budget
+
+A slide is 96mm tall, which is 273.14662pt. It divides as follows, and the first and last rows are fixed by the header and footer templates:
+
+| Zone | pt | % of slide |
+| --- | --- | --- |
+| Navigation bar, `\headheight` | 15.179 | 5.56% |
+| Frame title band | 18.380 | 6.73% |
+| Content | 226.695 | 82.99% |
+| Footer and progress bar, `\footheight` | 12.893 | 4.72% |
+
+The frame title band and the content together are `\textheight`, 245.07466pt. The band takes 7.5% of that and the content takes 92.5%.
+
+The band height is the strut plus twice `sep`. The strut is 18.0pt, which is the leading at the 14.4pt frame title size, and `sep` is 0.19pt. To resize the band, change `sep` and move `leftskip` by the same amount in the opposite direction, so that the pair still sums to 0.3cm.
+
+`sep` of 0.19pt reads as no padding, but the strut is not tight on the glyphs. Helvetica at 14.4pt rises 9.9935pt above the baseline and drops 3.08171pt below it, inside a strut of 12.6pt and 5.4pt. The real clearance is 2.80pt above the capitals and 2.51pt below the descenders.
+
+Below about 18.0pt the padding runs out and the type itself has to shrink. Set the frame title size for that:
+
+```tex
+\setbeamerfont{frametitle}{size=\fontsize{12}{15}\selectfont}
+```
+
+A frame subtitle adds a second strutted line of 12.0pt, which takes the band to 30.38pt and 12.4% of `\textheight`. No frame in the demo deck uses one.
 
 # 7. Colors
 

@@ -374,8 +374,17 @@ pdfproducer={}
   \advance\@tempdima by\beamer@rightmargin%
   % sep pads all four sides, so it alone cannot set the vertical and the horizontal
   % padding apart. sep gives the vertical padding, and leftskip tops the left side back
-  % up to the 0.3cm the stock template uses.
-  \begin{beamercolorbox}[sep=0.15cm,leftskip=0.15cm,wd=\the\@tempdima,%
+  % up to the 0.3cm the stock template uses, so the two must always sum to 0.3cm.
+  %
+  % The band height is the strut, 18.0pt at the 14.4pt frametitle size, plus 2*sep. The
+  % target is 7.5% of \textheight, which is 245.07466pt, so 18.3806pt. That leaves
+  % sep = 0.19pt. The padding carries the whole reduction and the type is untouched.
+  %
+  % It looks like no padding, and the number is small, but the strut is not tight on the
+  % glyphs. Helvetica at 14.4pt rises 9.9935pt above the baseline and drops 3.08171pt below
+  % it, inside a strut of 12.6pt and 5.4pt. The real gap is 2.80pt above the capitals and
+  % 2.51pt below the descenders. The band keeps the same 0.29pt top bias it had at 0.15cm.
+  \begin{beamercolorbox}[sep=0.19pt,leftskip=8.35pt,wd=\the\@tempdima,%
                          colsep=-4bp,rounded=false,shadow=false]{frametitle}%
     \usebeamerfont{frametitle}%
     \strut\insertframetitle\strut\par%

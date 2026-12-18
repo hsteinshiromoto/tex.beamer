@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Cut the frame title band to 7.5% of the text area
+
+The band was 26.535pt, which is 10.8% of `\textheight`. It is now 18.38pt, which is 7.4999%. Content rose from 218.54pt to 226.69pt.
+
+The band is a strut of 18.0pt plus twice `sep`. The padding alone held 8.536pt, which is more than the 8.155pt the target needed, so the whole cut fitted inside `sep` and the frame title type did not move. `leftskip` rose by the same amount, because the two must sum to the 0.3cm left indent. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-12-18 — Put the navigation bar on the body typeface
 
 The top bar now uses Helvetica, by asking for `family=\sffamily` rather than naming a font, so it follows whatever `\setsansfont` resolved. The footer and the footnotes stay on Jost\*.

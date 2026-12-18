@@ -18,6 +18,7 @@ A Presentation Template for XeLaTeX
   - [6.1. Header](#61-header)
   - [6.2. Footer](#62-footer)
   - [6.3. Changing the layout](#63-changing-the-layout)
+- [7. Colors](#7-colors)
 
 # 3. Repository Structure
 
@@ -88,7 +89,7 @@ To change either typeface, edit the font block near the top of `src/conf/setting
 ## 6.1. Header
 
 A dark bar runs across the top of every slide. It shows the name of each section. The current
-section is white and the other sections are grey.
+section is light and the other sections are dim.
 
 Under each section name sits one bullet per slide of that section. The bullet of the current
 slide is filled. The bullets together show the position of the slide in the whole deck.
@@ -115,10 +116,7 @@ band gives each item one third of the slide width.
 
 ## 6.3. Changing the layout
 
-The `headline` and `footline` templates sit under the `% Headline` and `% Footline` banners
-in `src/conf/settings.tex`. The colors use the Material palette, which the same file defines.
-`ggrey900` paints both bars. `gblue500` fills the progress bar and `ggrey700` paints its
-track.
+The `headline` and `footline` templates sit under the `% Headline` and `% Footline` banners in `src/conf/settings.tex`. The colors use the Tokyo Night palette, which the same file defines. `tnbgdark` paints both bars. `tnblue` fills the progress bar and `tnfggutter` paints its track.
 
 The header bar centers its contents with the `ht` and `dp` keys of its `beamercolorbox`. Their
 sum sets the height of the bar. Change one and change the other by the same amount, or the
@@ -128,3 +126,55 @@ The `frametitle` template sits under the `% Frametitle` banner in the same file.
 sets the padding on all four sides at once. It therefore sets the height of the blue band and
 the indent of the title together. `leftskip` adds to the left side alone, so use it to set the
 indent without a change to the height.
+
+# 7. Colors
+
+The deck uses the Tokyo Night palette, Storm variant. The slides are dark. `src/conf/settings.tex` defines every color under the `% Tokyo Night (Storm) palette` banner, with a `tn` prefix on each name. The values come verbatim from `lua/tokyonight/colors/storm.lua` in [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim).
+
+Three commands set the surface, and every other color reads against them:
+
+```tex
+\setbeamercolor{background canvas}{bg=tnbg}
+\setbeamercolor{normal text}{fg=tnfg,bg=tnbg}
+\setbeamercolor{structure}{fg=tnblue}
+```
+
+| Role | Color | Value |
+| --- | --- | --- |
+| Slide background | `tnbg` | `#24283B` |
+| Header and footer bands | `tnbgdark` | `#1F2335` |
+| Box background | `tnbghighlight` | `#292E42` |
+| Body text | `tnfg` | `#C0CAF5` |
+| Secondary text | `tnfgdark` | `#A9B1D6` |
+| Accent, frame title band, bullets | `tnblue` | `#7AA2F7` |
+| Dim text in the header | `tndarkfive` | `#737AA2` |
+| Current slide number | `tncyan` | `#7DCFFF` |
+| Progress bar track | `tnfggutter` | `#3B4261` |
+| `\alert` and alert blocks | `tnred` | `#F7768E` |
+| Example blocks | `tngreen` | `#9ECE6A` |
+
+The accents are pastels. They are built to carry text on a dark ground, not to carry white text on themselves. White on `tnblue` reaches 2.52:1, which fails WCAG AA. The frame title band, the section title page and the enumerate markers therefore put `tnbg` on `tnblue`, which reaches 5.78:1. Keep that rule when you add a colored band of your own.
+
+Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. The stock `example text` is `green!50!black`, which reaches 2.84:1 on `tnbg`. `src/conf/settings.tex` therefore repoints both:
+
+```tex
+\setbeamercolor{alerted text}{fg=tnred}
+\setbeamercolor{example text}{fg=tngreen}
+```
+
+`block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on the blue band.
+
+To switch to the Night variant, change three values and leave the rest alone, because `night.lua` only overrides these:
+
+```tex
+\definecolor{tnbg}{HTML}{1A1B26}
+\definecolor{tnbgdark}{HTML}{16161E}
+\definecolor{tnbgdarkone}{HTML}{0C0E14}
+```
+
+The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles.
+
+Two things do not follow the palette, because they are content and not theme:
+
+- `src/imgs/logo.eps` is black line art. It is near invisible on the dark slide. Replace it with a light version of your own logo.
+- The post-it block and the white block keep their light backgrounds on purpose. Both set `coltext=tnbg` in `src/conf/environments.tex` so their text stays readable.

@@ -6,19 +6,22 @@
 \usepackage{thmtools}
 
 % ---
-% Block environments												
+% Block environments
 %	---
 
 % Postit like blocks
-\newcommand*\postitblock{enhanced,colback=postitcolor,
+% These two blocks stay light on purpose, so each one sets its own dark body text. The
+% slide behind them is now dark, and the inherited text colour would be invisible on them.
+\newcommand*\postitblock{enhanced,colback=postitcolor,coltext=tnbg,
 boxrule=0.4pt,sharp corners,
 colframe=postitcolor,fonttitle=\bfseries}
 
-\newcommand*\whiteblock{enhanced,colback=white,
+\newcommand*\whiteblock{enhanced,colback=white,coltext=tnbg,
 boxrule=0.4pt,sharp corners,
 colframe=ggrey300,fonttitle=\bfseries}
 
 % Standard block
-\tcbset{enhanced,colback=gblue50,
+% coltitle is set because the title bar is filled with colframe, and tnblue needs dark text.
+\tcbset{enhanced,colback=tnbghighlight,coltext=tnfg,
 boxrule=0.4pt,sharp corners,
-colframe=gblue700,fonttitle=\bfseries}
+colframe=tnblue,coltitle=tnbg,fonttitle=\bfseries}

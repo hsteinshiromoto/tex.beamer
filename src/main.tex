@@ -24,7 +24,7 @@
 \newcounter{contribution}
 
 % put color to \boxed math command
-\newcommand*{\boxcolor}{orange}
+\newcommand*{\boxcolor}{tnorange}
 \makeatletter
 \renewcommand{\boxed}[1]{\textcolor{\boxcolor}{%
 \tikz[baseline={([yshift=-1ex]current bounding box.center)}] \node [rectangle, minimum width=1ex,rounded corners,draw] {\normalcolor\m@th$\displaystyle#1$};}}
@@ -52,7 +52,7 @@
 \else
  \sectitlepagefalse
 \fi
- 
+
 
 % ---
 % Load Settings from other files: Different if running on vs code or not
@@ -81,37 +81,37 @@
 
 \setbeamertemplate{title page}{%
 \begin{tikzpicture}[remember picture,overlay]
-\fill[gblue700]
+\fill[tnblue]
   ([yshift=0pt]current page.west) rectangle ([yshift=-\headheight] current page.north east);
-\node[anchor=east] 
+\node[anchor=east]
   at ([yshift=85pt]current page.south east) (author)
   {\parbox[t]{\paperwidth}{\centering%
-    \usebeamerfont{author}\textcolor{gblue700}{%
+    \usebeamerfont{author}\textcolor{tnblue}{%
     \textpdfrender{
     TextRenderingMode=FillStroke,
-    FillColor=gblue700,
+    FillColor=tnblue,
     LineWidth=.1ex,
     }{\insertauthor}}}};
-%\node[anchor=south east] 
+%\node[anchor=south east]
 %  at ([yshift=0pt]current page.south east) (institute)
 %  {\parbox[t]{.78\paperwidth}{\raggedleft%
 %    \usebeamerfont{institute}\textcolor{black}{\insertinstitute}}};
-\node[anchor=south] 
+\node[anchor=south]
   at ([yshift=0pt]current page.south) (logo)
   {\parbox[t]{\paperwidth}{\centering%
     \usebeamercolor[fg]{titlegraphic}\inserttitlegraphic}};
 \node[anchor=center]
   at ([yshift=50pt,xshift=0pt]current page.center) (title)
   {\parbox[t]{\textwidth}{\centering%
- \usebeamerfont{author}\textcolor{white}{%
+ \usebeamerfont{author}\textcolor{tnbg}{%
     \textpdfrender{
     TextRenderingMode=FillStroke,
-    FillColor=white,
+    FillColor=tnbg,
     LineWidth=.1ex,
     }{\inserttitle}}}};
 \node[anchor=east]
   at ([yshift=-60pt,xshift=-20pt]current page.east) (subtitle)
-  {\parbox[t]{.6\paperwidth}{\raggedleft\usebeamerfont{subtitle}\textcolor{black}{\insertsubtitle}}};
+  {\parbox[t]{.6\paperwidth}{\raggedleft\usebeamerfont{subtitle}\textcolor{tnfgdark}{\insertsubtitle}}};
 \end{tikzpicture}
 }
 
@@ -138,11 +138,11 @@
 % displaystyle so that we don't get small fractions.
 
 \everymath{\displaystyle}
-	
+
 	{
 	%Highlight section in navigation bar
 	\setbeamertemplate{section in head/foot shaded}[default][100]
-	\setbeamercolor{upper separation line head}{bg=gblue700}
+	\setbeamercolor{upper separation line head}{bg=tnblue}
 	% Highlight dots
 	\setbeamertemplate{mini frame in other subsection}[default][100]
 	% Highlight and fill dots
@@ -152,20 +152,20 @@
 %        \pgfusepath{fill,stroke}%
 %    \end{pgfpicture}%
 %    }%
-	
+
 		\frame{
-			\maketitle	
-		}	
+			\maketitle
+		}
 
 		\frame[t]{
 		\frametitle{Presentation Contents}
-			\tableofcontents	
+			\tableofcontents
 		}
 
 	}
-	
-	\section[Text, items, equations, and figures]{Tests with text, items, equations, and figures}	
-	\subsection[First subsection]{Text and Equations}	
+
+	\section[Text, items, equations, and figures]{Tests with text, items, equations, and figures}
+	\subsection[First subsection]{Text and Equations}
 	\frame[c]{
 		\frametitle{The first frame: text}
 		\begin{adjustwidth}{-2em}{-2em}
@@ -184,24 +184,24 @@
 	\frame[c]{
 		\frametitle{The second frame: items}
 		\begin{adjustwidth}{-2em}{-2em}
-		\blindlist{itemize}[3]	
+		\blindlist{itemize}[3]
 		\end{adjustwidth}
 	}
 
 	\frame[c]{
 		\frametitle{The third frame: numbered items}
 		\begin{adjustwidth}{-2em}{-2em}
-		\blindlist{enumerate}[5]	
+		\blindlist{enumerate}[5]
 		\end{adjustwidth}
 	}
-	
+
 	\frame[c]{
 		\frametitle{The fourth frame: description list}
 		\begin{adjustwidth}{-2em}{-2em}
-		\blindlist{description}[2]	
+		\blindlist{description}[2]
 		\end{adjustwidth}
 	}
-	
+
 	\subsection{Figure}
 	\frame[c]{
 		\frametitle{The Second Frame: a figure}
@@ -216,7 +216,7 @@
 	\subsection{Box without shadows}
 	\frame[c]{
 		\frametitle{Without shadows}
-		
+
 		\begin{tcolorbox}[title=A test]
 			This is an equation
 			\begin{equation*}
@@ -227,9 +227,9 @@
 			This is a tcolorbox.
 		\end{tcolorbox}\par\bigskip
 }
-	
+
 	\subsection{Midday Shadows}
-	
+
 	\frame[c]{
 	\frametitle{Small boxes with midday, and lifted shadows}
 
@@ -240,10 +240,10 @@
 			Test.
 		\end{tcolorbox}
 	}
-	
+
 	\section{Theorem-like environments}
 	\subsection{Theorem environments}
-	\frame[c]{	
+	\frame[c]{
 		\frametitle{A Title}
 		\begin{tcolorbox}[title=Theorem]
 			Test
@@ -251,19 +251,19 @@
 	}
 
 	\subsection{Definition environments}
-	\frame[c]{	
+	\frame[c]{
 		\frametitle{A Title}
 		\begin{tcolorbox}[title=Definiton]
 			Test
 		\end{tcolorbox}
 	}
-	
+
 	\subsection{Example environments}
-	\frame[c]{	
+	\frame[c]{
 		\frametitle{A Title}
 		\begin{tcolorbox}[title=Example]
 			Test
 		\end{tcolorbox}
 	}
-		
+
 \end{document}

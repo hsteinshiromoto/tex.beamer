@@ -17,7 +17,7 @@
 \usepackage[small,euler-digits,euler-hat-accent]{eulervm}
 
 \usepackage{mathspec}
-		
+
 \usepackage{fontspec}
 	\defaultfontfeatures{Mapping=tex-text,Ligatures={TeX,Common},
                        Scale=MatchUppercase,Color=textcolor}
@@ -80,10 +80,10 @@ bibencoding=utf8]{biblatex}
 \IfFileExists{./Library.bib}{
 
  \addbibresource{./Library}
- 
+
 }{
 
-  \addbibresource[location=remote]{https://gitlab.com/hsteinshiromoto/bibliography/raw/master/Library.bib}  
+  \addbibresource[location=remote]{https://gitlab.com/hsteinshiromoto/bibliography/raw/master/Library.bib}
 
 }
 
@@ -170,6 +170,63 @@ bibencoding=utf8]{biblatex}
 % Postit color
 \definecolor{postitcolor}{HTML}{FCF0AD}
 
+% ---
+% Tokyo Night (Storm) palette
+% ---
+% The values come verbatim from folke/tokyonight.nvim, lua/tokyonight/colors/storm.lua.
+% storm.lua holds the whole palette. night.lua only overrides bg, bg_dark and bg_dark1.
+% The Material colours above stay defined, so that a deck written against an older version
+% of this template still compiles.
+
+% Surfaces
+\definecolor{tnbg}{HTML}{24283B}
+\definecolor{tnbgdark}{HTML}{1F2335}
+\definecolor{tnbgdarkone}{HTML}{1B1E2D}
+\definecolor{tnbghighlight}{HTML}{292E42}
+
+% Text
+\definecolor{tnfg}{HTML}{C0CAF5}
+\definecolor{tnfgdark}{HTML}{A9B1D6}
+\definecolor{tnfggutter}{HTML}{3B4261}
+\definecolor{tncomment}{HTML}{565F89}
+\definecolor{tndarkthree}{HTML}{545C7E}
+\definecolor{tndarkfive}{HTML}{737AA2}
+\definecolor{tnterminalblack}{HTML}{414868}
+
+% Accents
+\definecolor{tnblue}{HTML}{7AA2F7}
+\definecolor{tnbluezero}{HTML}{3D59A1}
+\definecolor{tnblueone}{HTML}{2AC3DE}
+\definecolor{tnbluetwo}{HTML}{0DB9D7}
+\definecolor{tnbluefive}{HTML}{89DDFF}
+\definecolor{tnbluesix}{HTML}{B4F9F8}
+\definecolor{tnblueseven}{HTML}{394B70}
+\definecolor{tncyan}{HTML}{7DCFFF}
+\definecolor{tngreen}{HTML}{9ECE6A}
+\definecolor{tngreenone}{HTML}{73DACA}
+\definecolor{tngreentwo}{HTML}{41A6B5}
+\definecolor{tnteal}{HTML}{1ABC9C}
+\definecolor{tnmagenta}{HTML}{BB9AF7}
+\definecolor{tnmagentatwo}{HTML}{FF007C}
+\definecolor{tnpurple}{HTML}{9D7CD8}
+\definecolor{tnorange}{HTML}{FF9E64}
+\definecolor{tnyellow}{HTML}{E0AF68}
+\definecolor{tnred}{HTML}{F7768E}
+\definecolor{tnredone}{HTML}{DB4B4B}
+
+% The slide surface. Every colour further down reads against tnbg, so these come first.
+\setbeamercolor{background canvas}{bg=tnbg}
+\setbeamercolor{normal text}{fg=tnfg,bg=tnbg}
+\setbeamercolor{structure}{fg=tnblue}
+
+% Beamer ships alerted text as red and example text as green!50!black. Both were chosen for a
+% white slide. On tnbg, green!50!black falls to 2.84:1, so \alert and an exampleblock need
+% palette colours of their own. tnred reaches 5.51:1 and tngreen reaches 7.97:1.
+% block title alerted and block title example inherit these two, and no block title here
+% carries a filled bg, so neither can land on the blue band.
+\setbeamercolor{alerted text}{fg=tnred}
+\setbeamercolor{example text}{fg=tngreen}
+
 % Todo: Review the need of graph the packages below
 \usepackage{pdfrender}
 \usepackage[beamer]{hf-tikz}
@@ -179,7 +236,7 @@ bibencoding=utf8]{biblatex}
 
 \usepackage{multimedia,animate, colortbl}
 
-\usepackage{tcolorbox} 
+\usepackage{tcolorbox}
 \tcbuselibrary{skins,theorems}
 \usepackage{varwidth} % To change blocks width
 
@@ -203,7 +260,7 @@ bibencoding=utf8]{biblatex}
 
 \usepackage{verbatim}
 % ---
-% Water mark 
+% Water mark
 % ---
 
 % Todo: review the need of the commented code below
@@ -248,8 +305,8 @@ bibencoding=utf8]{biblatex}
 \hypersetup{
 colorlinks=true, linktocpage=true, pdfstartpage=1, pdfstartview=FitV,
 % Uncomment the line below if you want to have black links (e.g. for printing black and white)
-colorlinks=false, linktocpage=false, pdfborder={0 0 0}, 
-pdfstartpage=1, pdfstartview=FitV, 
+colorlinks=false, linktocpage=false, pdfborder={0 0 0},
+pdfstartpage=1, pdfstartview=FitV,
 pdftitle={Presentation},
 pdfauthor={Humberto STEIN SHIROMOTO},
 pdfsubject={},
@@ -259,27 +316,32 @@ pdfproducer={}
 }
 
 % Todo: Review this beamer color commands... maybe move to other parts?
-\setbeamercolor{bibliography entry author}{fg=ggreentext}
-\setbeamercolor{bibliography entry title}{fg=black}
-\setbeamercolor{bibliography entry location}{fg=gredtext}
-\setbeamercolor{bibliography entry Publisher}{fg=gredtext}
-\setbeamercolor{bibliography entry note}{fg=black}
-\setbeamercolor{bibliography item}{fg=gblue700}
+% ggreentext was never defined in this repository, so a bibliography entry could not be
+% typeset. It now points at the Tokyo Night green.
+\setbeamercolor{bibliography entry author}{fg=tngreen}
+\setbeamercolor{bibliography entry title}{fg=tnfg}
+\setbeamercolor{bibliography entry location}{fg=tnred}
+\setbeamercolor{bibliography entry Publisher}{fg=tnred}
+\setbeamercolor{bibliography entry note}{fg=tnfg}
+\setbeamercolor{bibliography item}{fg=tnblue}
 
 % ---
 % Itemize and enumerate style
 % ---
 \setbeamertemplate{itemize item}[square]
-\setbeamercolor{itemize item}{fg=gblue700}
+\setbeamercolor{itemize item}{fg=tnblue}
 
  % if you want a circle
 \setbeamertemplate{itemize subitem}[circle]
-\setbeamercolor{itemize subitem}{fg=gblue700}
+\setbeamercolor{itemize subitem}{fg=tnblue}
 
 \setbeamertemplate{enumerate item}[square]
-\setbeamercolor{enumerate item}{fg=gblue700,bg=gblue700}
+\setbeamercolor{enumerate item}{fg=tnblue,bg=tnblue}
+% The [square] marker fills its box with "item projected", so the digit inside it needs the
+% dark surface colour. Without this it stays white and almost disappears on tnblue.
+\setbeamercolor{item projected}{fg=tnbg,bg=tnblue}
 
-\setbeamercolor{local structure}{fg=gblue700}
+\setbeamercolor{local structure}{fg=tnblue}
 
 % Removes shadow from title page box
 \setbeamertemplate{title page}[default][colsep=-4bp,rounded=true]
@@ -313,22 +375,26 @@ pdfproducer={}
 }
 \makeatother
 
-\setbeamercolor{frametitle}{fg=white,bg=gblue700}
+% tnblue is a pastel made for text on a dark ground. White on it reaches only 2.52:1, while
+% the dark surface colour on it reaches 5.78:1, so the band carries dark text.
+\setbeamercolor{frametitle}{fg=tnbg,bg=tnblue}
 
 % ---
 % Headline
 % ---
 % Flat bar: \insertnavigation draws the section names together with the mini frames
 % that show how far into the deck the current slide sits.
-\setbeamercolor{section in head/foot}{fg=white,bg=ggrey900}
-\setbeamercolor{mini frame}{fg=ggrey500,bg=ggrey900}
+\setbeamercolor{section in head/foot}{fg=tnfg,bg=tnbgdark}
+% tncomment is the palette's dimmest text colour and reaches only 2.51:1 on tnbgdark, which is
+% too low for the \tiny header. tndarkfive reaches 3.73:1 and still reads as the dim state.
+\setbeamercolor{mini frame}{fg=tndarkfive,bg=tnbgdark}
 \setbeamerfont{section in head/foot}{family=\headerfont,size=\tiny}
 \setbeamersize{mini frame size=1.6mm}
 
 % \allcaps is the letterspaced uppercase helper defined in conf/commands.tex
 \setbeamertemplate{section in head/foot}{\allcaps{\insertsectionhead}}
 \setbeamertemplate{section in head/foot shaded}{%
-  \color{ggrey500}\allcaps{\insertsectionhead}}
+  \color{tndarkfive}\allcaps{\insertsectionhead}}
 
 \setbeamertemplate{headline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=2.3ex,dp=2.7ex]{section in head/foot}%
@@ -339,7 +405,7 @@ pdfproducer={}
 % ---
 % Footline
 % ---
-\setbeamercolor{footline}{fg=ggrey400,bg=ggrey900}
+\setbeamercolor{footline}{fg=tnfgdark,bg=tnbgdark}
 \setbeamerfont{footline}{family=\headerfont,size=\tiny}
 
 % Deck position, drawn as the top edge of the footline band. Guarded because
@@ -347,12 +413,12 @@ pdfproducer={}
 % exceed it on the first pass.
 \newcommand{\beamerprogressbar}{%
   \ifnum\insertframenumber<\inserttotalframenumber
-    \textcolor{gblue500}{%
+    \textcolor{tnblue}{%
       \rule{\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{1.6pt}}%
-    \textcolor{ggrey700}{%
+    \textcolor{tnfggutter}{%
       \rule{\dimexpr\paperwidth-\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{1.6pt}}%
   \else
-    \textcolor{gblue500}{\rule{\paperwidth}{1.6pt}}%
+    \textcolor{tnblue}{\rule{\paperwidth}{1.6pt}}%
   \fi
 }
 
@@ -381,7 +447,7 @@ pdfproducer={}
     \usebeamerfont{footline}\insertshorttitle
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.4ex,dp=1.6ex,right]{footline}%
-    \usebeamerfont{footline}\textcolor{gblue300}{\insertframenumber}\,/\,\inserttotalframenumber\hspace*{1.5em}
+    \usebeamerfont{footline}\textcolor{tncyan}{\insertframenumber}\,/\,\inserttotalframenumber\hspace*{1.5em}
   \end{beamercolorbox}%
   }%
   }%
@@ -398,18 +464,18 @@ pdfproducer={}
 \ifsectitlepage
   \AtBeginSection[]{%
       {
-      \setbeamercolor{upper separation line head}{bg=gblue700}
+      \setbeamercolor{upper separation line head}{bg=tnblue}
       \begin{frame}
       \begin{tikzpicture}[remember picture,overlay]
-      \fill[gblue700]
+      \fill[tnblue]
           ([yshift=0pt]current page.west) rectangle ([yshift=-\headheight] current page.north east);
       \node[anchor=center]
-          at ([yshift=10pt,xshift=0pt]current page.center) 
+          at ([yshift=10pt,xshift=0pt]current page.center)
           {\parbox[t]{\textwidth}{\centering%
-              \usebeamerfont{author}\textcolor{white}{%
+              \usebeamerfont{author}\textcolor{tnbg}{%
                       \textpdfrender{
                           TextRenderingMode=FillStroke,
-                          FillColor=white,
+                          FillColor=tnbg,
                           LineWidth=.1ex,
                       }{\insertsection}}}};
       \end{tikzpicture}
@@ -433,6 +499,6 @@ pdfproducer={}
 % 		%\frametitle{Overview}
 % 		\tableofcontents[currentsection,hideallsubsections,subsubsectionstyle=hide]
 % 	\end{frame}
-% 	\addtocounter{framenumber}{-1} 
+% 	\addtocounter{framenumber}{-1}
 % }
 

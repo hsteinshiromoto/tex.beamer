@@ -2,6 +2,14 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Move the palette to Tokyo Night (Storm)
+
+The deck is now dark. The palette comes verbatim from `folke/tokyonight.nvim`, file `storm.lua`, and lives in `src/conf/settings.tex` with a `tn` prefix on each name. The Material colors stay defined, so an older deck still compiles.
+
+Tokyo Night accents are pastels for text on a dark ground. White on `tnblue` reaches 2.52:1, so the frame title band, the title page, the section page and the enumerate markers all carry dark text on the accent instead, at 5.78:1.
+
+A probe deck was needed, because the demo deck exercises no `\alert` and no `block` environment. It found beamer still holding its stock `example text` of `green!50!black`, which reaches 2.84:1 on the new background. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-09-23 — Center the frame title in its band
 
 The stock `frametitle` template only cancels its bottom padding when the caller passes no

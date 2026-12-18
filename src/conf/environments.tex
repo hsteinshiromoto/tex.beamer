@@ -10,18 +10,32 @@
 %	---
 
 % Postit like blocks
-% These two blocks stay light on purpose, so each one sets its own dark body text. The
-% slide behind them is now dark, and the inherited text colour would be invisible on them.
-\newcommand*\postitblock{enhanced,colback=postitcolor,coltext=tnbg,
+% These two blocks carry their own paper colour rather than the slide's, so each one sets its
+% own body text. tnbg is the slide surface and is now light, so it would be invisible here.
+% tnfg reaches 5.07:1 on the postit yellow and 5.85:1 on white, both above the 4.52:1 that
+% the same colour carries on the slide.
+% Both frames also had to move. On the old black slide a white box and a yellow box were
+% their own edge: white against black reached 21.0:1 and ggrey300 reached 15.91:1. Against
+% tnbg those fall to 1.29:1 and 1.02:1, so the box lost its outline and ran into the slide.
+% A frame needs 3:1 to be seen. tnyellow reaches 3.75:1 and tnfgdark reaches 3.57:1, and each
+% is the dark relative of the paper it edges, so neither box depends on a shadow key at the
+% call site to show where it ends.
+\newcommand*\postitblock{enhanced,colback=postitcolor,coltext=tnfg,
 boxrule=0.4pt,sharp corners,
-colframe=postitcolor,fonttitle=\bfseries}
+colframe=tnyellow,fonttitle=\bfseries}
 
-\newcommand*\whiteblock{enhanced,colback=white,coltext=tnbg,
+\newcommand*\whiteblock{enhanced,colback=white,coltext=tnfg,
 boxrule=0.4pt,sharp corners,
-colframe=ggrey300,fonttitle=\bfseries}
+colframe=tnfgdark,fonttitle=\bfseries}
 
 % Standard block
-% coltitle is set because the title bar is filled with colframe, and tnblue needs dark text.
-\tcbset{enhanced,colback=tnbghighlight,coltext=tnfg,
+% The box is filled with tnbg, the slide surface. tnbghighlight is Day's highlight surface and
+% is darker than the slide, so filling with it would drop the body text from 4.52:1 to 3.52:1
+% and make a box harder to read than the slide around it. The frame alone marks the box out.
+%
+% colframe is tnfg, which is what the frame title band and the section page are filled with,
+% so a box reads as part of the same family. coltitle is set because the title bar is filled
+% with colframe, and the surface colour on tnfg reaches 4.52:1.
+\tcbset{enhanced,colback=tnbg,coltext=tnfg,
 boxrule=0.4pt,sharp corners,
-colframe=tnblue,coltitle=tnbg,fonttitle=\bfseries}
+colframe=tnfg,coltitle=tnbg,fonttitle=\bfseries}

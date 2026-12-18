@@ -171,72 +171,100 @@ bibencoding=utf8]{biblatex}
 \definecolor{postitcolor}{HTML}{FCF0AD}
 
 % ---
-% Tokyo Night (Black) palette
+% Tokyo Night (Day) palette
 % ---
-% The accents and the text colours come verbatim from folke/tokyonight.nvim,
-% lua/tokyonight/colors/storm.lua. That file holds the whole shared palette, and every
-% official style reuses it: day.lua, moon.lua, night.lua and storm.lua differ only in their
-% surface colours. The styles are resolved from the file names in lua/tokyonight/colors/, so
-% those four are the complete set and there is no official black style.
+% Every value below was read out of the installed folke/tokyonight.nvim, at commit cdc07ac of
+% 2026-03-24, rather than copied from a page about the theme. The palette is the table that
+% lua/tokyonight/colors/day.lua returns, printed key by key with `nvim -l`.
 %
-% The black surfaces below follow the community OLED variants instead, which agree with each
-% other: Tokyo Night Blackout, Tokyo Night Void and tokyonight-oled all keep the palette and
-% force the main surface to pure black. Blackout keeps its sidebar at the Night bg_dark of
-% 16161E, and the bands here do the same.
+% Day is not a surface swap, which is what the earlier note in this place claimed. day.lua
+% takes the Night palette and sends every entry through Util.invert. That function flips the
+% HSLuv lightness of each colour, and where the result is still under 40 it lifts it 30% of
+% the way to 100. day.lua itself then recomputes bg_dark and bg_dark1 as blends on top of
+% that. So the text colours and the accents of Day all differ from Storm and from Night, and
+% no four-value swap reaches it.
+%
+% Day is one of the four official styles. init.lua resolves a style by name from the files
+% beside it in lua/tokyonight/colors/, which are day, moon, night and storm. The black
+% surfaces that used to sit here came from the community OLED variants, which are not
+% official.
+%
+% Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the
+% black surfaces this replaced reached 13.01:1, and its band surface sits only 1.13:1 from
+% the slide. Every ratio quoted further down was recomputed against these values. Where no Day
+% colour reaches 4.5:1 for the role, the comment says so instead of hiding it.
 %
 % The Material colours above stay defined, so that a deck written against an older version
 % of this template still compiles.
 
-% Surfaces. These four are the whole difference between the variants. Swap them for
-% 24283B / 1F2335 / 1B1E2D / 292E42 to get Storm, or 1A1B26 / 16161E / 0C0E14 / 292E42 for
-% Night. Nothing below this block needs to change.
-\definecolor{tnbg}{HTML}{000000}
-\definecolor{tnbgdark}{HTML}{16161E}
-\definecolor{tnbgdarkone}{HTML}{0C0E14}
-\definecolor{tnbghighlight}{HTML}{292E42}
+% Surfaces. In Day the band surfaces are darker than the slide, which is the dark styles
+% inverted, so a band still reads as deeper than the canvas. To move to another style, take
+% the whole block below from that style's own table: the surfaces alone are not enough.
+\definecolor{tnbg}{HTML}{E1E2E7}
+\definecolor{tnbgdark}{HTML}{D0D5E3}
+\definecolor{tnbgdarkone}{HTML}{C1C9DF}
+\definecolor{tnbghighlight}{HTML}{C4C8DA}
 
 % Text
-\definecolor{tnfg}{HTML}{C0CAF5}
-\definecolor{tnfgdark}{HTML}{A9B1D6}
-\definecolor{tnfggutter}{HTML}{3B4261}
-\definecolor{tncomment}{HTML}{565F89}
-\definecolor{tndarkthree}{HTML}{545C7E}
-\definecolor{tndarkfive}{HTML}{737AA2}
-\definecolor{tnterminalblack}{HTML}{414868}
+\definecolor{tnfg}{HTML}{3760BF}
+\definecolor{tnfgdark}{HTML}{6172B0}
+\definecolor{tnfggutter}{HTML}{A8AECB}
+\definecolor{tncomment}{HTML}{848CB5}
+\definecolor{tndarkthree}{HTML}{8990B3}
+\definecolor{tndarkfive}{HTML}{68709A}
+\definecolor{tnterminalblack}{HTML}{A1A6C5}
 
 % Accents
-\definecolor{tnblue}{HTML}{7AA2F7}
-\definecolor{tnbluezero}{HTML}{3D59A1}
-\definecolor{tnblueone}{HTML}{2AC3DE}
-\definecolor{tnbluetwo}{HTML}{0DB9D7}
-\definecolor{tnbluefive}{HTML}{89DDFF}
-\definecolor{tnbluesix}{HTML}{B4F9F8}
-\definecolor{tnblueseven}{HTML}{394B70}
-\definecolor{tncyan}{HTML}{7DCFFF}
-\definecolor{tngreen}{HTML}{9ECE6A}
-\definecolor{tngreenone}{HTML}{73DACA}
-\definecolor{tngreentwo}{HTML}{41A6B5}
-\definecolor{tnteal}{HTML}{1ABC9C}
-\definecolor{tnmagenta}{HTML}{BB9AF7}
-\definecolor{tnmagentatwo}{HTML}{FF007C}
-\definecolor{tnpurple}{HTML}{9D7CD8}
-\definecolor{tnorange}{HTML}{FF9E64}
-\definecolor{tnyellow}{HTML}{E0AF68}
-\definecolor{tnred}{HTML}{F7768E}
-\definecolor{tnredone}{HTML}{DB4B4B}
+\definecolor{tnblue}{HTML}{2E7DE9}
+\definecolor{tnbluezero}{HTML}{7890DD}
+\definecolor{tnblueone}{HTML}{188092}
+\definecolor{tnbluetwo}{HTML}{07879D}
+\definecolor{tnbluefive}{HTML}{006A83}
+\definecolor{tnbluesix}{HTML}{2E5857}
+\definecolor{tnblueseven}{HTML}{92A6D5}
+\definecolor{tncyan}{HTML}{007197}
+\definecolor{tngreen}{HTML}{587539}
+\definecolor{tngreenone}{HTML}{387068}
+\definecolor{tngreentwo}{HTML}{38919F}
+\definecolor{tnteal}{HTML}{118C74}
+\definecolor{tnmagenta}{HTML}{9854F1}
+\definecolor{tnmagentatwo}{HTML}{D20065}
+\definecolor{tnpurple}{HTML}{7847BD}
+\definecolor{tnorange}{HTML}{B15C00}
+\definecolor{tnyellow}{HTML}{8C6C3E}
+\definecolor{tnred}{HTML}{F52A65}
+\definecolor{tnredone}{HTML}{C64343}
 
 % The slide surface. Every colour further down reads against tnbg, so these come first.
+% tnfg on tnbg reaches 4.52:1, which is the whole contrast Day offers for body text.
 \setbeamercolor{background canvas}{bg=tnbg}
 \setbeamercolor{normal text}{fg=tnfg,bg=tnbg}
-\setbeamercolor{structure}{fg=tnblue}
 
-% Beamer ships alerted text as red and example text as green!50!black. Both were chosen for a
-% white slide. On tnbg, green!50!black falls to 4.09:1 and reads as a muddy olive, so \alert
-% and an exampleblock need palette colours of their own. tnred reaches 7.94:1 and tngreen
-% reaches 11.49:1.
+% structure paints the item markers, the rules and the links. tnblue on tnbg reaches 3.11:1,
+% which clears the 3:1 that a marker or a rule needs but not the 4.5:1 that text needs.
+%
+% beamercolorthemedefault.sty hands structure down to four colours that do set text: block
+% title, caption name, titlelike and abstract title. frametitle takes its own colour from
+% titlelike further down, and the other three are given tnfg here and at the table of
+% contents, so that no line of text in a deck is left running at 3.11:1.
+\setbeamercolor{structure}{fg=tnblue}
+\setbeamercolor{block title}{fg=tnfg}
+\setbeamercolor{caption name}{fg=tnfg}
+\setbeamercolor{abstract title}{fg=tnfg}
+
+% Beamer ships alerted text as red and example text as green!50!black, and \alert has to read
+% as louder than the body it interrupts. Body text here reaches 4.52:1. Day's tnred reaches
+% only 3.01:1, so an \alert set in it would read quieter than the sentence around it. Of the
+% Day colours in the red family, tnmagentatwo is the strongest at 4.13:1, tnredone follows at
+% 3.79:1, and none of them reaches 4.5:1. tnmagentatwo is the choice, and it still misses the
+% bar for normal text.
+%
+% tngreen reaches 4.04:1, also under the bar. An exampleblock is not meant to shout, so it
+% keeps the palette's own green rather than drifting to the teal of tngreenone at 4.40:1.
+%
 % block title alerted and block title example inherit these two, and no block title here
-% carries a filled bg, so neither can land on the blue band.
-\setbeamercolor{alerted text}{fg=tnred}
+% carries a filled bg, so neither can land on a band.
+\setbeamercolor{alerted text}{fg=tnmagentatwo}
 \setbeamercolor{example text}{fg=tngreen}
 
 % Todo: Review the need of graph the packages below
@@ -330,10 +358,13 @@ pdfproducer={}
 % Todo: Review this beamer color commands... maybe move to other parts?
 % ggreentext was never defined in this repository, so a bibliography entry could not be
 % typeset. It now points at the Tokyo Night green.
+%
+% A bibliography entry is small text, so the two red fields take tnmagentatwo at 4.13:1 for
+% the same reason \alert does, rather than tnred at 3.01:1.
 \setbeamercolor{bibliography entry author}{fg=tngreen}
 \setbeamercolor{bibliography entry title}{fg=tnfg}
-\setbeamercolor{bibliography entry location}{fg=tnred}
-\setbeamercolor{bibliography entry Publisher}{fg=tnred}
+\setbeamercolor{bibliography entry location}{fg=tnmagentatwo}
+\setbeamercolor{bibliography entry Publisher}{fg=tnmagentatwo}
 \setbeamercolor{bibliography entry note}{fg=tnfg}
 \setbeamercolor{bibliography item}{fg=tnblue}
 
@@ -350,7 +381,13 @@ pdfproducer={}
 \setbeamertemplate{enumerate item}[square]
 \setbeamercolor{enumerate item}{fg=tnblue,bg=tnblue}
 % The [square] marker fills its box with "item projected", so the digit inside it needs the
-% dark surface colour. Without this it stays white and almost disappears on tnblue.
+% surface colour. Without this it stays white and almost disappears on tnblue.
+%
+% The digit reaches 3.11:1 on tnblue, which is the same ratio structure carries everywhere
+% else and is below the bar for text this small. It is kept so that every marker in a deck
+% stays on one blue. Move the bg of the line below, and of enumerate item above it, to tnfg
+% to lift the digit to 4.52:1, at the cost of an enumerate marker that no longer matches the
+% itemize one. The fg must stay tnbg, or the digit and its box become the same colour.
 \setbeamercolor{item projected}{fg=tnbg,bg=tnblue}
 
 \setbeamercolor{local structure}{fg=tnblue}
@@ -434,18 +471,32 @@ pdfproducer={}
 }
 \makeatother
 
-% tnblue is a pastel made for text on a dark ground. White on it reaches only 2.52:1, while
-% the surface colour on it reaches 8.34:1, so the band carries dark text.
-\setbeamercolor{frametitle}{fg=tnbg,bg=tnblue}
+% The band is filled with tnfg, not with the accent tnblue. In Day the accent is a mid blue,
+% and the surface colour on it reaches only 3.11:1, while white reaches 4.02:1 and is not a
+% Tokyo Night colour at all. tnfg is Day's own deepest blue, and the surface colour on it
+% reaches 4.52:1, the same ratio the body text carries. The title page and the section page
+% below are filled with tnfg for the same reason, so the three bands of a deck agree.
+%
+% The accents stay on tnblue everywhere else: the item markers, the rules and the progress
+% bar. A deck therefore carries two blues, a deep one for the filled bands and a mid one for
+% the marks on the slide.
+\setbeamercolor{frametitle}{fg=tnbg,bg=tnfg}
 
 % ---
 % Headline
 % ---
 % Flat bar: \insertnavigation draws the section names together with the mini frames
 % that show how far into the deck the current slide sits.
+% Day puts its band surface only 1.13:1 away from its slide surface, so every text colour
+% loses about a tenth of its ratio when it moves from the slide onto this bar. The active
+% section name is tnfg at 3.99:1, down from the 4.52:1 the same colour carries on the slide.
+% Of the Day colours that still read as a foreground, tnbluefive is the highest here at
+% 4.22:1, and it does not clear 4.5:1 either. tnbluesix is the only colour in the palette that
+% does, at 5.40:1, but it is a dark teal and would not read as the deck's own blue. If the bar
+% is unreadable in a given room, that is the colour to move to.
 \setbeamercolor{section in head/foot}{fg=tnfg,bg=tnbgdark}
-% tncomment is the palette's dimmest text colour and reaches only 2.91:1 on tnbgdark, which is
-% too low for the \tiny header. tndarkfive reaches 4.31:1 and still reads as the dim state.
+% tncomment is the palette's dimmest text colour and reaches only 2.24:1 on tnbgdark, which is
+% too low for the \tiny header. tndarkfive reaches 3.27:1 and still reads as the dim state.
 \setbeamercolor{mini frame}{fg=tndarkfive,bg=tnbgdark}
 % The navigation bar uses the body typeface, not the chrome one. \sffamily is whichever of
 % Helvetica or TeX Gyre Heros \setsansfont resolved to at the top of this file, so the bar
@@ -471,6 +522,8 @@ pdfproducer={}
 % ---
 % Footline
 % ---
+% tnfgdark on tnbgdark reaches 3.15:1. The footline is deliberately the dimmest text in the
+% deck, and Day has nothing that is both dimmer than tnfg and above 4.5:1 on this band.
 \setbeamercolor{footline}{fg=tnfgdark,bg=tnbgdark}
 \setbeamerfont{footline}{family=\headerfont,size=\tiny}
 
@@ -530,10 +583,10 @@ pdfproducer={}
 \ifsectitlepage
   \AtBeginSection[]{%
       {
-      \setbeamercolor{upper separation line head}{bg=tnblue}
+      \setbeamercolor{upper separation line head}{bg=tnfg}
       \begin{frame}
       \begin{tikzpicture}[remember picture,overlay]
-      \fill[tnblue]
+      \fill[tnfg]
           ([yshift=0pt]current page.west) rectangle ([yshift=-\headheight] current page.north east);
       \node[anchor=center]
           at ([yshift=10pt,xshift=0pt]current page.center)
@@ -558,6 +611,11 @@ pdfproducer={}
 \setbeamertemplate{sections/subsections in toc}[square]
 % \setbeamertemplate{section in toc}{\inserttocsection}
 \setbeamerfont{section in toc}{series=\bfseries}
+% A table of contents entry is a line of text, and it would otherwise inherit structure and
+% land at 3.11:1. tnfg takes it to 4.52:1, the same as the body. The square marker in front
+% of it still comes from structure, so the contents page keeps the deck's accent blue.
+\setbeamercolor{section in toc}{fg=tnfg}
+\setbeamercolor{subsection in toc}{fg=tnfg}
 
 % TOC before each section
 % \AtBeginSection[]{

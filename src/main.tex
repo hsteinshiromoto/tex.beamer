@@ -80,16 +80,19 @@
 \setbeamerfont{subtitle}{size=\Large\normalfont\slshape}
 
 \setbeamertemplate{title page}{%
+% The upper half of the page is filled with tnfg, which is what conf/settings.tex fills the
+% frame title band and the section page with. The author sits on the bare lower half and
+% takes the same colour, so the two halves of the page read as one.
 \begin{tikzpicture}[remember picture,overlay]
-\fill[tnblue]
+\fill[tnfg]
   ([yshift=0pt]current page.west) rectangle ([yshift=-\headheight] current page.north east);
 \node[anchor=east]
   at ([yshift=85pt]current page.south east) (author)
   {\parbox[t]{\paperwidth}{\centering%
-    \usebeamerfont{author}\textcolor{tnblue}{%
+    \usebeamerfont{author}\textcolor{tnfg}{%
     \textpdfrender{
     TextRenderingMode=FillStroke,
-    FillColor=tnblue,
+    FillColor=tnfg,
     LineWidth=.1ex,
     }{\insertauthor}}}};
 %\node[anchor=south east]
@@ -109,6 +112,9 @@
     FillColor=tnbg,
     LineWidth=.1ex,
     }{\inserttitle}}}};
+% The subtitle sits below current page.east, so its ground is the bare lower half and not the
+% band. tnfgdark reaches 3.57:1 there, down from 9.95:1 on the old black slide. The subtitle
+% is \Large, so it clears the 3:1 that large text needs, but not the 4.5:1 of the body.
 \node[anchor=east]
   at ([yshift=-60pt,xshift=-20pt]current page.east) (subtitle)
   {\parbox[t]{.6\paperwidth}{\raggedleft\usebeamerfont{subtitle}\textcolor{tnfgdark}{\insertsubtitle}}};
@@ -142,7 +148,7 @@
 	{
 	%Highlight section in navigation bar
 	\setbeamertemplate{section in head/foot shaded}[default][100]
-	\setbeamercolor{upper separation line head}{bg=tnblue}
+	\setbeamercolor{upper separation line head}{bg=tnfg}
 	% Highlight dots
 	\setbeamertemplate{mini frame in other subsection}[default][100]
 	% Highlight and fill dots

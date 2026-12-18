@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Move the palette to Tokyo Night Day
+
+The black slide was not wanted. Day is computed rather than written down: `day.lua` inverts the Night palette through HSLuv, so every text colour and accent changes and the four-surface swap that reached Storm and Night does not reach Day. The values were read out of the installed plugin at commit `cdc07ac`.
+
+Day's foreground on its background reaches 4.52:1, against 14:1 and more for the dark styles, so six roles had to be re-derived. The post-it and white blocks were a real break, not a weak ratio: both set `coltext=tnbg` to hold dark text on light paper, and `tnbg` is now light. The deck now carries two blues, `tnfg` for every filled band at 4.52:1 and `tnblue` for marks and rules at 3.11:1, under the rule that `tnblue` never carries a line of text. Four roles cannot reach 4.5:1 in Day at all, and each names its number and its escape hatch in place. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-12-18 — Center the title on its capitals, not on its line box
 
 `\strut` is 0.7 and 0.3 of `\baselineskip`, which is not where the ink sits, so centering the line box left the text high by 1.47pt. `\ftstrut` centers the capital-to-baseline block instead and keeps the same total height, so the band stays at 7.4999%. The gaps are now 4.12181pt above the capitals and 4.12182pt below the baseline.

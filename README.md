@@ -96,15 +96,15 @@ The bar sets its section names in letterspaced capitals. It uses `\navcaps`, whi
 
 ## 6.1. Header
 
-A dark bar runs across the top of every slide. It shows the name of each section. The current
-section is light and the other sections are dim.
+A tinted bar runs across the top of every slide. It shows the name of each section. The
+current section is dark and the other sections are dim.
 
 Under each section name sits one bullet per slide of that section. The bullet of the current
 slide is filled. The bullets together show the position of the slide in the whole deck.
 
 ## 6.2. Footer
 
-A dark band runs across the bottom of every slide except the title slide. It shows three
+A tinted band runs across the bottom of every slide except the title slide. It shows three
 items. The short author goes on the left. The short title goes in the center. The slide
 number and the total go on the right.
 
@@ -128,7 +128,7 @@ The `headline` and `footline` templates sit under the `% Headline` and `% Footli
 
 The header bar centers its contents with the `ht` and `dp` keys of its `beamercolorbox`. Their
 sum sets the height of the bar. Change one and change the other by the same amount, or the
-title page and the section pages move too. Those pages draw a blue band down to `\headheight`.
+title page and the section pages move too. Those pages draw a `tnfg` band down to `\headheight`.
 
 The `frametitle` template sits under the `% Frametitle` banner in the same file. Its `sep` key
 sets the padding on all four sides at once. It therefore sets the height of the blue band and
@@ -189,11 +189,25 @@ A frame subtitle adds a second strutted line of 12.0pt, which takes the band to 
 
 # 7. Colors
 
-The deck uses the Tokyo Night palette on a pure black background. `src/conf/settings.tex` defines every color under the `% Tokyo Night (Black) palette` banner, with a `tn` prefix on each name.
+The deck uses Tokyo Night Day, a light palette. `src/conf/settings.tex` defines every color under the `% Tokyo Night (Day) palette` banner, with a `tn` prefix on each name.
 
-The accents and the text colors come verbatim from `lua/tokyonight/colors/storm.lua` in [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim). That one file holds the shared palette, and every official style reuses it: `day.lua`, `moon.lua`, `night.lua` and `storm.lua` differ only in their surface colors. The styles resolve from the file names in that directory, so those four are the complete set, and **there is no official black style**.
+Day is one of the four official styles of [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim). The styles resolve from the file names in `lua/tokyonight/colors/`, which holds `day`, `moon`, `night` and `storm`.
 
-The black surfaces follow the community OLED variants instead, which agree with each other: [Tokyo Night Blackout](https://vscodethemes.com/e/EdmundYong.tokyo-night-blackout/tokyo-night-blackout), [Tokyo Night Void](https://socket.dev/vscode/package/satorucode.tokyo-night-void) and [tokyonight-oled](https://github.com/yungzyx/tokyonight-oled) all keep the palette and force the main surface to pure black. Blackout keeps its sidebar at the Night `bg_dark` of `#16161E`, and the header and footer bands here do the same.
+Every value in this template was read out of an installed copy of the plugin, at commit `cdc07ac` of 2026-03-24, and not copied from a page about the theme. The palette is the table that `lua/tokyonight/colors/day.lua` returns. To read it again, or to read it from a newer plugin:
+
+```sh
+cat > /tmp/day.lua <<'EOF'
+vim.opt.rtp:prepend(os.getenv("HOME") .. "/.local/share/nvim/lazy/tokyonight.nvim")
+local day = require("tokyonight.colors.day")({})
+local keys = {}
+for k, v in pairs(day) do if type(v) == "string" then keys[#keys+1] = k end end
+table.sort(keys)
+for _, k in ipairs(keys) do print(k .. "\t" .. day[k]) end
+EOF
+nvim -l /tmp/day.lua
+```
+
+**Day is not a surface swap.** `day.lua` takes the Night palette and sends every entry through `Util.invert`, which flips the HSLuv lightness of each color and then lifts anything still under 40 by `day_brightness`. It then recomputes `bg_dark` and `bg_dark1` as blends of the result. So the text colors and the accents all differ from Storm and from Night. To move this template to another style, take the whole `\definecolor` block from that style's own table. Changing the four surfaces is not enough.
 
 Three commands set the surface, and every other color reads against them:
 
@@ -203,52 +217,51 @@ Three commands set the surface, and every other color reads against them:
 \setbeamercolor{structure}{fg=tnblue}
 ```
 
-| Role | Color | Value |
+| Role | Color | Value | On its ground |
+| --- | --- | --- | --- |
+| Slide background | `tnbg` | `#E1E2E7` | — |
+| Header and footer bands | `tnbgdark` | `#D0D5E3` | 1.13:1 on the slide |
+| Body text | `tnfg` | `#3760BF` | 4.52:1 |
+| Filled bands: frame title, title page, section page | `tnfg` | `#3760BF` | 4.52:1 for `tnbg` on it |
+| Accent: bullets, rules, progress bar | `tnblue` | `#2E7DE9` | 3.11:1 |
+| Secondary text | `tnfgdark` | `#6172B0` | 3.15:1 on the bands |
+| Dim text in the header | `tndarkfive` | `#68709A` | 3.27:1 on the bands |
+| Current slide number | `tncyan` | `#007197` | 3.76:1 on the bands |
+| Progress bar track | `tnfggutter` | `#A8AECB` | 1.69:1 |
+| `\alert` and alert blocks | `tnmagentatwo` | `#D20065` | 4.13:1 |
+| Example blocks | `tngreen` | `#587539` | 4.04:1 |
+
+## Two blues, and why
+
+Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the black surfaces this replaced reached 13.01:1. That one number is the ceiling for everything else.
+
+The deck therefore carries two blues. `tnfg` is Day's deep foreground blue and fills every band, because the surface color on it reaches 4.52:1. `tnblue` is Day's mid accent and paints the item markers, the rules and the progress bar, where it reaches 3.11:1 against the slide. That clears the 3:1 a mark or a rule needs, but not the 4.5:1 text needs, so **`tnblue` never carries a line of text**. Keep that rule when you add a band of your own.
+
+`beamercolorthemedefault.sty` hands `structure` down to four colors that do set text: `block title`, `caption name`, `titlelike` and `abstract title`, and the table of contents entries take it as well. `frametitle` gets its own color from `titlelike`. The other four are given `tnfg` in `src/conf/settings.tex`, so no line of text in a deck is left running at 3.11:1.
+
+Four places could not reach 4.5:1 with any Day color that still reads as the right role. `src/conf/settings.tex` names the number and the escape hatch at each one, rather than hiding it:
+
+| Place | Ratio | Why it stays |
 | --- | --- | --- |
-| Slide background | `tnbg` | `#000000` |
-| Header and footer bands | `tnbgdark` | `#16161E` |
-| Box background | `tnbghighlight` | `#292E42` |
-| Body text | `tnfg` | `#C0CAF5` |
-| Secondary text | `tnfgdark` | `#A9B1D6` |
-| Accent, frame title band, bullets | `tnblue` | `#7AA2F7` |
-| Dim text in the header | `tndarkfive` | `#737AA2` |
-| Current slide number | `tncyan` | `#7DCFFF` |
-| Progress bar track | `tnfggutter` | `#3B4261` |
-| `\alert` and alert blocks | `tnred` | `#F7768E` |
-| Example blocks | `tngreen` | `#9ECE6A` |
+| Section name in the header | 3.99:1 | The bands sit only 1.13:1 from the slide, so every color loses about a tenth of its ratio on them. The best foreground here is `tnbluefive` at 4.22:1, still under the bar. Only `tnbluesix` clears it, at 5.40:1, and it is a dark teal. |
+| Dim section name and mini frames | 3.27:1 | Nothing in Day is both dimmer than `tnfg` and above the bar. |
+| Footline | 3.15:1 | Same. The footline is deliberately the dimmest text in the deck. |
+| Digit in an enumerate marker | 3.11:1 | It sits on `tnblue` so that every marker stays on one blue. Point `enumerate item` and `item projected` at `tnfg` to lift it to 4.52:1. |
 
-The accents are pastels. They are built to carry text on a dark ground, not to carry white text on themselves. White on `tnblue` reaches 2.52:1, which fails WCAG AA. The frame title band, the section title page and the enumerate markers therefore put `tnbg` on `tnblue`, which reaches 8.34:1. Keep that rule when you add a colored band of your own.
-
-Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. The stock `example text` is `green!50!black`, which reads as a muddy olive on black. `src/conf/settings.tex` therefore repoints both:
+Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. `\alert` has to read as louder than the body it interrupts, and Day's `tnred` reaches only 3.01:1, below the body's 4.52:1. `src/conf/settings.tex` therefore repoints both:
 
 ```tex
-\setbeamercolor{alerted text}{fg=tnred}
+\setbeamercolor{alerted text}{fg=tnmagentatwo}
 \setbeamercolor{example text}{fg=tngreen}
 ```
 
-`block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on the blue band.
+`tnmagentatwo` is the strongest Day color in the red family at 4.13:1. No Day red reaches 4.5:1. An example block is not meant to shout, so it keeps the palette's own green at 4.04:1.
 
-The four surface colors are the whole difference between the variants. Change them and leave everything else alone:
-
-```tex
-% Night
-\definecolor{tnbg}{HTML}{1A1B26}
-\definecolor{tnbgdark}{HTML}{16161E}
-\definecolor{tnbgdarkone}{HTML}{0C0E14}
-\definecolor{tnbghighlight}{HTML}{292E42}
-
-% Storm
-\definecolor{tnbg}{HTML}{24283B}
-\definecolor{tnbgdark}{HTML}{1F2335}
-\definecolor{tnbgdarkone}{HTML}{1B1E2D}
-\definecolor{tnbghighlight}{HTML}{292E42}
-```
-
-The bands sit 1.168:1 against the pure black slide. That reads as a clear edge, and it is more separation than the Storm pairing gives at 1.068:1.
+`block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on a band.
 
 The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles.
 
 Two things do not follow the palette, because they are content and not theme:
 
-- `src/imgs/logo.eps` is black line art. It is near invisible on the dark slide. Replace it with a light version of your own logo.
-- The post-it block and the white block keep their light backgrounds on purpose. Both set `coltext=tnbg` in `src/conf/environments.tex` so their text stays readable.
+- `src/imgs/logo.eps` is black line art, which suits the light slide. A light logo of your own would now be the one that disappears.
+- The post-it block and the white block carry their own paper color, not the slide's. Both set `coltext=tnfg` in `src/conf/environments.tex`, which reaches 5.07:1 on the post-it yellow and 5.85:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. They now take `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1, which is above the 3:1 an edge needs.

@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Put the navigation bar on the body typeface
+
+The top bar now uses Helvetica, by asking for `family=\sffamily` rather than naming a font, so it follows whatever `\setsansfont` resolved. The footer and the footnotes stay on Jost\*.
+
+The tracking had to move with it. `\allcaps` tracks at 15 units, which suited Jost\*, and Helvetica's wider capitals overflowed the bar by 2.88pt on every frame. The bar now uses `\navcaps` at 10 units, so `\allcaps` keeps its value everywhere else. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-12-18 — Switch the surfaces to Tokyo Night Black
 
 There is no official black style. The styles in `folke/tokyonight.nvim` resolve from the file names in `lua/tokyonight/colors/`, which holds only `day`, `moon`, `night` and `storm`. The community OLED variants (Blackout, Void, `tokyonight-oled`) all agree: keep the palette, force the main surface to pure black, and keep the sidebar at the Night `bg_dark` of `#16161E`. This template follows that.

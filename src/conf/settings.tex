@@ -400,13 +400,20 @@ pdfproducer={}
 % tncomment is the palette's dimmest text colour and reaches only 2.91:1 on tnbgdark, which is
 % too low for the \tiny header. tndarkfive reaches 4.31:1 and still reads as the dim state.
 \setbeamercolor{mini frame}{fg=tndarkfive,bg=tnbgdark}
-\setbeamerfont{section in head/foot}{family=\headerfont,size=\tiny}
+% The navigation bar uses the body typeface, not the chrome one. \sffamily is whichever of
+% Helvetica or TeX Gyre Heros \setsansfont resolved to at the top of this file, so the bar
+% follows that choice without repeating the conditional. The footline still uses \headerfont.
+\setbeamerfont{section in head/foot}{family=\sffamily,size=\tiny}
 \setbeamersize{mini frame size=1.6mm}
 
-% \allcaps is the letterspaced uppercase helper defined in conf/commands.tex
-\setbeamertemplate{section in head/foot}{\allcaps{\insertsectionhead}}
+% \allcaps is the letterspaced uppercase helper defined in conf/commands.tex. It tracks at 15
+% units, which suited Jost. Helvetica sets wider caps at the same size, and at 15 the three
+% section names overflowed the bar by 2.88pt on every frame. \navcaps tracks the bar alone, so
+% \allcaps keeps its value everywhere else in a deck.
+\newcommand{\navcaps}[1]{\textls[10]{\MakeTextUppercase{#1}}}
+\setbeamertemplate{section in head/foot}{\navcaps{\insertsectionhead}}
 \setbeamertemplate{section in head/foot shaded}{%
-  \color{tndarkfive}\allcaps{\insertsectionhead}}
+  \color{tndarkfive}\navcaps{\insertsectionhead}}
 
 \setbeamertemplate{headline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=2.3ex,dp=2.7ex]{section in head/foot}%

@@ -68,8 +68,7 @@ $ latexmk -c
 
 # 5. Fonts
 
-The template uses two typefaces. The slide body uses Helvetica. The header, the footer, and
-the footnotes use Jost\*.
+The template uses two typefaces. The slide body and the navigation bar at the top use Helvetica. The footer and the footnotes use Jost\*.
 
 Jost\* is a geometric sans serif in the Futura tradition, by
 [indestructible type\*](https://github.com/indestructible-type/Jost). Four weights live in
@@ -83,6 +82,14 @@ TeX Gyre Heros is URW Nimbus Sans, and it matches the metrics of Helvetica. A ma
 Helvetica therefore produces the same line breaks and the same page count.
 
 To change either typeface, edit the font block near the top of `src/conf/settings.tex`.
+
+The navigation bar asks for `family=\sffamily` rather than naming a font of its own, so it follows whichever of Helvetica or TeX Gyre Heros `\setsansfont` resolved to. To put the bar back on the chrome typeface, change that one line under the `% Headline` banner:
+
+```tex
+\setbeamerfont{section in head/foot}{family=\headerfont,size=\tiny}
+```
+
+The bar sets its section names in letterspaced capitals. It uses `\navcaps`, which tracks at 10 units, and not the `\allcaps` the rest of a deck uses, which tracks at 15. Helvetica sets wider capitals than Jost\* at the same size, and at 15 units the three section names of the demo deck overflowed the bar by 2.88pt on every frame. Raise the tracking back toward 15 if you put the bar on a narrower typeface, and lower it if you add more sections.
 
 # 6. Slide Layout
 

@@ -575,4 +575,37 @@
 		\end{center}
 	}
 
+	% ---
+	% Callout reference. This frame is here to be looked at rather than presented: it is the
+	% one place a reader can see every callout colour side by side and check that a new one
+	% still reads. Delete it with the rest of the demo.
+	% ---
+	\subsection{Callouts}
+	\frame[t]{
+		\frametitle{Callouts, the Markdown kinds}
+		\framesubtitle{\texttt{\textbackslash begin\{callout\}[Title]\{kind\}}}
+
+		% Ten callouts on one frame is denser than any real slide should be, so this frame
+		% alone shrinks the type and the padding. A callout in the deck proper keeps the
+		% sizes set in conf/environments.tex.
+		\tcbset{fonttitle=\scriptsize\bfseries,top=1pt,bottom=1pt,toptitle=0pt,bottomtitle=0pt}
+		\scriptsize
+		\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\begin{callout}{note}\texttt{info}, \texttt{todo}\end{callout}
+			\begin{callout}{tip}\texttt{hint}, \texttt{important}\end{callout}
+			\begin{callout}{success}\texttt{check}, \texttt{done}\end{callout}
+			\begin{callout}{question}\texttt{help}, \texttt{faq}\end{callout}
+			\begin{callout}{abstract}\texttt{summary}, \texttt{tldr}\end{callout}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\begin{callout}{warning}\texttt{caution}, \texttt{attention}\end{callout}
+			\begin{callout}{failure}\texttt{fail}, \texttt{missing}\end{callout}
+			\begin{callout}{danger}\texttt{error}, and \texttt{bug} shares it\end{callout}
+			\begin{callout}{example}no alias\end{callout}
+			\begin{callout}[Cite]{quote}\texttt{cite}, title set by hand\end{callout}
+		\end{column}
+		\end{columns}
+	}
+
 \end{document}

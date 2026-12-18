@@ -11,9 +11,7 @@
 
 % Postit like blocks
 % These two blocks carry their own paper colour rather than the slide's, so each one sets its
-% own body text. tnbg is the slide surface and is now light, so it would be invisible here.
-% tnfg reaches 5.07:1 on the postit yellow and 5.85:1 on white, both above the 4.52:1 that
-% the same colour carries on the slide.
+% own body text. tnbg is the slide surface and is light, so it would be invisible here.
 % Both frames also had to move. On the old black slide a white box and a yellow box were
 % their own edge: white against black reached 21.0:1 and ggrey300 reached 15.91:1. Against
 % tnbg those fall to 1.29:1 and 1.02:1, so the box lost its outline and ran into the slide.
@@ -44,3 +42,101 @@ colframe=tnfgdark,fonttitle=\bfseries}
 \tcbset{enhanced,colback=tnbg,coltext=inkblack,
 boxrule=0.4pt,sharp corners,
 colframe=tnfg,coltitle=tnbg,fonttitle=\bfseries}
+
+% ---
+% Callouts
+% ---
+% The callout kinds of Markdown, as Obsidian writes them: > [!warning] Title. A deck gets the
+% same vocabulary, so a note can move between a vault and a slide without being re-styled.
+%
+%   \begin{callout}{warning}          ... \end{callout}   % default title, "Warning"
+%   \begin{callout}[Partners]{warning} ... \end{callout}  % title of your own
+%
+% The type is the mandatory argument, because that is what [!warning] is: data, not a command
+% name. Every Obsidian alias is defined, so [!caution], [!attention] and [!warning] all work
+% and all land on the same colour.
+%
+% SHAPE. A callout is a thick coloured left rule, a bold coloured title, and body text in the
+% slide's own ink on a wash of the type colour. There is no icon. Obsidian draws a Lucide
+% glyph, and reaching those from XeLaTeX needs a font this template does not ship; a missing
+% glyph in a deck is worse than no glyph. The title already names the kind.
+%
+% CONTRAST. The wash is 8% of the type colour in tnbg. Ink on it lands between 14.24:1 for
+% the magenta kinds and 14.91:1 for question, against 16.23:1 on the bare slide. So the wash
+% does cost something, about a point and a half, and it is worth naming rather than waving
+% away. What matters is that it never approaches the floor: the standard block was once
+% filled with tnbghighlight, which took its text to 3.52:1 and made a box harder to read than
+% the slide around it. A callout at 14:1 is not that mistake.
+%
+% Only the title and the rule carry the colour, which is the rule the whole deck follows:
+% colour is emphasis, never running text.
+%
+% The titles are the weak point and none of them reaches 4.5:1 on its own wash. They run from
+% 3.35:1 for warning and 3.44:1 for question up to 4.35:1 for quote. They are bold, they are
+% labels of two or three words rather than prose, and Day has no orange or yellow that climbs
+% higher. If a room needs more, set colbacktitle=tnbg in the style below: the title then sits
+% on the bare slide instead of the wash and each one recovers its full on-slide ratio, which
+% runs from 3.69:1 to 4.79:1. The cost is a box in two tones instead of one.
+
+\makeatletter
+% One call per kind: key, colour, default title. The two \colorlet calls fix both the colour
+% and its wash under names that the style below can reach by key alone, which is what keeps
+% the style free of expansion tricks.
+\newcommand*\calloutkind[3]{%
+  \colorlet{callout@c@#1}{#2}%
+  \colorlet{callout@w@#1}{#2!8!tnbg}%
+  \@namedef{callout@t@#1}{#3}%
+}
+% An alias shares a colour and a title with the kind it points at.
+\newcommand*\calloutalias[2]{%
+  \colorlet{callout@c@#1}{callout@c@#2}%
+  \colorlet{callout@w@#1}{callout@w@#2}%
+  \expandafter\let\csname callout@t@#1\expandafter\endcsname\csname callout@t@#2\endcsname
+}
+
+\calloutkind{note}    {tnfg}        {Note}
+\calloutkind{abstract}{tncyan}      {Abstract}
+\calloutkind{info}    {tnfg}        {Info}
+\calloutkind{todo}    {tnfg}        {Todo}
+\calloutkind{tip}     {tnbluefive}  {Tip}
+\calloutkind{success} {tngreen}     {Success}
+\calloutkind{question}{tnyellow}    {Question}
+\calloutkind{warning} {tnorange}    {Warning}
+\calloutkind{failure} {tnmagentatwo}{Failure}
+\calloutkind{danger}  {tnmagentatwo}{Danger}
+\calloutkind{bug}     {tnmagentatwo}{Bug}
+\calloutkind{example} {tnpurple}    {Example}
+\calloutkind{quote}   {ggrey700}    {Quote}
+
+\calloutalias{summary}  {abstract}
+\calloutalias{tldr}     {abstract}
+\calloutalias{hint}     {tip}
+\calloutalias{important}{tip}
+\calloutalias{check}    {success}
+\calloutalias{done}     {success}
+\calloutalias{help}     {question}
+\calloutalias{faq}      {question}
+\calloutalias{caution}  {warning}
+\calloutalias{attention}{warning}
+\calloutalias{fail}     {failure}
+\calloutalias{missing}  {failure}
+\calloutalias{error}    {danger}
+\calloutalias{cite}     {quote}
+
+% A pgfkeys style takes the kind as #1, so the four colour keys are written once rather than
+% thirteen times, and no macro has to survive expansion inside the key list.
+\tcbset{callout/.style={%
+  enhanced,sharp corners,
+  colframe=callout@c@#1,colback=callout@w@#1,
+  colbacktitle=callout@w@#1,coltitle=callout@c@#1,
+  coltext=inkblack,fonttitle=\bfseries,
+  boxrule=0pt,leftrule=2.5pt,titlerule=0pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  toptitle=1pt,bottomtitle=1pt,
+}}
+
+% \IfBlankTF is a LaTeX kernel command, so an empty optional argument falls back to the kind's
+% own title rather than printing an empty title bar.
+\newcommand*\callout@title[2]{\IfBlankTF{#1}{\@nameuse{callout@t@#2}}{#1}}
+\newtcolorbox{callout}[2][]{callout=#2,title={\callout@title{#1}{#2}}}
+\makeatother

@@ -20,7 +20,8 @@ A Presentation Template for XeLaTeX
   - [6.3. Changing the layout](#63-changing-the-layout)
   - [6.4. The vertical budget](#64-the-vertical-budget)
 - [7. Colors](#7-colors)
-- [8. The demo deck](#8-the-demo-deck)
+- [8. Callouts](#8-callouts)
+- [9. The demo deck](#9-the-demo-deck)
 
 # 3. Repository Structure
 
@@ -335,7 +336,64 @@ Two things do not follow the palette, because they are content and not theme:
 - `src/imgs/logo.eps` is black line art, which suits the light slide. A light logo of your own would now be the one that disappears.
 - The post-it block and the white block carry their own paper color, not the slide's. Both set `coltext=inkblack` in `src/conf/environments.tex`, the same ink the slide uses, so a box reads in the same voice as the paragraph beside it. It reaches 18.21:1 on the post-it yellow and 21.0:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. They now take `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1, which is above the 3:1 an edge needs.
 
-# 8. The demo deck
+# 8. Callouts
+
+The callout kinds of Markdown, as Obsidian writes them, are available as an environment. A note can move between a vault and a slide without being restyled.
+
+```tex
+\begin{callout}{warning}
+  Both partners must sign in Q2.
+\end{callout}
+
+\begin{callout}[The one that is not hedged]{danger}
+  Sign-off trust has no fallback.
+\end{callout}
+```
+
+The kind is the mandatory argument, because that is what `[!warning]` is: data, not a command name. The optional argument replaces the default title.
+
+| Kind | Aliases | Color | Default title |
+| --- | --- | --- | --- |
+| `note` | `info`, `todo` | `tnfg` | Note |
+| `abstract` | `summary`, `tldr` | `tncyan` | Abstract |
+| `tip` | `hint`, `important` | `tnbluefive` | Tip |
+| `success` | `check`, `done` | `tngreen` | Success |
+| `question` | `help`, `faq` | `tnyellow` | Question |
+| `warning` | `caution`, `attention` | `tnorange` | Warning |
+| `failure` | `fail`, `missing` | `tnmagentatwo` | Failure |
+| `danger` | `error` | `tnmagentatwo` | Danger |
+| `bug` | — | `tnmagentatwo` | Bug |
+| `example` | — | `tnpurple` | Example |
+| `quote` | `cite` | `ggrey700` | Quote |
+
+`info` and `todo` share `note`'s blue, and `bug` shares the magenta of `danger`, which is how Obsidian groups them too.
+
+An alias inherits both the color **and** the title of the kind it points at. `\begin{callout}{caution}` compiles, but it prints "Warning", not "Caution". Pass your own title when that is not what you want:
+
+```tex
+\begin{callout}[Caution]{caution} ... \end{callout}
+```
+
+## What a callout looks like, and what it costs
+
+A callout is a thick colored left rule, a bold colored title, and body text in the slide's own ink on a wash of the kind color. There is no icon: Obsidian draws a Lucide glyph, and reaching those from XeLaTeX needs a font this template does not ship. A missing glyph in a deck is worse than no glyph, and the title already names the kind.
+
+The wash is 8% of the kind color in `tnbg`. Ink on it lands between 14.24:1 for the magenta kinds and 14.91:1 for `question`, against 16.23:1 on the bare slide. The wash costs about a point and a half, which is worth naming. What matters is that it stays far from the floor: the standard block was once filled with `tnbghighlight`, which took its text to 3.52:1 and made a box harder to read than the slide around it.
+
+The titles are the weak point, and **none of them reaches 4.5:1 on its own wash**. They run from 3.35:1 for `warning` and 3.44:1 for `question` up to 4.35:1 for `quote`. They are bold, they are labels of two or three words rather than prose, and Day has no orange or yellow that climbs higher. If a room needs more, set `colbacktitle=tnbg` in the `callout/.style` block in `src/conf/environments.tex`: each title then sits on the bare slide and recovers its full on-slide ratio, from 3.69:1 to 4.79:1, at the cost of a box in two tones instead of one.
+
+## Adding a kind
+
+Two lines in `src/conf/environments.tex`:
+
+```tex
+\calloutkind{decision}{tnteal}{Decision}   % key, color, default title
+\calloutalias{call}{decision}              % an alias shares both
+```
+
+`\calloutkind` stores the color and its wash under names the `callout/.style` block reaches by key alone, which is what keeps that style free of expansion tricks. Check the new color against the wash before you ship it; every ratio above was computed with the WCAG formula, not estimated.
+
+# 9. The demo deck
 
 Everything below `\begin{document}` in `src/main.tex` is a demo, not part of the template. Delete it and write your own deck.
 
@@ -357,6 +415,7 @@ It is a fictional go-to-market plan for a product called Meridian Flow. The poin
 | What would make this plan wrong | A three-column table, `alertblock` |
 | Three decisions | `[<+->]` on `enumerate`, `\tboxed` for a figure in running text |
 | Assumptions | `\appendix`, so `appendixnumberbeamer` stops the frame counting, and `\beamerreturnbutton` |
+| Callouts, the Markdown kinds | Ten of the eleven callout kinds side by side, so a new color can be checked against the rest |
 
 Two constraints the demo keeps, and you should too:
 

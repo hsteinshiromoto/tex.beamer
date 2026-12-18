@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-19 — Markdown callouts
+
+`\begin{callout}{warning}`, with the eleven Obsidian kinds and fourteen aliases. The kind is the mandatory argument because that is what `[!warning]` is: data, not a command name. A pgfkeys style takes the kind as its own `#1`, which writes the four colour keys once instead of eleven times and keeps every macro out of expansion trouble. No icons: Obsidian draws Lucide glyphs and this template ships no font that has them.
+
+The contrast comment was wrong twice and the arithmetic caught both. Ink on the wash is 14.24:1 to 14.91:1, not "within a hair" of 16.23:1. Worse, the title ratios first quoted were measured against the bare slide rather than the wash the titles sit on: on the wash **none** reaches 4.5:1 and five of nine are under 4:1. Quoting a colour against the wrong ground is the same mistake as reading a TeX warning against the wrong frame. See [2026-12-19.md](2026-12-19.md).
+
 ## 2026-12-19 — The content goes to ink, and colour means emphasis
 
 Running text was `tnfg` at 4.52:1, which is the whole contrast Day has for body text. Every word was spending it, so nothing was left to make one word matter. Running text is now `inkblack` at 16.23:1, and colour on a slide means emphasis and nothing else.

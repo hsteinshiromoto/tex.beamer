@@ -248,7 +248,9 @@ Three commands set the surface, and every other color reads against them:
 | --- | --- | --- | --- |
 | Slide background | `tnbg` | `#E1E2E7` | — |
 | Header and footer bands | `chromeblack` | `#000000` | 16.23:1 from the slide |
-| Body text | `tnfg` | `#3760BF` | 4.52:1 |
+| Body, table, box and list text | `inkblack` | `#000000` | 16.23:1 |
+| Figure axis labels | `ggrey700` | `#616161` | 4.79:1 |
+| Block titles, captions, box frames | `tnfg` | `#3760BF` | 4.52:1 |
 | Filled bands: frame title, title page, section page | `tnfg` | `#3760BF` | 4.52:1 for `tnbg` on it |
 | Accent: bullets, rules, progress bar | `tnblue` | `#2E7DE9` | 3.11:1 |
 | Current section in the header | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
@@ -297,9 +299,11 @@ The `ggrey` ramp is therefore not legacy, although the rest of the Material colo
 
 ## Two blues, and why
 
-Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the black surfaces this replaced reached 13.01:1. That one number is the ceiling for everything else.
+Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the black surfaces this replaced reached 13.01:1. That one number is the ceiling for every Day color on the slide.
 
-The deck therefore carries two blues. `tnfg` is Day's deep foreground blue and fills every band, because the surface color on it reaches 4.52:1. `tnblue` is Day's mid accent and paints the item markers, the rules and the progress bar, where it reaches 3.11:1 against the slide. That clears the 3:1 a mark or a rule needs, but not the 4.5:1 text needs, so **`tnblue` never carries a line of text**. Keep that rule when you add a band of your own.
+**The content does not spend it.** Running text is `inkblack` at 16.23:1. It was `tnfg`, and a slide where every word is blue has nothing left to make one word matter: color on the slide now means emphasis and nothing else. `\alert`, an `exampleblock`, a block title, a box frame and a figure's fills are the only colored things left in the content.
+
+The deck still carries two blues, but both are labels rather than text. `tnfg` is Day's deep foreground blue; it fills every band and marks out every box, because the surface color on it reaches 4.52:1. `tnblue` is Day's mid accent and paints the item markers, the rules and the progress bar, where it reaches 3.11:1 against the slide. That clears the 3:1 a mark or a rule needs, but not the 4.5:1 text needs, so **`tnblue` never carries a line of text**. Keep that rule when you add a band of your own.
 
 `beamercolorthemedefault.sty` hands `structure` down to four colors that do set text: `block title`, `caption name`, `titlelike` and `abstract title`, and the table of contents entries take it as well. `frametitle` gets its own color from `titlelike`. The other four are given `tnfg` in `src/conf/settings.tex`, so no line of text in a deck is left running at 3.11:1.
 
@@ -311,14 +315,16 @@ One place is left that cannot reach 4.5:1. `src/conf/settings.tex` names the num
 
 The other three places that used to sit here were all in the chrome, and the black rails fixed them. See [The black rails](#the-black-rails).
 
-Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. `\alert` has to read as louder than the body it interrupts, and Day's `tnred` reaches only 3.01:1, below the body's 4.52:1. `src/conf/settings.tex` therefore repoints both:
+Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. `src/conf/settings.tex` repoints both:
 
 ```tex
 \setbeamercolor{alerted text}{fg=tnmagentatwo}
 \setbeamercolor{example text}{fg=tngreen}
 ```
 
-`tnmagentatwo` is the strongest Day color in the red family at 4.13:1. No Day red reaches 4.5:1. An example block is not meant to shout, so it keeps the palette's own green at 4.04:1.
+`tnmagentatwo` is the strongest Day color in the red family at 4.13:1, and no Day red reaches 4.5:1. Day's own `tnred` reaches only 3.01:1. An example block is not meant to shout, so it keeps the palette's own green at 4.04:1.
+
+Note what these two numbers now mean. Against black running text at 16.23:1 they are both *lower* contrast than the body, which is the right way round: they read as a change of voice rather than as a louder one, and the eye finds them because they are the only color in the paragraph. When the body was `tnfg` at 4.52:1 an `\alert` had to beat it on contrast alone, which neither could do.
 
 `block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on a band.
 
@@ -327,7 +333,7 @@ The Material colors that earlier versions of this template used stay defined abo
 Two things do not follow the palette, because they are content and not theme:
 
 - `src/imgs/logo.eps` is black line art, which suits the light slide. A light logo of your own would now be the one that disappears.
-- The post-it block and the white block carry their own paper color, not the slide's. Both set `coltext=tnfg` in `src/conf/environments.tex`, which reaches 5.07:1 on the post-it yellow and 5.85:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. They now take `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1, which is above the 3:1 an edge needs.
+- The post-it block and the white block carry their own paper color, not the slide's. Both set `coltext=inkblack` in `src/conf/environments.tex`, the same ink the slide uses, so a box reads in the same voice as the paragraph beside it. It reaches 18.21:1 on the post-it yellow and 21.0:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. They now take `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1, which is above the 3:1 an edge needs.
 
 # 8. The demo deck
 

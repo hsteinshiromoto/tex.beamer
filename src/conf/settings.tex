@@ -246,6 +246,19 @@ bibencoding=utf8]{biblatex}
 % filled with it, which puts two black rails around a light slide.
 \definecolor{chromeblack}{HTML}{000000}
 
+% The ink of the slide. Body text, table text, box text and list labels are all set in it.
+%
+% It is the same value as chromeblack today and has a name of its own because the two are
+% different jobs: chromeblack is a surface that text sits on, inkblack is text that sits on a
+% surface. Soften one of them and the other must not move with it.
+%
+% Colour on a slide now means emphasis and nothing else. Running text was tnfg, which reaches
+% 4.52:1 on tnbg and is the whole contrast Day has to offer, and a slide where every word is
+% blue has no way left to make one word matter. inkblack reaches 16.23:1, so the body is both
+% easier to read and quieter, and \alert, an exampleblock, a block title and a figure's fills
+% are the only coloured things left on the slide.
+\definecolor{inkblack}{HTML}{000000}
+
 % The chrome is neutral grey, and the slide is the only place the palette's blue appears.
 %
 % Tokyo Night has no grey. Every colour it calls dim is blue: tnfgdark is 6172B0, tncomment is
@@ -266,22 +279,28 @@ bibencoding=utf8]{biblatex}
 % The slide number is the one accent left in the chrome, and with the hue gone it has to make
 % itself heard on brightness alone, so it goes to the top of the ramp rather than the middle.
 
-% The slide surface. Every colour further down reads against tnbg, so these come first.
-% tnfg on tnbg reaches 4.52:1, which is the whole contrast Day offers for body text.
+% The slide surface, and the ink on it. Running text is inkblack at 16.23:1 on tnbg. It was
+% tnfg at 4.52:1, which is the whole contrast Day has for body text and left nothing in
+% reserve: on a slide where every word is blue, a blue word cannot stand out.
 \setbeamercolor{background canvas}{bg=tnbg}
-\setbeamercolor{normal text}{fg=tnfg,bg=tnbg}
+\setbeamercolor{normal text}{fg=inkblack,bg=tnbg}
 
 % structure paints the item markers, the rules and the links. tnblue on tnbg reaches 3.11:1,
 % which clears the 3:1 that a marker or a rule needs but not the 4.5:1 that text needs.
 %
 % beamercolorthemedefault.sty hands structure down to four colours that do set text: block
 % title, caption name, titlelike and abstract title. frametitle takes its own colour from
-% titlelike further down, and the other three are given tnfg here and at the table of
-% contents, so that no line of text in a deck is left running at 3.11:1.
+% titlelike further down, so the other three are set here rather than left at 3.11:1.
+%
+% They keep tnfg rather than going to ink. A block title and a caption name are labels on a
+% piece of content, not the content, so colour is doing the same job there that \alert does in
+% a sentence. description item is the exception: it is the term of a description list, which
+% is read as running text, so it takes the ink and leans on its own bold weight instead.
 \setbeamercolor{structure}{fg=tnblue}
 \setbeamercolor{block title}{fg=tnfg}
 \setbeamercolor{caption name}{fg=tnfg}
 \setbeamercolor{abstract title}{fg=tnfg}
+\setbeamercolor{description item}{fg=inkblack}
 
 % Beamer ships alerted text as red and example text as green!50!black, and \alert has to read
 % as louder than the body it interrupts. Body text here reaches 4.52:1. Day's tnred reaches
@@ -397,10 +416,10 @@ pdfproducer={}
 % A bibliography entry is small text, so the two red fields take tnmagentatwo at 4.13:1 for
 % the same reason \alert does, rather than tnred at 3.01:1.
 \setbeamercolor{bibliography entry author}{fg=tngreen}
-\setbeamercolor{bibliography entry title}{fg=tnfg}
+\setbeamercolor{bibliography entry title}{fg=inkblack}
 \setbeamercolor{bibliography entry location}{fg=tnmagentatwo}
 \setbeamercolor{bibliography entry Publisher}{fg=tnmagentatwo}
-\setbeamercolor{bibliography entry note}{fg=tnfg}
+\setbeamercolor{bibliography entry note}{fg=inkblack}
 \setbeamercolor{bibliography item}{fg=tnblue}
 
 % ---
@@ -670,10 +689,10 @@ pdfproducer={}
 % \setbeamertemplate{section in toc}{\inserttocsection}
 \setbeamerfont{section in toc}{series=\bfseries}
 % A table of contents entry is a line of text, and it would otherwise inherit structure and
-% land at 3.11:1. tnfg takes it to 4.52:1, the same as the body. The square marker in front
+% land at 3.11:1. It takes the ink instead, the same as the body. The square marker in front
 % of it still comes from structure, so the contents page keeps the deck's accent blue.
-\setbeamercolor{section in toc}{fg=tnfg}
-\setbeamercolor{subsection in toc}{fg=tnfg}
+\setbeamercolor{section in toc}{fg=inkblack}
+\setbeamercolor{subsection in toc}{fg=inkblack}
 
 % TOC before each section
 % \AtBeginSection[]{

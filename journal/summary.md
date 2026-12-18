@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-19 — The content goes to ink, and colour means emphasis
+
+Running text was `tnfg` at 4.52:1, which is the whole contrast Day has for body text. Every word was spending it, so nothing was left to make one word matter. Running text is now `inkblack` at 16.23:1, and colour on a slide means emphasis and nothing else.
+
+The reading of two numbers inverted without the numbers changing. `\alert` at 4.13:1 and `example text` at 4.04:1 were recorded as failures for sitting under the body's 4.52:1. Against black body text they are below it on purpose: they read as a change of voice, not a louder one, and the eye finds them because they are the only colour in the paragraph. The split everywhere else is content against label: content took the ink, labels kept their colour. See [2026-12-19.md](2026-12-19.md).
+
 ## 2026-12-18 — Align the header bar with the frame title band
 
 The header applied the deck's 0.3cm side margin twice. `\insertnavigation` pads itself, with `\hskip.3cm` at both ends of its hbox (`beamerbasenavigation.sty`, lines 317 and 324), and the template added `\hspace*{1.5em}` on top and handed over `\paperwidth-3em`. Handing it the full `\paperwidth` and adding nothing leaves its own 0.3cm, which matches the band to within 0.005pt.

@@ -20,22 +20,27 @@
 % A frame needs 3:1 to be seen. tnyellow reaches 3.75:1 and tnfgdark reaches 3.57:1, and each
 % is the dark relative of the paper it edges, so neither box depends on a shadow key at the
 % call site to show where it ends.
-\newcommand*\postitblock{enhanced,colback=postitcolor,coltext=tnfg,
+%
+% The text in both takes the ink the slide uses, so that a box reads as the same voice as the
+% paragraph beside it. It reaches 18.21:1 on the post-it yellow and 21.0:1 on white.
+\newcommand*\postitblock{enhanced,colback=postitcolor,coltext=inkblack,
 boxrule=0.4pt,sharp corners,
 colframe=tnyellow,fonttitle=\bfseries}
 
-\newcommand*\whiteblock{enhanced,colback=white,coltext=tnfg,
+\newcommand*\whiteblock{enhanced,colback=white,coltext=inkblack,
 boxrule=0.4pt,sharp corners,
 colframe=tnfgdark,fonttitle=\bfseries}
 
 % Standard block
 % The box is filled with tnbg, the slide surface. tnbghighlight is Day's highlight surface and
-% is darker than the slide, so filling with it would drop the body text from 4.52:1 to 3.52:1
-% and make a box harder to read than the slide around it. The frame alone marks the box out.
+% is darker than the slide, so filling with it would drop the text inside a box below the text
+% outside it and make a box the harder of the two to read. The frame alone marks it out.
 %
-% colframe is tnfg, which is what the frame title band and the section page are filled with,
-% so a box reads as part of the same family. coltitle is set because the title bar is filled
-% with colframe, and the surface colour on tnfg reaches 4.52:1.
-\tcbset{enhanced,colback=tnbg,coltext=tnfg,
+% coltext is the ink of the slide, so the body of a box is the same voice as the paragraph
+% beside it. colframe and the title bar keep tnfg, which is what the frame title band and the
+% section page are filled with: the frame and the title of a box are its label, and a label is
+% where colour is still doing work. coltitle is set because the title bar is filled with
+% colframe, and the surface colour on tnfg reaches 4.52:1.
+\tcbset{enhanced,colback=tnbg,coltext=inkblack,
 boxrule=0.4pt,sharp corners,
 colframe=tnfg,coltitle=tnbg,fonttitle=\bfseries}

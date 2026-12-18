@@ -223,7 +223,7 @@
 				\draw[fill=tnbghighlight,draw=tnfggutter] (0,0) rectangle (4.6,3.6);
 				\draw[fill=tnbluezero,draw=tnfggutter] (0.5,0.35) rectangle (4.1,2.6);
 				\draw[fill=tnfg,draw=tnfg] (1.0,0.7) rectangle (3.6,1.7);
-				\node[tnfg] at (2.3,3.1) {\scriptsize\textbf{TAM \$4.2b}};
+				\node[inkblack] at (2.3,3.1) {\scriptsize\textbf{TAM \$4.2b}};
 				\node[tnbg] at (2.3,2.15) {\scriptsize\textbf{SAM \$880m}};
 				\node[tnbg] at (2.3,1.2) {\scriptsize\textbf{SOM \$64m}};
 			\end{tikzpicture}
@@ -400,7 +400,7 @@
 			\draw[tnfggutter,line width=0.8pt] (0,-0.4) -- (10.4,-0.4);
 			\foreach \x/\q in {0.6/Q1, 3.2/Q2, 5.8/Q3, 8.4/Q4} {
 				\draw[tnfggutter,line width=0.8pt] (\x,-0.55) -- (\x,-0.25);
-				\node[tnfgdark,font=\small] at (\x,-0.95) {\q};
+				\node[ggrey700,font=\small] at (\x,-0.95) {\q};
 			}
 			% bars
 			\draw[fill=tnblue,draw=none]  (0.6,2.3) rectangle (4.8,2.9);
@@ -426,7 +426,6 @@
 	\subsection{Channels}
 	\frame[t]{
 		\frametitle{Where the first 120 customers come from}
-		\framesubtitle{Plan for FY27, not actuals}
 
 		\begin{columns}[T]
 		\begin{column}{0.52\textwidth}
@@ -434,17 +433,23 @@
 				\draw[tnfggutter,line width=0.8pt] (0,0) -- (0,4.2);
 				\draw[tnfggutter,line width=0.8pt] (0,0) -- (6.0,0);
 				\foreach \y/\l in {0/0, 1.4/20, 2.8/40, 4.2/60} {
-					\node[tnfgdark,font=\scriptsize,anchor=east] at (-0.15,\y) {\l};
+					\node[ggrey700,font=\scriptsize,anchor=east] at (-0.15,\y) {\l};
 				}
 				\draw[fill=tnfg,draw=none]   (0.6,0) rectangle (1.8,3.78);
 				\draw[fill=tnblue,draw=none] (2.4,0) rectangle (3.6,2.52);
 				\draw[fill=tngreen,draw=none](4.2,0) rectangle (5.4,2.10);
-				\node[tnfgdark,font=\scriptsize] at (1.2,-0.4) {Direct};
-				\node[tnfgdark,font=\scriptsize] at (3.0,-0.4) {Partner};
-				\node[tnfgdark,font=\scriptsize] at (4.8,-0.4) {Self-serve};
-				\node[tnfg,font=\scriptsize\bfseries] at (1.2,4.05) {54};
-				\node[tnfg,font=\scriptsize\bfseries] at (3.0,2.79) {36};
-				\node[tnfg,font=\scriptsize\bfseries] at (4.8,2.37) {30};
+				% Axis labels name the bar; the numbers above it are the finding. The labels
+				% take ggrey700 at 4.79:1 and the numbers take the ink at 16.23:1, so the
+				% chart has the same two levels the prose does. ggrey600 would have matched
+				% the footer, but it reaches only 3.56:1 on the slide, and the footer gets
+				% away with that dimness because it sits on black. The fills keep the
+				% palette, because there the colour is the data and not decoration.
+				\node[ggrey700,font=\scriptsize] at (1.2,-0.4) {Direct};
+				\node[ggrey700,font=\scriptsize] at (3.0,-0.4) {Partner};
+				\node[ggrey700,font=\scriptsize] at (4.8,-0.4) {Self-serve};
+				\node[inkblack,font=\scriptsize\bfseries] at (1.2,4.05) {54};
+				\node[inkblack,font=\scriptsize\bfseries] at (3.0,2.79) {36};
+				\node[inkblack,font=\scriptsize\bfseries] at (4.8,2.37) {30};
 			\end{tikzpicture}
 		\end{column}
 		\begin{column}{0.44\textwidth}

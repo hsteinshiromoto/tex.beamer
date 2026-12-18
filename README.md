@@ -20,6 +20,7 @@ A Presentation Template for XeLaTeX
   - [6.3. Changing the layout](#63-changing-the-layout)
   - [6.4. The vertical budget](#64-the-vertical-budget)
 - [7. Colors](#7-colors)
+- [8. The demo deck](#8-the-demo-deck)
 
 # 3. Repository Structure
 
@@ -90,21 +91,25 @@ The navigation bar asks for `family=\sffamily` rather than naming a font of its 
 \setbeamerfont{section in head/foot}{family=\headerfont,size=\tiny}
 ```
 
-The bar sets its section names in letterspaced capitals. It uses `\navcaps`, which tracks at 10 units, and not the `\allcaps` the rest of a deck uses, which tracks at 15. Helvetica sets wider capitals than Jost\* at the same size, and at 15 units the three section names of the demo deck overflowed the bar by 2.88pt on every frame. Raise the tracking back toward 15 if you put the bar on a narrower typeface, and lower it if you add more sections.
+The bar prints each section's short name exactly as you wrote it. It uses `\navlabel`, which letterspaces at 5 units and changes no letter's case. Set the case you want in `\section[short]{long}`; the demo deck uses title case.
+
+The bar used to force uppercase with `\MakeTextUppercase` and track at 10 units to open the capitals up. Letterspacing is there to stop a run of capitals from closing up, and mixed case does not have that problem, so the tracking came down with the capitals. Mixed case is also narrower, which bought back the width: at 15 units in capitals the demo deck's section names overflowed the bar by 2.88pt on every frame. `\allcaps`, which the rest of a deck uses, still tracks at 15 and is untouched.
+
+The demo deck runs four sections plus an appendix. Keep the short names short if you add more.
 
 # 6. Slide Layout
 
 ## 6.1. Header
 
-A tinted bar runs across the top of every slide. It shows the name of each section. The
-current section is dark and the other sections are dim.
+A black bar runs across the top of every slide. It shows the name of each section. The
+current section is light and the other sections are dim.
 
 Under each section name sits one bullet per slide of that section. The bullet of the current
 slide is filled. The bullets together show the position of the slide in the whole deck.
 
 ## 6.2. Footer
 
-A tinted band runs across the bottom of every slide except the title slide. It shows three
+A black band runs across the bottom of every slide except the title slide. It shows three
 items. The short author goes on the left. The short title goes in the center. The slide
 number and the total go on the right.
 
@@ -124,7 +129,7 @@ band gives each item one third of the slide width.
 
 ## 6.3. Changing the layout
 
-The `headline` and `footline` templates sit under the `% Headline` and `% Footline` banners in `src/conf/settings.tex`. The colors use the Tokyo Night palette, which the same file defines. `tnbgdark` paints both bars. `tnblue` fills the progress bar and `tnfggutter` paints its track.
+The `headline` and `footline` templates sit under the `% Headline` and `% Footline` banners in `src/conf/settings.tex`. `chromeblack` paints both bars. `tnblue` fills the progress bar and `tnfggutter` paints its track; the bar sits on the slide, above the black band, so it is the one part of the chrome that still reads against `tnbg`.
 
 The header bar centers its contents with the `ht` and `dp` keys of its `beamercolorbox`. Their
 sum sets the height of the bar. Change one and change the other by the same amount, or the
@@ -136,6 +141,24 @@ the indent of the title together. `leftskip` adds to the left side alone, so use
 indent without a change to the height.
 
 `sep` and `leftskip` must always sum to 0.3cm, which is 8.5358pt. That is the left indent the stock beamer template uses, and the two keys share the job of producing it.
+
+### The side margin, and why the header gets none of its own
+
+0.3cm is the side margin of the whole deck. The frame title band builds it from `sep` plus `leftskip`, and the header gets it for free: `\insertnavigation` opens its hbox with `\hskip.3cm` and closes it with another, inside whatever width it is handed. See `beamerbasenavigation.sty`, lines 317 and 324.
+
+So the `headline` template hands it the full `\paperwidth` and adds nothing:
+
+```tex
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.3ex,dp=2.7ex]{section in head/foot}%
+    \insertnavigation{\paperwidth}%
+  \end{beamercolorbox}%
+}
+```
+
+It used to add `\hspace*{1.5em}` and hand over `\paperwidth-3em`. That stacked on top of beamer's own padding, so the bar carried 1.5em plus 0.3cm a side. At the header's size 1.5em is 8.70776pt, which put the section names 17.24pt from the paper edge against the frame title's 8.54pt, almost exactly double, and the bar read as narrower than the band under it.
+
+If you give `\insertnavigation` anything less than `\paperwidth`, the difference lands as extra margin and the bar stops matching the band. The footer is unaffected: its three `beamercolorbox`es indent with `\hspace*{1.5em}`, which is 8.70776pt and within 0.17pt of the 0.3cm margin, so it already lines up.
 
 ## 6.4. The vertical budget
 
@@ -185,7 +208,11 @@ Below about 18.0pt the padding runs out and the type itself has to shrink. Set t
 \setbeamerfont{frametitle}{size=\fontsize{12}{15}\selectfont}
 ```
 
-A frame subtitle adds a second strutted line of 12.0pt, which takes the band to 30.38pt and 12.4% of `\textheight`. No frame in the demo deck uses one.
+A frame subtitle adds a second strutted line of 12.0pt, which takes the band to 30.38pt and 12.4% of `\textheight`. Every content frame in the demo deck carries one, so the taller band is exercised on every build.
+
+The band sits inside the frame, and `\textheight` is fixed, so that 12.0pt comes out of the body. A frame with a subtitle has about one line less room for its content than the same frame without one. That is the whole cost, and it only bites on a frame that was already near full. The table of contents is the one frame in the demo deck that hit it: the contents list fills that frame exactly, so it has no subtitle.
+
+A frame with no `\framesubtitle` prints nothing extra. The template guards the second line with `\ifx\insertframesubtitle\@empty`, so an unset subtitle leaves no line, no strut and no gap, and the band stays at its one-line 18.38pt.
 
 # 7. Colors
 
@@ -220,16 +247,53 @@ Three commands set the surface, and every other color reads against them:
 | Role | Color | Value | On its ground |
 | --- | --- | --- | --- |
 | Slide background | `tnbg` | `#E1E2E7` | — |
-| Header and footer bands | `tnbgdark` | `#D0D5E3` | 1.13:1 on the slide |
+| Header and footer bands | `chromeblack` | `#000000` | 16.23:1 from the slide |
 | Body text | `tnfg` | `#3760BF` | 4.52:1 |
 | Filled bands: frame title, title page, section page | `tnfg` | `#3760BF` | 4.52:1 for `tnbg` on it |
 | Accent: bullets, rules, progress bar | `tnblue` | `#2E7DE9` | 3.11:1 |
-| Secondary text | `tnfgdark` | `#6172B0` | 3.15:1 on the bands |
-| Dim text in the header | `tndarkfive` | `#68709A` | 3.27:1 on the bands |
-| Current slide number | `tncyan` | `#007197` | 3.76:1 on the bands |
-| Progress bar track | `tnfggutter` | `#A8AECB` | 1.69:1 |
+| Current section in the header | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
+| Mini frames | `ggrey400` | `#BDBDBD` | 11.18:1 on the rails |
+| Dim section in the header | `ggrey500` | `#9E9E9E` | 7.84:1 on the rails |
+| Current slide number | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
+| Footer text | `ggrey600` | `#757575` | 4.56:1 on the rails |
+| Progress bar track | `tnfggutter` | `#A8AECB` | 1.69:1 on the slide |
 | `\alert` and alert blocks | `tnmagentatwo` | `#D20065` | 4.13:1 |
 | Example blocks | `tngreen` | `#587539` | 4.04:1 |
+
+## The black rails
+
+`chromeblack` is not a Tokyo Night color, and it is deliberately not given the `tn` prefix, so that nothing in the file claims it came from the palette.
+
+Day's own band surface, `tnbgdark`, sat only 1.13:1 from the slide. That cost every color about a tenth of its ratio when it moved onto a bar, and it left the whole of the chrome under 4.5:1. Black sits 16.23:1 from the slide, so the two rails now have more contrast to spend than anything else in the deck.
+
+It inverts which half of the palette the chrome can use. Day's accents are built for a light ground, so on black most of them fail: `tncyan` falls to 3.81:1, `tnfg` to 3.59:1, `tnbluefive` to 3.39:1. What works on black is Day's own light end, the colors it uses for dim text and for surfaces. The chrome now reads from the top of that list and the slide reads from the bottom, so the two no longer compete for the same colors.
+
+Three roles that could not reach 4.5:1 on the old band now clear it comfortably:
+
+| Role | On `tnbgdark` | On `chromeblack` |
+| --- | --- | --- |
+| Current section name | `tnfg`, 3.99:1 | `ggrey300`, 15.91:1 |
+| Dim section name | `tndarkfive`, 3.27:1 | `ggrey500`, 7.84:1 |
+| Footer text | `tnfgdark`, 3.15:1 | `ggrey600`, 4.56:1 |
+| Current slide number | `tncyan`, 3.76:1 | `ggrey300`, 15.91:1 |
+
+## The chrome is grey, and only the slide is blue
+
+Tokyo Night has no grey. Everything it calls dim is blue: `tnfgdark` is `#6172B0`, `tncomment` is `#848CB5`, `tnfggutter` is `#A8AECB`. On their own they look grey. Against a black rail they read as blue, and the chrome ends up competing with the content for the deck's accent.
+
+So the header and the footer are painted from the Material `ggrey` ramp near the top of `src/conf/settings.tex`, which holds the only truly neutral colors in the file. That ramp is a close match for the ratios it replaces, so the rails lost their hue without losing any contrast:
+
+| Role | Blue | Neutral |
+| --- | --- | --- |
+| Current section | `tnbg`, 16.23:1 | `ggrey300`, 15.91:1 |
+| Mini frames | `tnfggutter`, 9.58:1 | `ggrey400`, 11.18:1 |
+| Dim section | `tncomment`, 6.40:1 | `ggrey500`, 7.84:1 |
+| Current slide number | `tnbluezero`, 6.83:1 | `ggrey300`, 15.91:1 |
+| Footer text | `tnfgdark`, 4.54:1 | `ggrey600`, 4.56:1 |
+
+The slide number is the one accent left in the chrome. With the hue gone it has to make itself heard on brightness alone, so it goes to the top of the ramp rather than the middle, against the `ggrey600` of the band around it. The total after the slash stays in the footline color, so only the current number stands up.
+
+The `ggrey` ramp is therefore not legacy, although the rest of the Material colors beside it are. Blue now appears in exactly one place: the slide.
 
 ## Two blues, and why
 
@@ -239,14 +303,13 @@ The deck therefore carries two blues. `tnfg` is Day's deep foreground blue and f
 
 `beamercolorthemedefault.sty` hands `structure` down to four colors that do set text: `block title`, `caption name`, `titlelike` and `abstract title`, and the table of contents entries take it as well. `frametitle` gets its own color from `titlelike`. The other four are given `tnfg` in `src/conf/settings.tex`, so no line of text in a deck is left running at 3.11:1.
 
-Four places could not reach 4.5:1 with any Day color that still reads as the right role. `src/conf/settings.tex` names the number and the escape hatch at each one, rather than hiding it:
+One place is left that cannot reach 4.5:1. `src/conf/settings.tex` names the number and the escape hatch there, rather than hiding it:
 
 | Place | Ratio | Why it stays |
 | --- | --- | --- |
-| Section name in the header | 3.99:1 | The bands sit only 1.13:1 from the slide, so every color loses about a tenth of its ratio on them. The best foreground here is `tnbluefive` at 4.22:1, still under the bar. Only `tnbluesix` clears it, at 5.40:1, and it is a dark teal. |
-| Dim section name and mini frames | 3.27:1 | Nothing in Day is both dimmer than `tnfg` and above the bar. |
-| Footline | 3.15:1 | Same. The footline is deliberately the dimmest text in the deck. |
-| Digit in an enumerate marker | 3.11:1 | It sits on `tnblue` so that every marker stays on one blue. Point `enumerate item` and `item projected` at `tnfg` to lift it to 4.52:1. |
+| Digit in an enumerate marker | 3.11:1 | It sits on `tnblue` so that every marker in a deck stays on one blue. Move the `bg` of `enumerate item` and `item projected` to `tnfg` to lift it to 4.52:1, at the cost of an enumerate marker that no longer matches the itemize one. The `fg` must stay `tnbg`, or the digit and its box become the same color. |
+
+The other three places that used to sit here were all in the chrome, and the black rails fixed them. See [The black rails](#the-black-rails).
 
 Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. `\alert` has to read as louder than the body it interrupts, and Day's `tnred` reaches only 3.01:1, below the body's 4.52:1. `src/conf/settings.tex` therefore repoints both:
 
@@ -259,9 +322,40 @@ Beamer picks its own colors for `\alert` and for the `alertblock` and `examplebl
 
 `block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on a band.
 
-The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles.
+The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles. The `ggrey` ramp among them is the exception: it is live, because it paints the chrome. See [The chrome is grey](#the-chrome-is-grey-and-only-the-slide-is-blue).
 
 Two things do not follow the palette, because they are content and not theme:
 
 - `src/imgs/logo.eps` is black line art, which suits the light slide. A light logo of your own would now be the one that disappears.
 - The post-it block and the white block carry their own paper color, not the slide's. Both set `coltext=tnfg` in `src/conf/environments.tex`, which reaches 5.07:1 on the post-it yellow and 5.85:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. They now take `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1, which is above the 3:1 an edge needs.
+
+# 8. The demo deck
+
+Everything below `\begin{document}` in `src/main.tex` is a demo, not part of the template. Delete it and write your own deck.
+
+It is a fictional go-to-market plan for a product called Meridian Flow. The point of the content is that it gives every Beamer feature something real to carry, so a feature that breaks under the theme breaks visibly on a build rather than the first time you use it.
+
+| Frame | What it exercises |
+| --- | --- |
+| Title | `\subtitle`, which sits under the title inside the band |
+| What we will cover | `\tableofcontents`, and the only content frame with no `\framesubtitle` |
+| Finance teams close the books by hand | `\framesubtitle`, `[<+->]` on `itemize`, `\uncover`, `block` and `alertblock` side by side |
+| The reachable market | TikZ drawn from the palette, `description`, `\pause`, `exampleblock` |
+| Three segments | `booktabs` table with `\toprule`, `\midrule` and `\bottomrule`, `\alert` inside a block |
+| Meridian Flow closes the books | `[<+->]` on `enumerate`, `\only` swapping one block for another |
+| What we have that they do not | A wider `booktabs` table at `\small` |
+| Three tiers | Three `tcolorbox`es in `columns`, one of them `\whiteblock`, one `\postitblock`, plus `\tboxed` |
+| What the beta showed | `\footnote` inside a `tcolorbox`, `\hyperlink` with `\beamergotobutton` |
+| Four quarters to a launch | A TikZ timeline with a `\foreach` axis |
+| Where the customers come from | A TikZ bar chart, per-item overlay specifications |
+| What would make this plan wrong | A three-column table, `alertblock` |
+| Three decisions | `[<+->]` on `enumerate`, `\tboxed` for a figure in running text |
+| Assumptions | `\appendix`, so `appendixnumberbeamer` stops the frame counting, and `\beamerreturnbutton` |
+
+Two constraints the demo keeps, and you should too:
+
+- **Four sections plus an appendix, with short names.** The header bar fits the section names on one line. `\section[short]{long}` puts the short form in the bar and the long form on the section page.
+- **A frame with a subtitle gets about one line less.** The band grows by 12.0pt, `\textheight` is fixed, so the body pays for it. Every content frame carries a subtitle except the table of contents, which the contents list already fills.
+- **A subtitle should say what backs the title.** The titles in the demo deck are claims, and each subtitle gives the source, the sample or the scope behind the claim: `11 accounts, July to October 2026`, `List price, before any discount`, `Plan for FY27, not actuals`. A subtitle that only restates the title is worth 12.0pt less than the space it takes.
+
+The demo uses `booktabs` and nothing else beyond what the template already loads. `booktabs` is in `texlive-latex-recommended`, which the `texlive` package in `Dockerfile.base` pulls in. `pgfplots` and `siunitx` are deliberately not used, because they are not in that set: the two charts are drawn with plain TikZ instead.

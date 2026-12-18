@@ -112,19 +112,28 @@
     FillColor=tnbg,
     LineWidth=.1ex,
     }{\inserttitle}}}};
-% The subtitle sits below current page.east, so its ground is the bare lower half and not the
-% band. tnfgdark reaches 3.57:1 there, down from 9.95:1 on the old black slide. The subtitle
-% is \Large, so it clears the 3:1 that large text needs, but not the 4.5:1 of the body.
-\node[anchor=east]
-  at ([yshift=-60pt,xshift=-20pt]current page.east) (subtitle)
-  {\parbox[t]{.6\paperwidth}{\raggedleft\usebeamerfont{subtitle}\textcolor{tnfgdark}{\insertsubtitle}}};
+% The subtitle used to sit at the east edge, 60pt below the middle of the page. That is the
+% bare lower half, which is also where the author node is centred, so the two printed on top
+% of each other. No deck had ever set \subtitle, so nothing showed it until now.
+%
+% It now sits under the title and inside the band, which is where a reader looks for it. The
+% band is filled with tnfg, so the subtitle takes tnbg and reaches 4.52:1 on it. An empty
+% \subtitle leaves an empty node here and changes nothing.
+\node[anchor=north]
+  at ([yshift=28pt,xshift=0pt]current page.center) (subtitle)
+  {\parbox[t]{.8\textwidth}{\centering\usebeamerfont{subtitle}\textcolor{tnbg}{\insertsubtitle}}};
 \end{tikzpicture}
 }
 
 
-\title[XeLaTeX Template]{My XeLaTeX Template}
+% The demo deck is a fictional go-to-market plan. It exists to exercise the template, so it
+% uses a Beamer feature on every frame: overlays, columns, the three block kinds, booktabs
+% tables, TikZ drawn from the palette, a frame subtitle, hyperlink buttons and an appendix.
+% Replace all of it. Nothing below \begin{document} is part of the template.
+\title[Meridian Flow]{Meridian Flow}
+\subtitle{Go-to-market plan for FY27}
 \author[h.stein.shiromoto@gmail.com]{Humberto \sc Stein Shiromoto}
-\institute{The University of Sydney}
+\institute{Meridian}
 \date[19/05/15]{\today}
 \titlegraphic{
 \begin{minipage}[b]{0.95\linewidth}
@@ -164,112 +173,401 @@
 		}
 
 		\frame[t]{
-		\frametitle{Presentation Contents}
+		% No subtitle here on purpose. The table of contents fills its frame exactly, so the
+		% 12.0pt a subtitle takes out of the body overflows it, and "Three decisions at the
+		% end" was the one line in this deck that a subtitle did not need to carry.
+		\frametitle{What we will cover}
 			\tableofcontents
 		}
 
 	}
 
-	\section[Text, items, equations, and figures]{Tests with text, items, equations, and figures}
-	\subsection[First subsection]{Text and Equations}
-	\frame[c]{
-		\frametitle{The first frame: text}
-		\begin{adjustwidth}{-2em}{-2em}
-		\blindtext
-		\end{adjustwidth}
+	\section[Opportunity]{The opportunity}
+
+	\subsection{The problem}
+	\frame[t]{
+		\frametitle{Finance teams close the books by hand}
+		\framesubtitle{Survey of 312 mid-market controllers, October 2026}
+
+		\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{itemize}[<+->]
+				\item \textbf{11 days} to close a month, against a 5 day target.
+				\item \textbf{64\%} of reconciliations are a spreadsheet and an email.
+				\item \textbf{1 in 7} closes is reopened after an error is found.
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\uncover<2->{%
+			\begin{block}{What it costs}
+				A 400 person company loses \textbf{2.1 FTE} of controller time a year.
+			\end{block}}
+
+			\uncover<3->{%
+			\begin{alertblock}{Why now}
+				Two of the three incumbents shipped an API this year. The data is finally reachable.
+			\end{alertblock}}
+		\end{column}
+		\end{columns}
 	}
 
-	\frame[c]{
-		\frametitle{The First Frame: equation}
-		\begin{adjustwidth}{-2em}{-2em}
-		$$\oint_{i\in \mathbb{Z}} x_i$$
-		\end{adjustwidth}
+	\subsection{Market}
+	\frame[t]{
+		\frametitle{The reachable market is \$880m}
+		\framesubtitle{Top-down, from registry counts in six countries}
+
+		\begin{columns}[T]
+		\begin{column}{0.46\textwidth}
+			\centering
+			\begin{tikzpicture}[scale=0.74]
+				\draw[fill=tnbghighlight,draw=tnfggutter] (0,0) rectangle (4.6,3.6);
+				\draw[fill=tnbluezero,draw=tnfggutter] (0.5,0.35) rectangle (4.1,2.6);
+				\draw[fill=tnfg,draw=tnfg] (1.0,0.7) rectangle (3.6,1.7);
+				\node[tnfg] at (2.3,3.1) {\scriptsize\textbf{TAM \$4.2b}};
+				\node[tnbg] at (2.3,2.15) {\scriptsize\textbf{SAM \$880m}};
+				\node[tnbg] at (2.3,1.2) {\scriptsize\textbf{SOM \$64m}};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+			\begin{description}
+				\item[TAM] Every finance team of 100 to 5000 staff.
+				\item[SAM] Those on a ledger we can already read.
+				\item[SOM] What 14 people can reach in three years.
+			\end{description}
+
+			\pause
+			\begin{exampleblock}{The share we need}
+				\$64m of SOM at a \$40k average contract is \textbf{1600 customers}. We plan for 120 in year one.
+			\end{exampleblock}
+		\end{column}
+		\end{columns}
 	}
 
-	\subsection{Items and lists}
-	\frame[c]{
-		\frametitle{The second frame: items}
-		\begin{adjustwidth}{-2em}{-2em}
-		\blindlist{itemize}[3]
-		\end{adjustwidth}
+	\subsection{Segments}
+	\frame[t]{
+		\frametitle{Three segments, one of them first}
+		\framesubtitle{Account counts from the same registries}
+
+		\begin{center}
+		\small
+		\begin{tabular}{@{}lrrl@{}}
+			\toprule
+			\textbf{Segment} & \textbf{Accounts} & \textbf{Contract} & \textbf{Motion} \\
+			\midrule
+			Scale-up, 100--500   & 14\,200 & \$12k  & Self-serve \\
+			Mid-market, 500--2000 &  6\,400 & \$40k  & Inside sales \\
+			Enterprise, 2000+    &  1\,900 & \$110k & Field + partner \\
+			\bottomrule
+		\end{tabular}
+		\end{center}
+
+		\pause
+		\begin{block}{Where we start}
+			\alert{Mid-market first.} It is the only segment where one seller can close a deal inside a quarter without a partner, and the contract still pays for the seller.
+		\end{block}
 	}
 
-	\frame[c]{
-		\frametitle{The third frame: numbered items}
-		\begin{adjustwidth}{-2em}{-2em}
-		\blindlist{enumerate}[5]
-		\end{adjustwidth}
+	\section[Product]{The product}
+
+	\subsection{What it does}
+	\frame[t]{
+		\frametitle{Meridian Flow closes the books in four steps}
+		\framesubtitle{Live with beta accounts since July 2026}
+
+		\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\begin{enumerate}[<+->]
+				\item \textbf{Pull.} Read the ledger, the bank and the billing system through their APIs.
+				\item \textbf{Match.} Reconcile line by line and flag only what does not agree.
+				\item \textbf{Explain.} Write the variance note a reviewer would have written.
+				\item \textbf{Sign off.} Route the exceptions to a named owner with an audit trail.
+			\end{enumerate}
+		\end{column}
+		\begin{column}{0.46\textwidth}
+			\only<1-2>{%
+			\begin{block}{Steps 1 and 2 are the moat}
+				Nobody else reads all three systems. The match rate is what the customer buys.
+			\end{block}}
+			\only<3->{%
+			\begin{exampleblock}{Measured in the beta}
+				\textbf{93\%} of lines matched with no human touch, across 11 beta accounts and 4 months.
+			\end{exampleblock}}
+
+			\uncover<4->{%
+			\begin{alertblock}{Still open}
+				Sign off needs a controller to trust it. That is a change of habit, not a feature.
+			\end{alertblock}}
+		\end{column}
+		\end{columns}
 	}
 
-	\frame[c]{
-		\frametitle{The fourth frame: description list}
-		\begin{adjustwidth}{-2em}{-2em}
-		\blindlist{description}[2]
-		\end{adjustwidth}
+	\subsection{Competition}
+	\frame[t]{
+		\frametitle{What we have that they do not}
+		\framesubtitle{Public documentation, and two sales bake-offs}
+
+		\begin{center}
+		\small
+		\begin{tabular}{@{}lcccc@{}}
+			\toprule
+			 & \textbf{Flow} & \textbf{Rival A} & \textbf{Rival B} & \textbf{Manual} \\
+			\midrule
+			Reads the ledger    & Yes & Yes & Yes & No  \\
+			Reads the bank      & Yes & Yes & No  & No  \\
+			Reads billing       & Yes & No  & No  & No  \\
+			Writes the note     & Yes & No  & No  & No  \\
+			Audit trail         & Yes & Yes & Yes & No  \\
+			\midrule
+			Time to first close & \textbf{2 weeks} & 9 weeks & 6 weeks & --- \\
+			\bottomrule
+		\end{tabular}
+		\end{center}
+
+		\pause
+		\begin{block}{The one line to say}
+			\alert{Two weeks to a first close}, against nine for the incumbent. The buyer feels that before they feel the match rate.
+		\end{block}
 	}
 
-	\subsection{Figure}
+	\subsection{Pricing}
 	\frame[c]{
-		\frametitle{The Second Frame: a figure}
-		\begin{adjustwidth}{-2em}{-2em}
-		% \begin{figure}[htpb!]
-		% 	\centering
-		% 	\scalebox{0.75}{\input{../imgs/set_evolution.eps_tex}}
-		% \end{figure}
-		\end{adjustwidth}
-		}
-	\section{Tests with boxes}
-	\subsection{Box without shadows}
-	\frame[c]{
-		\frametitle{Without shadows}
+		\frametitle{Three tiers, priced on entities}
+		\framesubtitle{List price, before any discount}
 
-		\begin{tcolorbox}[title=A test]
-			This is an equation
-			\begin{equation*}
-				\int_{X(t,\mathbf{Z})}\rho\,dx-\int_\mathbf{Z}=\int_0^t\int_{X(s,\mathbf{Z})}\nabla(\rho f)(x)\,dx
-			\end{equation*}
-		\end{tcolorbox}\par\bigskip
-		\begin{tcolorbox}
-			This is a tcolorbox.
-		\end{tcolorbox}\par\bigskip
-}
+		\begin{columns}[T]
+		\begin{column}{0.31\textwidth}
+			\begin{tcolorbox}[code={\pgfkeysalsofrom\whiteblock},title=Starter]
+				\raggedright
+				\textbf{\$12k} a year \\[0.4em]
+				1 entity, 2 sources \\
+				Self-serve, no seller
+			\end{tcolorbox}
+		\end{column}
+		\begin{column}{0.31\textwidth}
+			\begin{tcolorbox}[title=Team]
+				\raggedright
+				\textbf{\$40k} a year \\[0.4em]
+				5 entities, all sources \\
+				Inside sales
+			\end{tcolorbox}
+		\end{column}
+		\begin{column}{0.31\textwidth}
+			\begin{tcolorbox}[code={\pgfkeysalsofrom\postitblock},title=Scale]
+				\raggedright
+				\textbf{\$110k} a year \\[0.4em]
+				Unlimited entities \\
+				Field sales, SSO, SLA
+			\end{tcolorbox}
+		\end{column}
+		\end{columns}
 
-	\subsection{Midday Shadows}
+		\vspace{1em}
+		\begin{center}
+			Blended average contract \tboxed{\$40k} \quad against a plan of \tboxed{\$38k}
+		\end{center}
+	}
 
-	\frame[c]{
-	\frametitle{Small boxes with midday, and lifted shadows}
+	\subsection{Evidence}
+	\frame[t]{
+		\frametitle{What the beta actually showed}
+		\framesubtitle{11 accounts, July to October 2026}
+		\hypertarget{evidence}{}
 
-		\begin{tcolorbox}[code={\pgfkeysalsofrom\postitblock},drop lifted shadow,hbox]
-			Test.
+		\begin{tcolorbox}[title=Result]
+			The median close fell from \textbf{11 days to 4 days}, and no account reopened a close after sign off.\footnote{Two accounts are excluded: they changed general ledger mid-beta.}
 		\end{tcolorbox}
-		\begin{tcolorbox}[code={\pgfkeysalsofrom\whiteblock},drop lifted shadow,hbox]
-			Test.
+
+		\pause
+		\begin{tcolorbox}[title=What we cannot claim yet]
+			Every beta account was mid-market, on one of two ledgers. We have \alert{no evidence} for enterprise, or for the long tail of ledgers.
+		\end{tcolorbox}
+
+		\begin{center}
+			\hyperlink{assumptions}{\beamergotobutton{Assumptions behind these numbers}}
+		\end{center}
+	}
+
+	\section[Go To Market]{Go to market}
+
+	\subsection{Launch plan}
+	\frame[t]{
+		\frametitle{Four quarters to a full launch}
+		\framesubtitle{FY27, starting 1 July}
+
+		\begin{center}
+		\begin{tikzpicture}[scale=0.92]
+			% axis
+			\draw[tnfggutter,line width=0.8pt] (0,-0.4) -- (10.4,-0.4);
+			\foreach \x/\q in {0.6/Q1, 3.2/Q2, 5.8/Q3, 8.4/Q4} {
+				\draw[tnfggutter,line width=0.8pt] (\x,-0.55) -- (\x,-0.25);
+				\node[tnfgdark,font=\small] at (\x,-0.95) {\q};
+			}
+			% bars
+			\draw[fill=tnblue,draw=none]  (0.6,2.3) rectangle (4.8,2.9);
+			\node[tnbg,font=\scriptsize\bfseries] at (2.7,2.6) {Closed beta, 11 accounts};
+
+			\draw[fill=tnfg,draw=none]    (3.2,1.5) rectangle (8.0,2.1);
+			\node[tnbg,font=\scriptsize\bfseries] at (5.6,1.8) {General availability};
+
+			\draw[fill=tngreen,draw=none] (5.8,0.7) rectangle (10.4,1.3);
+			\node[tnbg,font=\scriptsize\bfseries] at (8.1,1.0) {Partner channel live};
+
+			\draw[fill=tnorange,draw=none] (8.4,-0.1) rectangle (10.4,0.5);
+			\node[tnbg,font=\scriptsize\bfseries] at (9.4,0.2) {Enterprise};
+		\end{tikzpicture}
+		\end{center}
+
+		\pause
+		\begin{block}{The gate between Q2 and Q3}
+			A partner will not carry the product until the first close takes two weeks without us in the room. That is the one date the plan cannot slip.
+		\end{block}
+	}
+
+	\subsection{Channels}
+	\frame[t]{
+		\frametitle{Where the first 120 customers come from}
+		\framesubtitle{Plan for FY27, not actuals}
+
+		\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+			\begin{tikzpicture}[scale=0.78]
+				\draw[tnfggutter,line width=0.8pt] (0,0) -- (0,4.2);
+				\draw[tnfggutter,line width=0.8pt] (0,0) -- (6.0,0);
+				\foreach \y/\l in {0/0, 1.4/20, 2.8/40, 4.2/60} {
+					\node[tnfgdark,font=\scriptsize,anchor=east] at (-0.15,\y) {\l};
+				}
+				\draw[fill=tnfg,draw=none]   (0.6,0) rectangle (1.8,3.78);
+				\draw[fill=tnblue,draw=none] (2.4,0) rectangle (3.6,2.52);
+				\draw[fill=tngreen,draw=none](4.2,0) rectangle (5.4,2.10);
+				\node[tnfgdark,font=\scriptsize] at (1.2,-0.4) {Direct};
+				\node[tnfgdark,font=\scriptsize] at (3.0,-0.4) {Partner};
+				\node[tnfgdark,font=\scriptsize] at (4.8,-0.4) {Self-serve};
+				\node[tnfg,font=\scriptsize\bfseries] at (1.2,4.05) {54};
+				\node[tnfg,font=\scriptsize\bfseries] at (3.0,2.79) {36};
+				\node[tnfg,font=\scriptsize\bfseries] at (4.8,2.37) {30};
+			\end{tikzpicture}
+		\end{column}
+		\begin{column}{0.44\textwidth}
+			\begin{itemize}
+				\item<1-> \textbf{Direct, 54.} Six sellers at 9 closes each.
+				\item<2-> \textbf{Partner, 36.} Two partners, live from Q3 only.
+				\item<3-> \textbf{Self-serve, 30.} Starter tier, no seller touches it.
+			\end{itemize}
+
+			\uncover<4->{%
+			\begin{alertblock}{The fragile third}
+				The partner number assumes both partners sign in Q2. One slipping costs \textbf{18 customers} and \$720k.
+			\end{alertblock}}
+		\end{column}
+		\end{columns}
+	}
+
+	\subsection{Risks}
+	\frame[t]{
+		\frametitle{What would make this plan wrong}
+		\framesubtitle{Ordered by what each one costs us}
+
+		\begin{center}
+		\small
+		\begin{tabular}{@{}lll@{}}
+			\toprule
+			\textbf{Risk} & \textbf{What we would see} & \textbf{Costs us} \\
+			\midrule
+			Partners slip past Q2     & No signature by 30 June   & \$720k \\
+			Match rate falls          & Below 85\% in 2 accounts  & 3 months \\
+			Rival A ships billing     & Their release notes       & The pitch \\
+			Controllers will not sign & Beta stays on manual      & The thesis \\
+			\bottomrule
+		\end{tabular}
+		\end{center}
+
+		\pause
+		\begin{alertblock}{The one that is not hedged}
+			Three of the four have a fallback. \alert{Sign-off trust does not.} If controllers will not sign, the product is a report and not a close.
+		\end{alertblock}
+	}
+
+	\section[The Ask]{The ask}
+
+	\subsection{Decision}
+	\frame[t]{
+		\frametitle{Three decisions, today}
+		\framesubtitle{Each one gates the quarter after it}
+
+		\begin{enumerate}[<+->]
+			\item \textbf{Fund the go-to-market team.} Six sellers and two partner managers, \tboxed{\$2.4m} for FY27.
+			\item \textbf{Hold the Q2 general availability date.} It is the gate the partner channel sits behind.
+			\item \textbf{Approve the enterprise tier build}, or cut it and reinvest the quarter in ledger coverage.
+		\end{enumerate}
+
+		\uncover<4->{%
+		\vspace{0.6em}
+		\begin{exampleblock}{What you get for it}
+			120 customers, \textbf{\$4.8m} of new annual recurring revenue, and a payback of \textbf{14 months} at a customer acquisition cost of \$18k.
+		\end{exampleblock}}
+	}
+
+	\subsection{Next steps}
+	\frame[t]{
+		\frametitle{If you say yes}
+		\framesubtitle{This week, then the next review}
+
+		\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\begin{block}{This week}
+				\begin{itemize}
+					\item Open the six seller roles.
+					\item Send the partner term sheet to both candidates.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\begin{block}{Before the next review}
+				\begin{itemize}
+					\item Match rate on two new ledgers.
+					\item Sign-off rate across the beta cohort.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\end{columns}
+
+		\vspace{1em}
+		\begin{tcolorbox}[title=The number to watch]
+			\textbf{Sign-off rate.} Everything else in this deck is already measured. That one is not, and it decides whether the product is a close or a report.
 		\end{tcolorbox}
 	}
 
-	\section{Theorem-like environments}
-	\subsection{Theorem environments}
-	\frame[c]{
-		\frametitle{A Title}
-		\begin{tcolorbox}[title=Theorem]
-			Test
-		\end{tcolorbox}
-	}
+	% ---
+	% Appendix. appendixnumberbeamer, loaded in conf/settings.tex, stops the appendix
+	% frames from counting towards the total in the footline.
+	% ---
+	\appendix
 
-	\subsection{Definition environments}
-	\frame[c]{
-		\frametitle{A Title}
-		\begin{tcolorbox}[title=Definiton]
-			Test
-		\end{tcolorbox}
-	}
+	\section[Appendix]{Appendix}
+	\subsection{Assumptions}
+	\frame[t]{
+		\frametitle{Assumptions behind the numbers}
+		\framesubtitle{Every figure in this deck traces to a row here}
+		\hypertarget{assumptions}{}
 
-	\subsection{Example environments}
-	\frame[c]{
-		\frametitle{A Title}
-		\begin{tcolorbox}[title=Example]
-			Test
-		\end{tcolorbox}
+		\begin{center}
+		\small
+		\begin{tabular}{@{}llr@{}}
+			\toprule
+			\textbf{Input} & \textbf{Source} & \textbf{Value} \\
+			\midrule
+			Average contract value    & Beta pricing, blended      & \$40k \\
+			Closes per seller a year  & Two comparable companies   & 9 \\
+			Customer acquisition cost & Sales and marketing/closes & \$18k \\
+			Gross margin              & FY26 actual, hosting only  & 78\% \\
+			Addressable accounts      & Registries, 6 countries    & 22\,500 \\
+			\bottomrule
+		\end{tabular}
+		\end{center}
+
+		\begin{center}
+			\hyperlink{evidence}{\beamerreturnbutton{Back to the evidence}}
+		\end{center}
 	}
 
 \end{document}

@@ -190,12 +190,18 @@ bibencoding=utf8]{biblatex}
 % official.
 %
 % Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the
-% black surfaces this replaced reached 13.01:1, and its band surface sits only 1.13:1 from
-% the slide. Every ratio quoted further down was recomputed against these values. Where no Day
-% colour reaches 4.5:1 for the role, the comment says so instead of hiding it.
+% black surfaces this replaced reached 13.01:1, and its own band surface tnbgdark sits only
+% 1.13:1 from the slide. That last figure is why the header and the footer are no longer
+% filled from the palette at all: they take chromeblack, defined below the accents. tnbgdark
+% and tnbgdarkone stay defined but nothing in the template uses them now.
 %
-% The Material colours above stay defined, so that a deck written against an older version
-% of this template still compiles.
+% Every ratio quoted further down was recomputed against these values. Where no Day colour
+% reaches 4.5:1 for the role, the comment says so instead of hiding it.
+%
+% The Material colours above stay defined so that a deck written against an older version of
+% this template still compiles. The ggrey ramp among them is not legacy: Tokyo Night has no
+% neutral grey, so the header and the footer are painted from that ramp. See the note beside
+% chromeblack below.
 
 % Surfaces. In Day the band surfaces are darker than the slide, which is the dark styles
 % inverted, so a band still reads as deeper than the canvas. To move to another style, take
@@ -234,6 +240,31 @@ bibencoding=utf8]{biblatex}
 \definecolor{tnyellow}{HTML}{8C6C3E}
 \definecolor{tnred}{HTML}{F52A65}
 \definecolor{tnredone}{HTML}{C64343}
+
+% The chrome rail. This is not a Tokyo Night colour, and the tn prefix is withheld on purpose
+% so that nothing here claims to come from the palette. The header bar and the footer band are
+% filled with it, which puts two black rails around a light slide.
+\definecolor{chromeblack}{HTML}{000000}
+
+% The chrome is neutral grey, and the slide is the only place the palette's blue appears.
+%
+% Tokyo Night has no grey. Every colour it calls dim is blue: tnfgdark is 6172B0, tncomment is
+% 848CB5, tnfggutter is A8AECB. Read on their own they look grey, but against the black rail
+% they read as blue, and the chrome ended up competing with the content for the deck's accent.
+%
+% The chrome therefore takes the Material greys defined above, which are the only truly
+% neutral colours in this file. They are a close match for the ratios they replace, so the
+% rails lose their hue without losing any contrast:
+%
+%   role                 was                       now
+%   current section      tnbg        16.23:1       ggrey300  15.91:1
+%   mini frames          tnfggutter   9.58:1       ggrey400  11.18:1
+%   dim section          tncomment    6.40:1       ggrey500   7.84:1
+%   current slide no.    tnbluezero   6.83:1       ggrey300  15.91:1
+%   footer text          tnfgdark     4.54:1       ggrey600   4.56:1
+%
+% The slide number is the one accent left in the chrome, and with the hue gone it has to make
+% itself heard on brightness alone, so it goes to the top of the ramp rather than the middle.
 
 % The slide surface. Every colour further down reads against tnbg, so these come first.
 % tnfg on tnbg reaches 4.52:1, which is the whole contrast Day offers for body text.
@@ -275,6 +306,10 @@ bibencoding=utf8]{biblatex}
 \usetikzlibrary{calc}
 
 \usepackage{multimedia,animate, colortbl}
+
+% booktabs gives \toprule, \midrule and \bottomrule. It is in texlive-latex-recommended, which
+% the texlive package in Dockerfile.base pulls in, so the CI image already carries it.
+\usepackage{booktabs}
 
 \usepackage{tcolorbox}
 \tcbuselibrary{skins,theorems}
@@ -487,44 +522,63 @@ pdfproducer={}
 % ---
 % Flat bar: \insertnavigation draws the section names together with the mini frames
 % that show how far into the deck the current slide sits.
-% Day puts its band surface only 1.13:1 away from its slide surface, so every text colour
-% loses about a tenth of its ratio when it moves from the slide onto this bar. The active
-% section name is tnfg at 3.99:1, down from the 4.52:1 the same colour carries on the slide.
-% Of the Day colours that still read as a foreground, tnbluefive is the highest here at
-% 4.22:1, and it does not clear 4.5:1 either. tnbluesix is the only colour in the palette that
-% does, at 5.40:1, but it is a dark teal and would not read as the deck's own blue. If the bar
-% is unreadable in a given room, that is the colour to move to.
-\setbeamercolor{section in head/foot}{fg=tnfg,bg=tnbgdark}
-% tncomment is the palette's dimmest text colour and reaches only 2.24:1 on tnbgdark, which is
-% too low for the \tiny header. tndarkfive reaches 3.27:1 and still reads as the dim state.
-\setbeamercolor{mini frame}{fg=tndarkfive,bg=tnbgdark}
+% The bar is filled with chromeblack. Day's own band surface sat only 1.13:1 from the slide,
+% which cost every colour on it about a tenth of its ratio and left the whole bar under
+% 4.5:1. Black is 16.23:1 from the slide, so the bar now has more contrast to spend than
+% anything else in the deck, and the three states of the bar can be told apart on brightness
+% alone.
+%
+% The three states of the bar are told apart on brightness alone, which is why they can all be
+% the same neutral grey. The active section is ggrey300 at 15.91:1, the mini frames sit under
+% it at 11.18:1, and the dim section names are ggrey500 at 7.84:1.
+\setbeamercolor{section in head/foot}{fg=ggrey300,bg=chromeblack}
+\setbeamercolor{mini frame}{fg=ggrey400,bg=chromeblack}
 % The navigation bar uses the body typeface, not the chrome one. \sffamily is whichever of
 % Helvetica or TeX Gyre Heros \setsansfont resolved to at the top of this file, so the bar
 % follows that choice without repeating the conditional. The footline still uses \headerfont.
 \setbeamerfont{section in head/foot}{family=\sffamily,size=\tiny}
 \setbeamersize{mini frame size=1.6mm}
 
-% \allcaps is the letterspaced uppercase helper defined in conf/commands.tex. It tracks at 15
-% units, which suited Jost. Helvetica sets wider caps at the same size, and at 15 the three
-% section names overflowed the bar by 2.88pt on every frame. \navcaps tracks the bar alone, so
-% \allcaps keeps its value everywhere else in a deck.
-\newcommand{\navcaps}[1]{\textls[10]{\MakeTextUppercase{#1}}}
-\setbeamertemplate{section in head/foot}{\navcaps{\insertsectionhead}}
+% The bar used to force every section name to uppercase with \MakeTextUppercase, and track it
+% at 10 units to open the capitals up. It now prints the short name exactly as the author
+% wrote it, so the case of a section name is the author's choice and not the template's.
+%
+% The tracking drops from 10 to 5 with the capitals. Letterspacing is there to stop a run of
+% capitals from closing up, and mixed case does not have that problem; at 10 units the
+% lowercase came apart. Set the case you want in \section[short]{long}.
+%
+% This also buys back width. Mixed case is narrower than the same words in capitals, so the
+% bar that used to overflow by 2.88pt at 15 units now has room to spare. \allcaps, the
+% letterspaced uppercase helper in conf/commands.tex, is untouched and still tracks at 15 for
+% everything else in a deck.
+\newcommand{\navlabel}[1]{\textls[5]{#1}}
+\setbeamertemplate{section in head/foot}{\navlabel{\insertsectionhead}}
 \setbeamertemplate{section in head/foot shaded}{%
-  \color{tndarkfive}\navcaps{\insertsectionhead}}
+  \color{ggrey500}\navlabel{\insertsectionhead}}
 
+% \insertnavigation pads itself. beamerbasenavigation.sty line 317 opens its hbox with
+% \hskip.3cm and line 324 closes it with another, inside whatever width it is given. The
+% template used to add \hspace*{1.5em} on top of that and then hand it \paperwidth-3em, so
+% the bar carried 1.5em plus 0.3cm on each side. At this size 1.5em is 8.70776pt, which put
+% the section names 17.24pt from the paper edge against the 8.54pt of the frame title band,
+% almost exactly double, and the bar read as narrower than the band under it.
+%
+% Handing it the full \paperwidth and adding nothing leaves its own 0.3cm, which is 8.53583pt
+% and is the same 0.3cm the frame title band is built from. The two now line up to within
+% 0.005pt, and the magic number is gone rather than retuned.
 \setbeamertemplate{headline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=2.3ex,dp=2.7ex]{section in head/foot}%
-    \hspace*{1.5em}\insertnavigation{\dimexpr\paperwidth-3em\relax}%
+    \insertnavigation{\paperwidth}%
   \end{beamercolorbox}%
 }
 
 % ---
 % Footline
 % ---
-% tnfgdark on tnbgdark reaches 3.15:1. The footline is deliberately the dimmest text in the
-% deck, and Day has nothing that is both dimmer than tnfg and above 4.5:1 on this band.
-\setbeamercolor{footline}{fg=tnfgdark,bg=tnbgdark}
+% The footer takes the same black rail and the same neutral grey as the header. ggrey600
+% reaches 4.56:1 on it, against the 3.15:1 that tnfgdark reached on the old tinted band. It is
+% still the dimmest text in the deck, and it clears the bar for small text.
+\setbeamercolor{footline}{fg=ggrey600,bg=chromeblack}
 \setbeamerfont{footline}{family=\headerfont,size=\tiny}
 
 % Deck position, drawn as the top edge of the footline band. Guarded because
@@ -566,7 +620,11 @@ pdfproducer={}
     \usebeamerfont{footline}\insertshorttitle
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.4ex,dp=1.6ex,right]{footline}%
-    \usebeamerfont{footline}\textcolor{tncyan}{\insertframenumber}\,/\,\inserttotalframenumber\hspace*{1.5em}
+    % The current frame number is the one accent in the footer, and with the chrome neutral it
+    % has no hue left to carry that. ggrey300 at 15.91:1 against the ggrey600 of the band
+    % around it at 4.56:1 is a wide enough gap to read as an accent on brightness alone. The
+    % total after the slash stays in the footline colour, so only the current number stands up.
+    \usebeamerfont{footline}\textcolor{ggrey300}{\insertframenumber}\,/\,\inserttotalframenumber\hspace*{1.5em}
   \end{beamercolorbox}%
   }%
   }%

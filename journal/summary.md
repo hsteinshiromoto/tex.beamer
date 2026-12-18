@@ -2,6 +2,36 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Align the header bar with the frame title band
+
+The header applied the deck's 0.3cm side margin twice. `\insertnavigation` pads itself, with `\hskip.3cm` at both ends of its hbox (`beamerbasenavigation.sty`, lines 317 and 324), and the template added `\hspace*{1.5em}` on top and handed over `\paperwidth-3em`. Handing it the full `\paperwidth` and adding nothing leaves its own 0.3cm, which matches the band to within 0.005pt.
+
+The first guess was that `1.5em` was being taken at body size, around 16.5pt. A probe said `em=5.80518pt`, so `1.5em` is `8.70776pt` and the difference from the band would have been 0.17pt, far too small to see. That mismatch between the arithmetic and the symptom is what pointed at a second source of indent. The guess, at 16.5pt, was close enough to the true 17.24pt to have passed for a confirmation. See [2026-12-18.md](2026-12-18.md).
+
+## 2026-12-18 — A subtitle on every frame that has something to say
+
+Thirteen frames carry a `\framesubtitle` now, up from one. Each gives the source, the sample or the scope behind a title that is a claim, so the band carries evidence rather than decoration. The table of contents is the deliberate exception: the contents list fills that frame exactly, and it overflowed by 11.80838pt, which is the 12.0pt the band takes.
+
+The evidence frame overflowed by 2.59980pt and was fixed by cutting redundancy, not content: its footnote and its opening clause both stated the sample that the subtitle now states. The empty case needed no work, and was checked rather than assumed. See [2026-12-18.md](2026-12-18.md).
+
+## 2026-12-18 — The chrome goes neutral grey
+
+Tokyo Night has no grey. Everything it calls dim is blue, and against the black rails that showed, so the chrome was competing with the content for the deck's accent. The header and footer now take the Material `ggrey` ramp that has been sitting in the file since before this work, so no new colour was defined and every ratio held: `ggrey600` lands at 4.56:1 against the 4.54:1 it replaced.
+
+The slide number was the exception. It is the one accent in the chrome and hue was carrying that job, so matching its old ratio would have made it another grey in a row of greys. It went to the top of the ramp instead, and the gap against the band does the work. See [2026-12-18.md](2026-12-18.md).
+
+## 2026-12-18 — Black chrome rails, and the header stops shouting
+
+The header and footer were filled with Day's own band surface, which sits 1.13:1 from the slide and left the whole chrome under 4.5:1. They are now black, 16.23:1 from the slide. Three of the four roles the previous pass had to write off are fixed, and only the enumerate marker digit is left at 3.11:1.
+
+Black flips which half of the palette the chrome can use: Day's accents are built for a light ground and mostly fail on black, while its dim-text and surface colours thrive. `tncomment`, rejected on the old band at 2.24:1, is the dim state again at 6.40:1. `\navcaps` also became `\navlabel`: no more forced uppercase, tracking down from 10 to 5, and the bar gains width because mixed case is narrower. See [2026-12-18.md](2026-12-18.md).
+
+## 2026-12-18 — Replace the demo content with a business deck
+
+`\blindtext` and "The first frame" became a fictional go-to-market plan, four sections and an appendix. Every frame now carries a Beamer feature the theme has to survive, which is the point: coverage, not prose.
+
+That coverage found two template bugs the old content could never have shown. The title page subtitle node sat where the author node sits, so the two printed on top of each other, and no deck had ever set `\subtitle` to reveal it. A frame with a subtitle also overflows by about 12pt, because the band grows by a line and `\textheight` does not shrink to pay for it. Only `booktabs` was added, and `pgfplots` was avoided because the CI image does not carry it. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-12-18 — Move the palette to Tokyo Night Day
 
 The black slide was not wanted. Day is computed rather than written down: `day.lua` inverts the Night palette through HSLuv, so every text colour and accent changes and the four-surface swap that reached Storm and Night does not reach Day. The values were read out of the installed plugin at commit `cdc07ac`.

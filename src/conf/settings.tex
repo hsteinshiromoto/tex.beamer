@@ -367,6 +367,41 @@ pdfproducer={}
 % low. Symmetric \sep and no vertical skips center it instead. The struts keep the band the
 % same height whether or not the title has a descender.
 \makeatletter
+% \strut splits \baselineskip 70/30 about the baseline. That is not where the ink sits, so a
+% \strut centers the line box and leaves the text looking high. What a reader sees as the text
+% is the block from the top of the capitals down to the baseline. Descenders are read as
+% hanging below that block, not as part of it.
+%
+% \ftstrut centers that block instead. It keeps the same total height as \strut, so the band
+% height and the 7.5% of \textheight do not move, and it moves the baseline down:
+%
+%   height = (\baselineskip + capheight) / 2        depth = \baselineskip - height
+%
+% The cap height is measured from the live font rather than written down, so the band follows
+% a change of frame title size or typeface. At Helvetica 14.4pt on 18.0pt leading it gives
+% 13.997pt and 4.003pt, against the 12.6pt and 5.4pt of \strut: the baseline drops 1.397pt.
+%
+% Descenders then live inside the depth. They fit while the depth stays above the descender
+% depth of the font, which holds whenever the cap height is below the leading by enough. The
+% check below says so out loud rather than letting a descender paint outside the band.
+\newsavebox{\ft@refbox}
+\newlength{\ft@strutht}
+\newlength{\ft@strutdp}
+\newcommand{\ftsetstrut}{%
+  \sbox\ft@refbox{Hbdfhkl}%
+  \setlength{\ft@strutht}{\ht\ft@refbox}%
+  \addtolength{\ft@strutht}{\baselineskip}%
+  \setlength{\ft@strutht}{0.5\ft@strutht}%
+  \setlength{\ft@strutdp}{\baselineskip}%
+  \addtolength{\ft@strutdp}{-\ft@strutht}%
+  \sbox\ft@refbox{gjpqy}%
+  \ifdim\ft@strutdp<\dp\ft@refbox
+    \typeout{^^J! frametitle: strut depth \the\ft@strutdp\space is under the descender depth
+      \the\dp\ft@refbox. Descenders will paint outside the band. Raise the frame title
+      leading or lower its size.^^J}%
+  \fi
+}
+\newcommand{\ftstrut}{\vrule height\ft@strutht depth\ft@strutdp width 0pt}
 \setbeamertemplate{frametitle}{%
   \ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
   \@tempdima=\textwidth%
@@ -387,7 +422,10 @@ pdfproducer={}
   \begin{beamercolorbox}[sep=0.19pt,leftskip=8.35pt,wd=\the\@tempdima,%
                          colsep=-4bp,rounded=false,shadow=false]{frametitle}%
     \usebeamerfont{frametitle}%
-    \strut\insertframetitle\strut\par%
+    % \ftsetstrut must run inside the frame title font, because it reads the cap height and
+    % the leading of whatever font is current.
+    \ftsetstrut%
+    \ftstrut\insertframetitle\ftstrut\par%
     \ifx\insertframesubtitle\@empty\else%
       {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
        \strut\insertframesubtitle\strut\par}%

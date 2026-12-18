@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Center the title on its capitals, not on its line box
+
+`\strut` is 0.7 and 0.3 of `\baselineskip`, which is not where the ink sits, so centering the line box left the text high by 1.47pt. `\ftstrut` centers the capital-to-baseline block instead and keeps the same total height, so the band stays at 7.4999%. The gaps are now 4.12181pt above the capitals and 4.12182pt below the baseline.
+
+The cap height is measured from the live font at use time, so the band follows a change of size or typeface, and a check warns if the depth ever falls under the descender depth. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-12-18 — Cut the frame title band to 7.5% of the text area
 
 The band was 26.535pt, which is 10.8% of `\textheight`. It is now 18.38pt, which is 7.4999%. Content rose from 218.54pt to 226.69pt.

@@ -152,7 +152,32 @@ The frame title band and the content together are `\textheight`, 245.07466pt. Th
 
 The band height is the strut plus twice `sep`. The strut is 18.0pt, which is the leading at the 14.4pt frame title size, and `sep` is 0.19pt. To resize the band, change `sep` and move `leftskip` by the same amount in the opposite direction, so that the pair still sums to 0.3cm.
 
-`sep` of 0.19pt reads as no padding, but the strut is not tight on the glyphs. Helvetica at 14.4pt rises 9.9935pt above the baseline and drops 3.08171pt below it, inside a strut of 12.6pt and 5.4pt. The real clearance is 2.80pt above the capitals and 2.51pt below the descenders.
+`sep` of 0.19pt reads as no padding, but the strut is not tight on the glyphs. The leading is the real padding, and `\ftstrut` decides how it is shared.
+
+### How the title is centered
+
+A plain `\strut` splits the leading 70/30 about the baseline. That is not where the ink sits, so it centers the line box and leaves the text looking high. What a reader sees as the text is the block from the top of the capitals down to the baseline, with descenders hanging below it.
+
+`\ftstrut` centers that block instead. It keeps the same total height as `\strut`, so the band height does not move:
+
+```
+height = (leading + capheight) / 2        depth = leading - height
+```
+
+The cap height is measured from the live font at use time, not written down, so the band follows a change of frame title size or typeface. At Helvetica 14.4pt on 18.0pt leading the cap height is 10.13637pt, which gives a strut of 14.06818pt and 3.93182pt against the 12.6pt and 5.4pt of `\strut`. The baseline drops 1.397pt and the band reads level:
+
+| | `\strut` | `\ftstrut` |
+| --- | --- | --- |
+| Above the capitals | 2.65pt | 4.12181pt |
+| Below the baseline | 5.59pt | 4.12182pt |
+
+Descenders live inside the depth. Helvetica drops 3.08171pt at this size, which fits inside 3.93182pt with 0.85pt to spare. If a change of font or size ever breaks that, the template says so on the terminal rather than letting a descender paint outside the band:
+
+```
+! frametitle: strut depth ... is under the descender depth ...
+```
+
+A frame subtitle keeps the plain `\strut`, so a band carrying one is not centered by this rule.
 
 Below about 18.0pt the padding runs out and the type itself has to shrink. Set the frame title size for that:
 

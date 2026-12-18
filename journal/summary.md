@@ -2,6 +2,12 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-18 — Switch the surfaces to Tokyo Night Black
+
+There is no official black style. The styles in `folke/tokyonight.nvim` resolve from the file names in `lua/tokyonight/colors/`, which holds only `day`, `moon`, `night` and `storm`. The community OLED variants (Blackout, Void, `tokyonight-oled`) all agree: keep the palette, force the main surface to pure black, and keep the sidebar at the Night `bg_dark` of `#16161E`. This template follows that.
+
+It cost three values, because the first pass was built on tokens. Every contrast ratio improved. See [2026-12-18.md](2026-12-18.md).
+
 ## 2026-12-18 — Move the palette to Tokyo Night (Storm)
 
 The deck is now dark. The palette comes verbatim from `folke/tokyonight.nvim`, file `storm.lua`, and lives in `src/conf/settings.tex` with a `tn` prefix on each name. The Material colors stay defined, so an older deck still compiles.

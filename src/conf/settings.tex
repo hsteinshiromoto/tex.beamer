@@ -171,17 +171,28 @@ bibencoding=utf8]{biblatex}
 \definecolor{postitcolor}{HTML}{FCF0AD}
 
 % ---
-% Tokyo Night (Storm) palette
+% Tokyo Night (Black) palette
 % ---
-% The values come verbatim from folke/tokyonight.nvim, lua/tokyonight/colors/storm.lua.
-% storm.lua holds the whole palette. night.lua only overrides bg, bg_dark and bg_dark1.
+% The accents and the text colours come verbatim from folke/tokyonight.nvim,
+% lua/tokyonight/colors/storm.lua. That file holds the whole shared palette, and every
+% official style reuses it: day.lua, moon.lua, night.lua and storm.lua differ only in their
+% surface colours. The styles are resolved from the file names in lua/tokyonight/colors/, so
+% those four are the complete set and there is no official black style.
+%
+% The black surfaces below follow the community OLED variants instead, which agree with each
+% other: Tokyo Night Blackout, Tokyo Night Void and tokyonight-oled all keep the palette and
+% force the main surface to pure black. Blackout keeps its sidebar at the Night bg_dark of
+% 16161E, and the bands here do the same.
+%
 % The Material colours above stay defined, so that a deck written against an older version
 % of this template still compiles.
 
-% Surfaces
-\definecolor{tnbg}{HTML}{24283B}
-\definecolor{tnbgdark}{HTML}{1F2335}
-\definecolor{tnbgdarkone}{HTML}{1B1E2D}
+% Surfaces. These four are the whole difference between the variants. Swap them for
+% 24283B / 1F2335 / 1B1E2D / 292E42 to get Storm, or 1A1B26 / 16161E / 0C0E14 / 292E42 for
+% Night. Nothing below this block needs to change.
+\definecolor{tnbg}{HTML}{000000}
+\definecolor{tnbgdark}{HTML}{16161E}
+\definecolor{tnbgdarkone}{HTML}{0C0E14}
 \definecolor{tnbghighlight}{HTML}{292E42}
 
 % Text
@@ -220,8 +231,9 @@ bibencoding=utf8]{biblatex}
 \setbeamercolor{structure}{fg=tnblue}
 
 % Beamer ships alerted text as red and example text as green!50!black. Both were chosen for a
-% white slide. On tnbg, green!50!black falls to 2.84:1, so \alert and an exampleblock need
-% palette colours of their own. tnred reaches 5.51:1 and tngreen reaches 7.97:1.
+% white slide. On tnbg, green!50!black falls to 4.09:1 and reads as a muddy olive, so \alert
+% and an exampleblock need palette colours of their own. tnred reaches 7.94:1 and tngreen
+% reaches 11.49:1.
 % block title alerted and block title example inherit these two, and no block title here
 % carries a filled bg, so neither can land on the blue band.
 \setbeamercolor{alerted text}{fg=tnred}
@@ -376,7 +388,7 @@ pdfproducer={}
 \makeatother
 
 % tnblue is a pastel made for text on a dark ground. White on it reaches only 2.52:1, while
-% the dark surface colour on it reaches 5.78:1, so the band carries dark text.
+% the surface colour on it reaches 8.34:1, so the band carries dark text.
 \setbeamercolor{frametitle}{fg=tnbg,bg=tnblue}
 
 % ---
@@ -385,8 +397,8 @@ pdfproducer={}
 % Flat bar: \insertnavigation draws the section names together with the mini frames
 % that show how far into the deck the current slide sits.
 \setbeamercolor{section in head/foot}{fg=tnfg,bg=tnbgdark}
-% tncomment is the palette's dimmest text colour and reaches only 2.51:1 on tnbgdark, which is
-% too low for the \tiny header. tndarkfive reaches 3.73:1 and still reads as the dim state.
+% tncomment is the palette's dimmest text colour and reaches only 2.91:1 on tnbgdark, which is
+% too low for the \tiny header. tndarkfive reaches 4.31:1 and still reads as the dim state.
 \setbeamercolor{mini frame}{fg=tndarkfive,bg=tnbgdark}
 \setbeamerfont{section in head/foot}{family=\headerfont,size=\tiny}
 \setbeamersize{mini frame size=1.6mm}

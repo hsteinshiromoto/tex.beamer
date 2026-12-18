@@ -129,7 +129,11 @@ indent without a change to the height.
 
 # 7. Colors
 
-The deck uses the Tokyo Night palette, Storm variant. The slides are dark. `src/conf/settings.tex` defines every color under the `% Tokyo Night (Storm) palette` banner, with a `tn` prefix on each name. The values come verbatim from `lua/tokyonight/colors/storm.lua` in [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim).
+The deck uses the Tokyo Night palette on a pure black background. `src/conf/settings.tex` defines every color under the `% Tokyo Night (Black) palette` banner, with a `tn` prefix on each name.
+
+The accents and the text colors come verbatim from `lua/tokyonight/colors/storm.lua` in [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim). That one file holds the shared palette, and every official style reuses it: `day.lua`, `moon.lua`, `night.lua` and `storm.lua` differ only in their surface colors. The styles resolve from the file names in that directory, so those four are the complete set, and **there is no official black style**.
+
+The black surfaces follow the community OLED variants instead, which agree with each other: [Tokyo Night Blackout](https://vscodethemes.com/e/EdmundYong.tokyo-night-blackout/tokyo-night-blackout), [Tokyo Night Void](https://socket.dev/vscode/package/satorucode.tokyo-night-void) and [tokyonight-oled](https://github.com/yungzyx/tokyonight-oled) all keep the palette and force the main surface to pure black. Blackout keeps its sidebar at the Night `bg_dark` of `#16161E`, and the header and footer bands here do the same.
 
 Three commands set the surface, and every other color reads against them:
 
@@ -141,8 +145,8 @@ Three commands set the surface, and every other color reads against them:
 
 | Role | Color | Value |
 | --- | --- | --- |
-| Slide background | `tnbg` | `#24283B` |
-| Header and footer bands | `tnbgdark` | `#1F2335` |
+| Slide background | `tnbg` | `#000000` |
+| Header and footer bands | `tnbgdark` | `#16161E` |
 | Box background | `tnbghighlight` | `#292E42` |
 | Body text | `tnfg` | `#C0CAF5` |
 | Secondary text | `tnfgdark` | `#A9B1D6` |
@@ -153,9 +157,9 @@ Three commands set the surface, and every other color reads against them:
 | `\alert` and alert blocks | `tnred` | `#F7768E` |
 | Example blocks | `tngreen` | `#9ECE6A` |
 
-The accents are pastels. They are built to carry text on a dark ground, not to carry white text on themselves. White on `tnblue` reaches 2.52:1, which fails WCAG AA. The frame title band, the section title page and the enumerate markers therefore put `tnbg` on `tnblue`, which reaches 5.78:1. Keep that rule when you add a colored band of your own.
+The accents are pastels. They are built to carry text on a dark ground, not to carry white text on themselves. White on `tnblue` reaches 2.52:1, which fails WCAG AA. The frame title band, the section title page and the enumerate markers therefore put `tnbg` on `tnblue`, which reaches 8.34:1. Keep that rule when you add a colored band of your own.
 
-Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. The stock `example text` is `green!50!black`, which reaches 2.84:1 on `tnbg`. `src/conf/settings.tex` therefore repoints both:
+Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. The stock `example text` is `green!50!black`, which reads as a muddy olive on black. `src/conf/settings.tex` therefore repoints both:
 
 ```tex
 \setbeamercolor{alerted text}{fg=tnred}
@@ -164,13 +168,23 @@ Beamer picks its own colors for `\alert` and for the `alertblock` and `examplebl
 
 `block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on the blue band.
 
-To switch to the Night variant, change three values and leave the rest alone, because `night.lua` only overrides these:
+The four surface colors are the whole difference between the variants. Change them and leave everything else alone:
 
 ```tex
+% Night
 \definecolor{tnbg}{HTML}{1A1B26}
 \definecolor{tnbgdark}{HTML}{16161E}
 \definecolor{tnbgdarkone}{HTML}{0C0E14}
+\definecolor{tnbghighlight}{HTML}{292E42}
+
+% Storm
+\definecolor{tnbg}{HTML}{24283B}
+\definecolor{tnbgdark}{HTML}{1F2335}
+\definecolor{tnbgdarkone}{HTML}{1B1E2D}
+\definecolor{tnbghighlight}{HTML}{292E42}
 ```
+
+The bands sit 1.168:1 against the pure black slide. That reads as a clear edge, and it is more separation than the Storm pairing gives at 1.068:1.
 
 The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles.
 

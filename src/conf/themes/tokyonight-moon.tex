@@ -1,0 +1,111 @@
+% !TEX encoding = UTF-8 Unicode
+% !TEX TS-program = xelatex
+% !TEX root = ../../main.tex
+%
+% Tokyo Night, the Moon style.
+%
+% Moon is not Night with other surfaces, the way Storm is. Diffing the two tables that
+% `nvim -l` prints puts them apart on more than twenty keys, and most are accents: the blue,
+% the green, the red, the orange, the yellow, the cyan and the purple all move, and so do the
+% foreground and the comment colour. Only nine values are shared. This file therefore carries
+% the whole palette rather than loading Night and overriding it.
+
+% ---
+% The palette
+% ---
+% Surfaces
+\definecolor{tnbg}{HTML}{222436}
+\definecolor{tnbgdark}{HTML}{1E2030}
+\definecolor{tnbgdarkone}{HTML}{191B29}
+\definecolor{tnbghighlight}{HTML}{2F334D}
+
+% Text
+\definecolor{tnfg}{HTML}{C8D3F5}
+\definecolor{tnfgdark}{HTML}{828BB8}
+\definecolor{tnfggutter}{HTML}{3B4261}
+\definecolor{tncomment}{HTML}{636DA6}
+\definecolor{tndarkthree}{HTML}{545C7E}
+\definecolor{tndarkfive}{HTML}{737AA2}
+\definecolor{tnterminalblack}{HTML}{444A73}
+
+% Accents
+\definecolor{tnblue}{HTML}{82AAFF}
+\definecolor{tnbluezero}{HTML}{3E68D7}
+\definecolor{tnblueone}{HTML}{65BCFF}
+\definecolor{tnbluetwo}{HTML}{0DB9D7}
+\definecolor{tnbluefive}{HTML}{89DDFF}
+\definecolor{tnbluesix}{HTML}{B4F9F8}
+\definecolor{tnblueseven}{HTML}{394B70}
+\definecolor{tncyan}{HTML}{86E1FC}
+\definecolor{tngreen}{HTML}{C3E88D}
+\definecolor{tngreenone}{HTML}{4FD6BE}
+\definecolor{tngreentwo}{HTML}{41A6B5}
+\definecolor{tnteal}{HTML}{4FD6BE}
+\definecolor{tnmagenta}{HTML}{C099FF}
+\definecolor{tnmagentatwo}{HTML}{FF007C}
+\definecolor{tnpurple}{HTML}{FCA7EA}
+\definecolor{tnorange}{HTML}{FF966C}
+\definecolor{tnyellow}{HTML}{FFC777}
+\definecolor{tnred}{HTML}{FF757F}
+\definecolor{tnredone}{HTML}{C53B53}
+
+\definecolor{chromeblack}{HTML}{000000}
+\definecolor{inkblack}{HTML}{000000}
+
+% ---
+% The roles
+% ---
+%   body text            tnfg on tnbg            10.26:1
+%   muted text           tnfgdark on tnbg         4.61:1
+%   frame title on band  tnbg on tnblue           6.66:1
+%   markers and rules    tnblue on tnbg           6.66:1
+%   block title          tnblue on tnbg           6.66:1
+%   alerted text         tnred on tnbg            5.90:1
+%   example text         tngreen on tnbg         11.10:1
+%   active section       ggrey300 on chromeblack 15.91:1
+%   footer text          ggrey600 on chromeblack  4.56:1
+%   post-it frame        tnyellow on tnbg         9.96:1
+%   white block frame    tndarkfive on tnbg       3.67:1
+%
+% Moon's fg_dark is #828BB8, which is a full step dimmer than Night's #A9B1D6, so the muted
+% role is the tight one here at 4.61:1 against Night's 8.10:1. It still clears the bar for
+% text, and it is the only role in the four themes that is close to it from above. One figure
+% does fall short: the quote callout's title on its own wash reaches 4.13:1, because that
+% title is set in the muted colour and the wash lifts the ground. Set colbacktitle=thcanvas in
+% conf/environments.tex to put every callout title back on the bare slide.
+
+\colorlet{thcanvas}{tnbg}
+\colorlet{think}{tnfg}
+\colorlet{thmuted}{tnfgdark}
+\colorlet{thhighlight}{tnbghighlight}
+
+\colorlet{thband}{tnblue}
+\colorlet{thonband}{tnbg}
+
+\colorlet{thaccent}{tnblue}
+\colorlet{thtrack}{tnfggutter}
+\colorlet{thlabel}{tnblue}
+
+\colorlet{thrail}{chromeblack}
+\colorlet{thrailbright}{ggrey300}
+\colorlet{thrailmid}{ggrey400}
+\colorlet{thraildim}{ggrey500}
+\colorlet{thrailtext}{ggrey600}
+
+% tip takes teal, the same choice Night makes and for the same reason: in the dark styles
+% blue5 and cyan are within a hair of each other, so a tip set in blue5 would be an abstract.
+% Moon sets green1, hint and teal to one value, #4FD6BE, but green1 is not a role here, so
+% nothing collides: the success callout is green, which is #C3E88D.
+\colorlet{thalert}{tnred}
+\colorlet{thexample}{tngreen}
+\colorlet{thinfo}{tncyan}
+\colorlet{thtip}{tnteal}
+\colorlet{thcaution}{tnyellow}
+\colorlet{thwarn}{tnorange}
+\colorlet{thnotice}{tnpurple}
+
+\colorlet{thpaper}{postitcolor}
+\colorlet{thpaperink}{inkblack}
+\colorlet{thpaperframe}{tnyellow}
+\colorlet{thsheet}{white}
+\colorlet{thsheetframe}{tndarkfive}

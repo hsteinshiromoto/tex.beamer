@@ -305,3 +305,6 @@ GitHub.sublime-settings
 
 
 # End of https://www.gitignore.io/api/latex,sublimetext
+# The theme the last build used. The Makefile writes it so that latexmk can see a theme
+# change, which -usepretex alone does not make visible to it.
+src/.theme

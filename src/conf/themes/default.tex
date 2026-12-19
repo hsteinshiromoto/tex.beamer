@@ -1,0 +1,169 @@
+% !TEX encoding = UTF-8 Unicode
+% !TEX TS-program = xelatex
+% !TEX root = ../../main.tex
+%
+% The default theme: Tokyo Night Day, a light slide between two black rails.
+%
+% Every value below was read out of the installed folke/tokyonight.nvim, at commit cdc07ac of
+% 2026-03-24, rather than copied from a page about the theme. The palette is the table that
+% lua/tokyonight/colors/day.lua returns, printed key by key with `nvim -l`.
+%
+% Day is not a surface swap. day.lua takes the Night palette and sends every entry through
+% Util.invert. That function flips the HSLuv lightness of each colour, and where the result is
+% still under 40 it lifts it 30% of the way to 100. day.lua itself then recomputes bg_dark and
+% bg_dark1 as blends on top of that. So the text colours and the accents of Day all differ
+% from Storm and from Night, and no four-value swap reaches it.
+%
+% Day is one of the four official styles. init.lua resolves a style by name from the files
+% beside it in lua/tokyonight/colors/, which are day, moon, night and storm.
+%
+% Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the
+% dark styles reach 9:1 and more, and its own band surface tnbgdark sits only 1.13:1 from the
+% slide. That last figure is why the header and the footer are not filled from the palette at
+% all: they take chromeblack. tnbgdark and tnbgdarkone stay defined but nothing uses them.
+
+% ---
+% The palette
+% ---
+% These names are kept so that a deck written against an older version of this template still
+% compiles. Nothing in conf/ reads them any more: the roles at the foot of this file are what
+% the template paints with.
+
+% Surfaces. In Day the band surfaces are darker than the slide, which is the dark styles
+% inverted, so a band still reads as deeper than the canvas.
+\definecolor{tnbg}{HTML}{E1E2E7}
+\definecolor{tnbgdark}{HTML}{D0D5E3}
+\definecolor{tnbgdarkone}{HTML}{C1C9DF}
+\definecolor{tnbghighlight}{HTML}{C4C8DA}
+
+% Text
+\definecolor{tnfg}{HTML}{3760BF}
+\definecolor{tnfgdark}{HTML}{6172B0}
+\definecolor{tnfggutter}{HTML}{A8AECB}
+\definecolor{tncomment}{HTML}{848CB5}
+\definecolor{tndarkthree}{HTML}{8990B3}
+\definecolor{tndarkfive}{HTML}{68709A}
+\definecolor{tnterminalblack}{HTML}{A1A6C5}
+
+% Accents
+\definecolor{tnblue}{HTML}{2E7DE9}
+\definecolor{tnbluezero}{HTML}{7890DD}
+\definecolor{tnblueone}{HTML}{188092}
+\definecolor{tnbluetwo}{HTML}{07879D}
+\definecolor{tnbluefive}{HTML}{006A83}
+\definecolor{tnbluesix}{HTML}{2E5857}
+\definecolor{tnblueseven}{HTML}{92A6D5}
+\definecolor{tncyan}{HTML}{007197}
+\definecolor{tngreen}{HTML}{587539}
+\definecolor{tngreenone}{HTML}{387068}
+\definecolor{tngreentwo}{HTML}{38919F}
+\definecolor{tnteal}{HTML}{118C74}
+\definecolor{tnmagenta}{HTML}{9854F1}
+\definecolor{tnmagentatwo}{HTML}{D20065}
+\definecolor{tnpurple}{HTML}{7847BD}
+\definecolor{tnorange}{HTML}{B15C00}
+\definecolor{tnyellow}{HTML}{8C6C3E}
+\definecolor{tnred}{HTML}{F52A65}
+\definecolor{tnredone}{HTML}{C64343}
+
+% The chrome rail. This is not a Tokyo Night colour, and the tn prefix is withheld on purpose
+% so that nothing here claims to come from the palette. The header bar and the footer band are
+% filled with it, which puts two black rails around a light slide.
+\definecolor{chromeblack}{HTML}{000000}
+
+% The ink of the slide. It is the same value as chromeblack today and has a name of its own
+% because the two are different jobs: chromeblack is a surface that text sits on, inkblack is
+% text that sits on a surface. Soften one of them and the other must not move with it.
+\definecolor{inkblack}{HTML}{000000}
+
+% ---
+% The roles
+% ---
+% Ratios are against the ground each role really lands on, and were computed, not estimated.
+%
+%   body text            inkblack on tnbg        16.23:1
+%   muted text           ggrey700 on tnbg         4.79:1
+%   frame title on band  tnbg on tnfg             4.52:1
+%   markers and rules    tnblue on tnbg           3.11:1
+%   block title          tnfg on tnbg             4.52:1
+%   alerted text         tnmagentatwo on tnbg     4.13:1   under 4.5, see below
+%   example text         tngreen on tnbg          4.04:1   under 4.5, see below
+%   active section       ggrey300 on chromeblack 15.91:1
+%   mini frames          ggrey400 on chromeblack 11.18:1
+%   dim section          ggrey500 on chromeblack  7.84:1
+%   footer text          ggrey600 on chromeblack  4.56:1
+%   post-it ink          inkblack on postitcolor 18.21:1
+%   post-it frame        tnyellow on tnbg         3.75:1
+%   white block frame    tnfgdark on tnbg         3.57:1
+%
+% The two figures under 4.5:1 are deliberate and were read the wrong way once. Against a body
+% of tnfg at 4.52:1 they were failures. Against a body of ink at 16.23:1 they sit below it on
+% purpose: an \alert and an exampleblock read as a change of voice, not a louder one, and the
+% eye finds them because they are the only colour in the paragraph.
+
+% Surfaces and text. Running text is ink, not tnfg. tnfg on tnbg is 4.52:1, which is the whole
+% contrast Day has for body text, and a slide where every word is blue has no way left to make
+% one word matter. Colour on a slide means emphasis and nothing else.
+\colorlet{thcanvas}{tnbg}
+\colorlet{think}{inkblack}
+\colorlet{thmuted}{ggrey700}
+\colorlet{thhighlight}{tnbghighlight}
+
+% The band is filled with tnfg, Day's deepest blue, not with the accent tnblue. The surface
+% colour on tnblue reaches only 3.11:1, and white reaches 4.02:1 and is not a Tokyo Night
+% colour at all. On tnfg the surface colour reaches 4.52:1, the same ratio the body carries.
+%
+% thonband is the surface colour here. In the dark styles it is the slide colour instead, so a
+% theme must derive it rather than copy this line.
+\colorlet{thband}{tnfg}
+\colorlet{thonband}{tnbg}
+
+% The deck carries two blues: a deep one for the filled bands and a mid one for the marks.
+\colorlet{thaccent}{tnblue}
+\colorlet{thtrack}{tnfggutter}
+\colorlet{thlabel}{tnfg}
+
+% The chrome is neutral grey, and the slide is the only place the palette's blue appears.
+%
+% Tokyo Night has no grey. Every colour it calls dim is blue: tnfgdark is 6172B0, tncomment is
+% 848CB5, tnfggutter is A8AECB. Read on their own they look grey, but against the black rail
+% they read as blue, and the chrome ended up competing with the content for the deck's accent.
+% The Material ramp in conf/settings.tex is the only truly neutral set in this template, and
+% it is a close match for the ratios it replaced:
+%
+%   current section   tnbg        16.23:1  ->  ggrey300  15.91:1
+%   mini frames       tnfggutter   9.58:1  ->  ggrey400  11.18:1
+%   dim section       tncomment    6.40:1  ->  ggrey500   7.84:1
+%   current slide no. tnbluezero   6.83:1  ->  ggrey300  15.91:1
+%   footer text       tnfgdark     4.54:1  ->  ggrey600   4.56:1
+%
+% The slide number is the one accent left in the chrome, and with the hue gone it has to make
+% itself heard on brightness alone, so it goes to the top of the ramp rather than the middle.
+\colorlet{thrail}{chromeblack}
+\colorlet{thrailbright}{ggrey300}
+\colorlet{thrailmid}{ggrey400}
+\colorlet{thraildim}{ggrey500}
+\colorlet{thrailtext}{ggrey600}
+
+% Semantic colours. Beamer ships alerted text as red and example text as green!50!black.
+% Day's tnred reaches only 3.01:1, so an \alert set in it would read quieter than the sentence
+% around it. tnmagentatwo at 4.13:1 is the strongest of Day's red family; tnredone follows at
+% 3.79:1. tngreen stays the palette's own green rather than drifting to tngreenone at 4.40:1,
+% because an exampleblock is not meant to shout.
+\colorlet{thalert}{tnmagentatwo}
+\colorlet{thexample}{tngreen}
+\colorlet{thinfo}{tncyan}
+\colorlet{thtip}{tnbluefive}
+\colorlet{thcaution}{tnyellow}
+\colorlet{thwarn}{tnorange}
+\colorlet{thnotice}{tnpurple}
+
+% The post-it and the white block carry their own paper, so their text does not follow the
+% slide: it stays dark in every theme. Both frames also have to be their own edge. On the old
+% black slide white reached 21.0:1 and ggrey300 reached 15.91:1 against the canvas; on tnbg
+% those fall to 1.29:1 and 1.02:1, so the box would lose its outline and run into the slide.
+\colorlet{thpaper}{postitcolor}
+\colorlet{thpaperink}{inkblack}
+\colorlet{thpaperframe}{tnyellow}
+\colorlet{thsheet}{white}
+\colorlet{thsheetframe}{tnfgdark}

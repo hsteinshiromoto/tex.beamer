@@ -40,6 +40,13 @@ ifndef PYTHON_VERSION
 PYTHON_VERSION=3.9.7
 endif
 
+# Colour theme. One of the files in src/conf/themes/, without the extension. It is passed to
+# the compiler with -usepretex, the same way \rootpath is, so `make THEME=tokyonight` is the
+# whole command. src/conf/settings.tex declares \decktheme with \providecommand, which is what
+# lets this win while a deck that sets nothing still builds.
+THEME ?= default
+THEME_STAMP := $(PROJECT_PATH)/src/.theme
+
 # ---
 # Commands
 # ---
@@ -50,11 +57,18 @@ endif
 
 all: ${BINS}
 
+# The theme reaches the compiler through -usepretex, which latexmk does not fingerprint: it
+# compares source files, sees none of them changed, and reports the PDF up to date even though
+# the colours would differ. The stamp file is what makes a theme change visible to it. On a
+# change the run is forced with -g, and on an ordinary build nothing is forced.
 %: %.tex
-	@echo "Compiling $<"
+	@echo "Compiling $< with theme ${THEME}"
 	@echo "Outputting to $@.pdf"
 	$(eval OUTFILE=$@)
-	${COMPILER} ${TEXVARIANT} -jobname=${OUTFILE} -usepretex="\\def\\rootpath{${PROJECT_PATH}/src}" $<
+	@if [ "$$(cat ${THEME_STAMP} 2>/dev/null)" != "${THEME}" ]; then \
+		echo "Theme changed to ${THEME}, forcing a full run"; FORCE=-g; else FORCE=; fi; \
+	echo "${THEME}" > ${THEME_STAMP}; \
+	${COMPILER} ${TEXVARIANT} $$FORCE -jobname=${OUTFILE} -usepretex="\\def\\rootpath{${PROJECT_PATH}/src}\\def\\decktheme{${THEME}}" $<
 
 %.tex:
 	@echo "Creating object $@"

@@ -2,6 +2,14 @@
 
 A running record of the work on `tex.beamer`, newest first.
 
+## 2026-12-19 — Themes become files, and the template paints with roles
+
+One file per theme in `src/conf/themes/`, picked with `make THEME=`. A palette swap would not have been a theme: a dark slide changes which colour can sit on which ground, so each file carries the role assignments as well as the values, and the rest of the template names roles only.
+
+Three roles could not be mirrored from the default. `thonband` is the surface colour in Day and the slide colour in the dark styles. The rails cannot come from the palette, because Night's own band surface sits 1.05:1 from its slide, so every theme keeps black rails and one grey ramp. `thpaperink` stays dark everywhere, because the post-it and white blocks carry their own paper.
+
+The dark themes then found two broken figures that the light one could never show: where `thband` and `thaccent` are one colour, the nested market-sizing rings and the first bars of two charts merged. 25 of the 33 pages of the default build are byte-identical to the render taken before the refactor, and the 8 that differ are those figures. See [2026-12-19.md](2026-12-19.md).
+
 ## 2026-12-19 — Markdown callouts
 
 `\begin{callout}{warning}`, with the eleven Obsidian kinds and fourteen aliases. The kind is the mandatory argument because that is what `[!warning]` is: data, not a command name. A pgfkeys style takes the kind as its own `#1`, which writes the four colour keys once instead of eleven times and keeps every macro out of expansion trouble. No icons: Obsidian draws Lucide glyphs and this template ships no font that has them.

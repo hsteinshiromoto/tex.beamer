@@ -171,151 +171,59 @@ bibencoding=utf8]{biblatex}
 \definecolor{postitcolor}{HTML}{FCF0AD}
 
 % ---
-% Tokyo Night (Day) palette
+% Theme
 % ---
-% Every value below was read out of the installed folke/tokyonight.nvim, at commit cdc07ac of
-% 2026-03-24, rather than copied from a page about the theme. The palette is the table that
-% lua/tokyonight/colors/day.lua returns, printed key by key with `nvim -l`.
+% Every colour decision lives in conf/themes/. A theme file defines a palette and then maps it
+% onto the roles this template paints with, which conf/themes/README.md lists. Nothing below
+% this line names a palette colour, so a theme can be swapped without touching anything else,
+% and a role that a theme forgets is an undefined colour at its first use rather than a silent
+% fallback to the wrong one.
 %
-% Day is not a surface swap, which is what the earlier note in this place claimed. day.lua
-% takes the Night palette and sends every entry through Util.invert. That function flips the
-% HSLuv lightness of each colour, and where the result is still under 40 it lifts it 30% of
-% the way to 100. day.lua itself then recomputes bg_dark and bg_dark1 as blends on top of
-% that. So the text colours and the accents of Day all differ from Storm and from Night, and
-% no four-value swap reaches it.
+% The Makefile passes THEME through -usepretex, the same way it passes \rootpath, so
+% `make THEME=tokyonight` is the whole command. A deck can instead \def\decktheme above its
+% \input of this file. \providecommand is what lets either of them win over the default
+% without an \ifdefined around it.
 %
-% Day is one of the four official styles. init.lua resolves a style by name from the files
-% beside it in lua/tokyonight/colors/, which are day, moon, night and storm. The black
-% surfaces that used to sit here came from the community OLED variants, which are not
-% official.
-%
-% Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, where the
-% black surfaces this replaced reached 13.01:1, and its own band surface tnbgdark sits only
-% 1.13:1 from the slide. That last figure is why the header and the footer are no longer
-% filled from the palette at all: they take chromeblack, defined below the accents. tnbgdark
-% and tnbgdarkone stay defined but nothing in the template uses them now.
-%
-% Every ratio quoted further down was recomputed against these values. Where no Day colour
-% reaches 4.5:1 for the role, the comment says so instead of hiding it.
-%
-% The Material colours above stay defined so that a deck written against an older version of
-% this template still compiles. The ggrey ramp among them is not legacy: Tokyo Night has no
-% neutral grey, so the header and the footer are painted from that ramp. See the note beside
-% chromeblack below.
+% The Material ramps above stay outside the themes. A deck written against an older version of
+% this template still names them, and the ggrey ramp is not legacy at all: Tokyo Night has no
+% neutral grey, so every theme paints its chrome from it.
+\providecommand{\decktheme}{default}
+\input{\rootpath/conf/themes/\decktheme.tex}
 
-% Surfaces. In Day the band surfaces are darker than the slide, which is the dark styles
-% inverted, so a band still reads as deeper than the canvas. To move to another style, take
-% the whole block below from that style's own table: the surfaces alone are not enough.
-\definecolor{tnbg}{HTML}{E1E2E7}
-\definecolor{tnbgdark}{HTML}{D0D5E3}
-\definecolor{tnbgdarkone}{HTML}{C1C9DF}
-\definecolor{tnbghighlight}{HTML}{C4C8DA}
+% ---
+% Beamer colours
+% ---
+% The slide surface, and the ink on it.
+\setbeamercolor{background canvas}{bg=thcanvas}
+\setbeamercolor{normal text}{fg=think,bg=thcanvas}
 
-% Text
-\definecolor{tnfg}{HTML}{3760BF}
-\definecolor{tnfgdark}{HTML}{6172B0}
-\definecolor{tnfggutter}{HTML}{A8AECB}
-\definecolor{tncomment}{HTML}{848CB5}
-\definecolor{tndarkthree}{HTML}{8990B3}
-\definecolor{tndarkfive}{HTML}{68709A}
-\definecolor{tnterminalblack}{HTML}{A1A6C5}
-
-% Accents
-\definecolor{tnblue}{HTML}{2E7DE9}
-\definecolor{tnbluezero}{HTML}{7890DD}
-\definecolor{tnblueone}{HTML}{188092}
-\definecolor{tnbluetwo}{HTML}{07879D}
-\definecolor{tnbluefive}{HTML}{006A83}
-\definecolor{tnbluesix}{HTML}{2E5857}
-\definecolor{tnblueseven}{HTML}{92A6D5}
-\definecolor{tncyan}{HTML}{007197}
-\definecolor{tngreen}{HTML}{587539}
-\definecolor{tngreenone}{HTML}{387068}
-\definecolor{tngreentwo}{HTML}{38919F}
-\definecolor{tnteal}{HTML}{118C74}
-\definecolor{tnmagenta}{HTML}{9854F1}
-\definecolor{tnmagentatwo}{HTML}{D20065}
-\definecolor{tnpurple}{HTML}{7847BD}
-\definecolor{tnorange}{HTML}{B15C00}
-\definecolor{tnyellow}{HTML}{8C6C3E}
-\definecolor{tnred}{HTML}{F52A65}
-\definecolor{tnredone}{HTML}{C64343}
-
-% The chrome rail. This is not a Tokyo Night colour, and the tn prefix is withheld on purpose
-% so that nothing here claims to come from the palette. The header bar and the footer band are
-% filled with it, which puts two black rails around a light slide.
-\definecolor{chromeblack}{HTML}{000000}
-
-% The ink of the slide. Body text, table text, box text and list labels are all set in it.
-%
-% It is the same value as chromeblack today and has a name of its own because the two are
-% different jobs: chromeblack is a surface that text sits on, inkblack is text that sits on a
-% surface. Soften one of them and the other must not move with it.
-%
-% Colour on a slide now means emphasis and nothing else. Running text was tnfg, which reaches
-% 4.52:1 on tnbg and is the whole contrast Day has to offer, and a slide where every word is
-% blue has no way left to make one word matter. inkblack reaches 16.23:1, so the body is both
-% easier to read and quieter, and \alert, an exampleblock, a block title and a figure's fills
-% are the only coloured things left on the slide.
-\definecolor{inkblack}{HTML}{000000}
-
-% The chrome is neutral grey, and the slide is the only place the palette's blue appears.
-%
-% Tokyo Night has no grey. Every colour it calls dim is blue: tnfgdark is 6172B0, tncomment is
-% 848CB5, tnfggutter is A8AECB. Read on their own they look grey, but against the black rail
-% they read as blue, and the chrome ended up competing with the content for the deck's accent.
-%
-% The chrome therefore takes the Material greys defined above, which are the only truly
-% neutral colours in this file. They are a close match for the ratios they replace, so the
-% rails lose their hue without losing any contrast:
-%
-%   role                 was                       now
-%   current section      tnbg        16.23:1       ggrey300  15.91:1
-%   mini frames          tnfggutter   9.58:1       ggrey400  11.18:1
-%   dim section          tncomment    6.40:1       ggrey500   7.84:1
-%   current slide no.    tnbluezero   6.83:1       ggrey300  15.91:1
-%   footer text          tnfgdark     4.54:1       ggrey600   4.56:1
-%
-% The slide number is the one accent left in the chrome, and with the hue gone it has to make
-% itself heard on brightness alone, so it goes to the top of the ramp rather than the middle.
-
-% The slide surface, and the ink on it. Running text is inkblack at 16.23:1 on tnbg. It was
-% tnfg at 4.52:1, which is the whole contrast Day has for body text and left nothing in
-% reserve: on a slide where every word is blue, a blue word cannot stand out.
-\setbeamercolor{background canvas}{bg=tnbg}
-\setbeamercolor{normal text}{fg=inkblack,bg=tnbg}
-
-% structure paints the item markers, the rules and the links. tnblue on tnbg reaches 3.11:1,
-% which clears the 3:1 that a marker or a rule needs but not the 4.5:1 that text needs.
+% structure paints the item markers, the rules and the links, so it takes thaccent, the role
+% a theme sets to the colour that only has to clear the 3:1 a mark needs.
 %
 % beamercolorthemedefault.sty hands structure down to four colours that do set text: block
 % title, caption name, titlelike and abstract title. frametitle takes its own colour from
-% titlelike further down, so the other three are set here rather than left at 3.11:1.
+% titlelike further down, so the other three are set here rather than left on the accent. They
+% take thlabel, which every theme holds to the 4.5:1 that text needs.
 %
-% They keep tnfg rather than going to ink. A block title and a caption name are labels on a
-% piece of content, not the content, so colour is doing the same job there that \alert does in
-% a sentence. description item is the exception: it is the term of a description list, which
-% is read as running text, so it takes the ink and leans on its own bold weight instead.
-\setbeamercolor{structure}{fg=tnblue}
-\setbeamercolor{block title}{fg=tnfg}
-\setbeamercolor{caption name}{fg=tnfg}
-\setbeamercolor{abstract title}{fg=tnfg}
-\setbeamercolor{description item}{fg=inkblack}
+% They stay coloured rather than going to ink. A block title and a caption name are labels on
+% a piece of content, not the content, so colour is doing the same job there that \alert does
+% in a sentence. description item is the exception: it is the term of a description list,
+% which is read as running text, so it takes the ink and leans on its bold weight instead.
+\setbeamercolor{structure}{fg=thaccent}
+\setbeamercolor{block title}{fg=thlabel}
+\setbeamercolor{caption name}{fg=thlabel}
+\setbeamercolor{abstract title}{fg=thlabel}
+\setbeamercolor{description item}{fg=think}
 
-% Beamer ships alerted text as red and example text as green!50!black, and \alert has to read
-% as louder than the body it interrupts. Body text here reaches 4.52:1. Day's tnred reaches
-% only 3.01:1, so an \alert set in it would read quieter than the sentence around it. Of the
-% Day colours in the red family, tnmagentatwo is the strongest at 4.13:1, tnredone follows at
-% 3.79:1, and none of them reaches 4.5:1. tnmagentatwo is the choice, and it still misses the
-% bar for normal text.
-%
-% tngreen reaches 4.04:1, also under the bar. An exampleblock is not meant to shout, so it
-% keeps the palette's own green rather than drifting to the teal of tngreenone at 4.40:1.
+% Beamer ships alerted text as red and example text as green!50!black. Which colour of a
+% palette can carry those is a question for the theme, and each theme file answers it with the
+% ratio it measured: the default theme cannot reach 4.5:1 for either and says so, while the
+% dark styles clear it with room to spare.
 %
 % block title alerted and block title example inherit these two, and no block title here
 % carries a filled bg, so neither can land on a band.
-\setbeamercolor{alerted text}{fg=tnmagentatwo}
-\setbeamercolor{example text}{fg=tngreen}
+\setbeamercolor{alerted text}{fg=thalert}
+\setbeamercolor{example text}{fg=thexample}
 
 % Todo: Review the need of graph the packages below
 \usepackage{pdfrender}
@@ -411,40 +319,42 @@ pdfproducer={}
 
 % Todo: Review this beamer color commands... maybe move to other parts?
 % ggreentext was never defined in this repository, so a bibliography entry could not be
-% typeset. It now points at the Tokyo Night green.
+% typeset. It now takes thexample, the same role an exampleblock does.
 %
-% A bibliography entry is small text, so the two red fields take tnmagentatwo at 4.13:1 for
-% the same reason \alert does, rather than tnred at 3.01:1.
-\setbeamercolor{bibliography entry author}{fg=tngreen}
-\setbeamercolor{bibliography entry title}{fg=inkblack}
-\setbeamercolor{bibliography entry location}{fg=tnmagentatwo}
-\setbeamercolor{bibliography entry Publisher}{fg=tnmagentatwo}
-\setbeamercolor{bibliography entry note}{fg=inkblack}
-\setbeamercolor{bibliography item}{fg=tnblue}
+% A bibliography entry is small text, so the two fields that were red take thalert rather than
+% a second red of their own: whichever colour a theme judged loud enough for \alert is the one
+% that is loud enough here.
+\setbeamercolor{bibliography entry author}{fg=thexample}
+\setbeamercolor{bibliography entry title}{fg=think}
+\setbeamercolor{bibliography entry location}{fg=thalert}
+\setbeamercolor{bibliography entry Publisher}{fg=thalert}
+\setbeamercolor{bibliography entry note}{fg=think}
+\setbeamercolor{bibliography item}{fg=thaccent}
 
 % ---
 % Itemize and enumerate style
 % ---
 \setbeamertemplate{itemize item}[square]
-\setbeamercolor{itemize item}{fg=tnblue}
+\setbeamercolor{itemize item}{fg=thaccent}
 
  % if you want a circle
 \setbeamertemplate{itemize subitem}[circle]
-\setbeamercolor{itemize subitem}{fg=tnblue}
+\setbeamercolor{itemize subitem}{fg=thaccent}
 
 \setbeamertemplate{enumerate item}[square]
-\setbeamercolor{enumerate item}{fg=tnblue,bg=tnblue}
-% The [square] marker fills its box with "item projected", so the digit inside it needs the
-% surface colour. Without this it stays white and almost disappears on tnblue.
+\setbeamercolor{enumerate item}{fg=thaccent,bg=thaccent}
+% The [square] marker fills its box with "item projected", so the digit inside it needs a
+% colour of its own. Without this it stays white and almost disappears on the accent.
 %
-% The digit reaches 3.11:1 on tnblue, which is the same ratio structure carries everywhere
-% else and is below the bar for text this small. It is kept so that every marker in a deck
-% stays on one blue. Move the bg of the line below, and of enumerate item above it, to tnfg
-% to lift the digit to 4.52:1, at the cost of an enumerate marker that no longer matches the
-% itemize one. The fg must stay tnbg, or the digit and its box become the same colour.
-\setbeamercolor{item projected}{fg=tnbg,bg=tnblue}
+% thonband is that colour: it is the role for any text that lands on a filled accent, which is
+% what the inside of this marker is. The digit carries whatever ratio the accent gives it,
+% which in the default theme is 3.11:1 and under the bar for text this small, and in the dark
+% styles is 5.78:1 or better. It is kept on the accent so that every marker in a deck is one
+% colour. Move both bg keys to thband to lift the digit, at the cost of an enumerate marker
+% that no longer matches the itemize one.
+\setbeamercolor{item projected}{fg=thonband,bg=thaccent}
 
-\setbeamercolor{local structure}{fg=tnblue}
+\setbeamercolor{local structure}{fg=thaccent}
 
 % Removes shadow from title page box
 \setbeamertemplate{title page}[default][colsep=-4bp,rounded=true]
@@ -525,33 +435,31 @@ pdfproducer={}
 }
 \makeatother
 
-% The band is filled with tnfg, not with the accent tnblue. In Day the accent is a mid blue,
-% and the surface colour on it reaches only 3.11:1, while white reaches 4.02:1 and is not a
-% Tokyo Night colour at all. tnfg is Day's own deepest blue, and the surface colour on it
-% reaches 4.52:1, the same ratio the body text carries. The title page and the section page
-% below are filled with tnfg for the same reason, so the three bands of a deck agree.
+% The band is thband with thonband on it, and so are the title page and the section page, so
+% the three filled bands of a deck always agree.
 %
-% The accents stay on tnblue everywhere else: the item markers, the rules and the progress
-% bar. A deck therefore carries two blues, a deep one for the filled bands and a mid one for
-% the marks on the slide.
-\setbeamercolor{frametitle}{fg=tnbg,bg=tnfg}
+% thband is not the same role as thaccent, and the two are a different colour in the default
+% theme on purpose: the accent only has to clear the 3:1 a mark needs, and a band carries a
+% line of text. A theme is free to set them to one value, which the dark styles do, because
+% there the accent already clears 4.5:1 against the slide.
+\setbeamercolor{frametitle}{fg=thonband,bg=thband}
 
 % ---
 % Headline
 % ---
 % Flat bar: \insertnavigation draws the section names together with the mini frames
 % that show how far into the deck the current slide sits.
-% The bar is filled with chromeblack. Day's own band surface sat only 1.13:1 from the slide,
-% which cost every colour on it about a tenth of its ratio and left the whole bar under
-% 4.5:1. Black is 16.23:1 from the slide, so the bar now has more contrast to spend than
-% anything else in the deck, and the three states of the bar can be told apart on brightness
-% alone.
+% The bar is filled with thrail. Every theme here sets that to black and paints the three
+% states from one neutral grey ramp, so the chrome of a deck does not change when its slide
+% does: the active section is 15.91:1, the mini frames 11.18:1 and the dim section names
+% 7.84:1, in all four themes.
 %
-% The three states of the bar are told apart on brightness alone, which is why they can all be
-% the same neutral grey. The active section is ggrey300 at 15.91:1, the mini frames sit under
-% it at 11.18:1, and the dim section names are ggrey500 at 7.84:1.
-\setbeamercolor{section in head/foot}{fg=ggrey300,bg=chromeblack}
-\setbeamercolor{mini frame}{fg=ggrey400,bg=chromeblack}
+% The states are told apart on brightness alone, which is what lets them share a hue. The
+% default theme filled this bar from the palette once: Day's own band surface sits 1.13:1
+% from the slide, which cost every colour on it about a tenth of its ratio and left the whole
+% bar under 4.5:1.
+\setbeamercolor{section in head/foot}{fg=thrailbright,bg=thrail}
+\setbeamercolor{mini frame}{fg=thrailmid,bg=thrail}
 % The navigation bar uses the body typeface, not the chrome one. \sffamily is whichever of
 % Helvetica or TeX Gyre Heros \setsansfont resolved to at the top of this file, so the bar
 % follows that choice without repeating the conditional. The footline still uses \headerfont.
@@ -573,7 +481,7 @@ pdfproducer={}
 \newcommand{\navlabel}[1]{\textls[5]{#1}}
 \setbeamertemplate{section in head/foot}{\navlabel{\insertsectionhead}}
 \setbeamertemplate{section in head/foot shaded}{%
-  \color{ggrey500}\navlabel{\insertsectionhead}}
+  \color{thraildim}\navlabel{\insertsectionhead}}
 
 % \insertnavigation pads itself. beamerbasenavigation.sty line 317 opens its hbox with
 % \hskip.3cm and line 324 closes it with another, inside whatever width it is given. The
@@ -594,10 +502,10 @@ pdfproducer={}
 % ---
 % Footline
 % ---
-% The footer takes the same black rail and the same neutral grey as the header. ggrey600
-% reaches 4.56:1 on it, against the 3.15:1 that tnfgdark reached on the old tinted band. It is
-% still the dimmest text in the deck, and it clears the bar for small text.
-\setbeamercolor{footline}{fg=ggrey600,bg=chromeblack}
+% The footer takes the same rail and the same ramp as the header. thrailtext is the dimmest
+% text in the deck at 4.56:1, which is the floor for small text and not a comfortable margin
+% above it, so it is the first role to check when a theme moves the rail off black.
+\setbeamercolor{footline}{fg=thrailtext,bg=thrail}
 \setbeamerfont{footline}{family=\headerfont,size=\tiny}
 
 % Deck position, drawn as the top edge of the footline band. Guarded because
@@ -605,12 +513,12 @@ pdfproducer={}
 % exceed it on the first pass.
 \newcommand{\beamerprogressbar}{%
   \ifnum\insertframenumber<\inserttotalframenumber
-    \textcolor{tnblue}{%
+    \textcolor{thaccent}{%
       \rule{\dimexpr\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{1.6pt}}%
-    \textcolor{tnfggutter}{%
+    \textcolor{thtrack}{%
       \rule{\dimexpr\paperwidth-\paperwidth*\insertframenumber/\inserttotalframenumber\relax}{1.6pt}}%
   \else
-    \textcolor{tnblue}{\rule{\paperwidth}{1.6pt}}%
+    \textcolor{thaccent}{\rule{\paperwidth}{1.6pt}}%
   \fi
 }
 
@@ -640,10 +548,10 @@ pdfproducer={}
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.4ex,dp=1.6ex,right]{footline}%
     % The current frame number is the one accent in the footer, and with the chrome neutral it
-    % has no hue left to carry that. ggrey300 at 15.91:1 against the ggrey600 of the band
-    % around it at 4.56:1 is a wide enough gap to read as an accent on brightness alone. The
+    % has no hue left to carry that. thrailbright at 15.91:1 against the thrailtext of the
+    % band around it at 4.56:1 is a wide enough gap to read as an accent on brightness. The
     % total after the slash stays in the footline colour, so only the current number stands up.
-    \usebeamerfont{footline}\textcolor{ggrey300}{\insertframenumber}\,/\,\inserttotalframenumber\hspace*{1.5em}
+    \usebeamerfont{footline}\textcolor{thrailbright}{\insertframenumber}\,/\,\inserttotalframenumber\hspace*{1.5em}
   \end{beamercolorbox}%
   }%
   }%
@@ -660,18 +568,18 @@ pdfproducer={}
 \ifsectitlepage
   \AtBeginSection[]{%
       {
-      \setbeamercolor{upper separation line head}{bg=tnfg}
+      \setbeamercolor{upper separation line head}{bg=thband}
       \begin{frame}
       \begin{tikzpicture}[remember picture,overlay]
-      \fill[tnfg]
+      \fill[thband]
           ([yshift=0pt]current page.west) rectangle ([yshift=-\headheight] current page.north east);
       \node[anchor=center]
           at ([yshift=10pt,xshift=0pt]current page.center)
           {\parbox[t]{\textwidth}{\centering%
-              \usebeamerfont{author}\textcolor{tnbg}{%
+              \usebeamerfont{author}\textcolor{thonband}{%
                       \textpdfrender{
                           TextRenderingMode=FillStroke,
-                          FillColor=tnbg,
+                          FillColor=thonband,
                           LineWidth=.1ex,
                       }{\insertsection}}}};
       \end{tikzpicture}
@@ -691,8 +599,8 @@ pdfproducer={}
 % A table of contents entry is a line of text, and it would otherwise inherit structure and
 % land at 3.11:1. It takes the ink instead, the same as the body. The square marker in front
 % of it still comes from structure, so the contents page keeps the deck's accent blue.
-\setbeamercolor{section in toc}{fg=inkblack}
-\setbeamercolor{subsection in toc}{fg=inkblack}
+\setbeamercolor{section in toc}{fg=think}
+\setbeamercolor{subsection in toc}{fg=think}
 
 % TOC before each section
 % \AtBeginSection[]{

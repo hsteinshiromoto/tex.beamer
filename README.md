@@ -19,9 +19,10 @@ A Presentation Template for XeLaTeX
   - [6.2. Footer](#62-footer)
   - [6.3. Changing the layout](#63-changing-the-layout)
   - [6.4. The vertical budget](#64-the-vertical-budget)
-- [7. Colors](#7-colors)
-- [8. Callouts](#8-callouts)
-- [9. The demo deck](#9-the-demo-deck)
+- [7. Themes](#7-themes)
+- [8. Colors](#8-colors)
+- [9. Callouts](#9-callouts)
+- [10. The demo deck](#10-the-demo-deck)
 
 # 3. Repository Structure
 
@@ -42,8 +43,14 @@ A Presentation Template for XeLaTeX
 ├── src
 │   ├── conf                    <- Config files
 │   │   ├── commands.tex
-│   │   ├── environments.tex    <- Environments settings
-│   │   └── settings.tex
+│   │   ├── environments.tex    <- Blocks and callouts
+│   │   ├── settings.tex
+│   │   └── themes              <- One file per color theme, see section 7
+│   │       ├── README.md
+│   │       ├── default.tex     <- Tokyo Night Day, the one a deck gets by default
+│   │       ├── tokyonight.tex
+│   │       ├── tokyonight-moon.tex
+│   │       └── tokyonight-storm.tex
 │   ├── fonts                   <- Vendored Jost*, see section 5
 │   │   ├── Jost-400-Book.otf
 │   │   ├── Jost-400-BookItalic.otf
@@ -61,8 +68,11 @@ A Presentation Template for XeLaTeX
 
 ## 4.1. Compiling your deck
 ```bash
-$ make
+$ make                          # the default theme
+$ make THEME=tokyonight         # any file in src/conf/themes/, without the extension
 ```
+
+`THEME` reaches the compiler through `-usepretex`, which `latexmk` does not fingerprint: it would compare source files, find none changed, and report the PDF up to date while the colors differ. The Makefile writes the name to `src/.theme` and forces a full run when it changes, so switching themes needs no `make -B`. See [7. Themes](#7-themes).
 
 ## 4.2. Cleaning up auxiliary files
 ```bash
@@ -215,9 +225,66 @@ The band sits inside the frame, and `\textheight` is fixed, so that 12.0pt comes
 
 A frame with no `\framesubtitle` prints nothing extra. The template guards the second line with `\ifx\insertframesubtitle\@empty`, so an unset subtitle leaves no line, no strut and no gap, and the band stays at its one-line 18.38pt.
 
-# 7. Colors
+# 7. Themes
 
-The deck uses Tokyo Night Day, a light palette. `src/conf/settings.tex` defines every color under the `% Tokyo Night (Day) palette` banner, with a `tn` prefix on each name.
+Every color decision lives in `src/conf/themes/`. One file is one theme, and the rest of the template never names a palette color: it paints with roles, so a theme can be swapped without touching `settings.tex`, `environments.tex` or a deck.
+
+| File | Style | Slide | Body text |
+| --- | --- | --- | --- |
+| `default.tex` | Tokyo Night Day | light `#E1E2E7` | black, 16.23:1 |
+| `tokyonight.tex` | Tokyo Night (Night) | dark `#1A1B26` | `#C0CAF5`, 10.59:1 |
+| `tokyonight-storm.tex` | Tokyo Night (Storm) | dark `#24283B` | `#C0CAF5`, 9.02:1 |
+| `tokyonight-moon.tex` | Tokyo Night (Moon) | dark `#222436` | `#C8D3F5`, 10.26:1 |
+
+`default` **is** Tokyo Night Day. It carries that name because it is what a deck gets when it asks for nothing.
+
+Pick one on the command line, or in the deck above its `\input` of `conf/settings.tex`:
+
+```sh
+make THEME=tokyonight
+```
+
+```tex
+\def\decktheme{tokyonight}
+```
+
+`settings.tex` declares `\decktheme` with `\providecommand`, so either wins over the default and neither needs an `\ifdefined`.
+
+## 7.1. The roles
+
+A theme defines 26 of them. `src/conf/themes/README.md` lists every one and what paints with it; the ones that shape a theme are:
+
+| Role | What it is |
+| --- | --- |
+| `thcanvas`, `think` | the slide and the text on it |
+| `thband`, `thonband` | a filled accent, and any text that sits on one |
+| `thaccent`, `thtrack`, `thlabel` | marks and rules, the progress bar track, block titles |
+| `thrail` and four grey steps | the header bar and the footer band |
+| `thalert`, `thexample`, `thinfo`, `thtip`, `thcaution`, `thwarn`, `thnotice` | `\alert`, example blocks and the callout kinds |
+| `thpaper`, `thpaperink`, `thsheet`, and two frames | the post-it and white blocks, which carry their own paper |
+
+A role a theme forgets is an undefined color at its first use, not a quiet fallback to the wrong one.
+
+## 7.2. A dark theme is not two swapped values
+
+Three roles had to be derived rather than mirrored when the dark styles were added, and each is a trap worth naming:
+
+- **`thonband` is not `thcanvas`.** The default theme fills a band with its deepest blue and puts the surface color on top. Night's blue is a light blue built for a dark ground, so its band is filled with the accent and the *slide* color goes on top: 6.79:1, against 4.14:1 for the obvious mirror of the default.
+- **The rails cannot come from the palette.** Night's own `bg_dark` sits 1.05:1 from its slide, so a rail filled with it is not a rail. Every theme keeps black rails and one neutral grey ramp, which also means the chrome of a deck does not change when its slide does.
+- **`thpaperink` stays dark everywhere.** The post-it and the white block carry their own paper. Map their text to `think` and a dark theme puts light text on yellow paper.
+
+Two things still do not follow a theme, because they are content:
+
+- **A title graphic carries its own colors.** `src/imgs/logo.eps` is black line art. It reads on the default theme's light slide and nearly disappears on the dark ones. `\usebeamercolor[fg]{titlegraphic}` sets the color of text around a graphic and cannot reach inside one.
+- **A figure that needs three tones of one hue** must build them, not name them. In the dark themes `thband` and `thaccent` are one color, so the demo's nested market-sizing rings and its two bar charts derive their steps from `thaccent!15!thcanvas` upward or use separate hues. See [10. The demo deck](#10-the-demo-deck).
+
+## 7.3. Adding a theme
+
+Copy the nearest file, change the palette, then re-derive every role and compute every ratio. Do not map role to role by name. Three floors apply: 4.5:1 for text, 3:1 for a mark or a frame, and none for a pair of surfaces, where the number is still written down so a difference stays visible.
+
+# 8. Colors
+
+The rest of this section is about the **default** theme, Tokyo Night Day, a light palette. `src/conf/themes/default.tex` holds its `\definecolor` block, with a `tn` prefix on each name, and maps it onto the roles below it. The reasoning is kept here in full because it is the theme a deck gets without asking, and because the arguments transfer: each one is a worked example of deriving a role rather than copying a value.
 
 Day is one of the four official styles of [folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim). The styles resolve from the file names in `lua/tokyonight/colors/`, which holds `day`, `moon`, `night` and `storm`.
 
@@ -235,33 +302,35 @@ EOF
 nvim -l /tmp/day.lua
 ```
 
-**Day is not a surface swap.** `day.lua` takes the Night palette and sends every entry through `Util.invert`, which flips the HSLuv lightness of each color and then lifts anything still under 40 by `day_brightness`. It then recomputes `bg_dark` and `bg_dark1` as blends of the result. So the text colors and the accents all differ from Storm and from Night. To move this template to another style, take the whole `\definecolor` block from that style's own table. Changing the four surfaces is not enough.
+**Day is not a surface swap.** `day.lua` takes the Night palette and sends every entry through `Util.invert`, which flips the HSLuv lightness of each color and then lifts anything still under 40 by `day_brightness`. It then recomputes `bg_dark` and `bg_dark1` as blends of the result. So the text colors and the accents all differ from Storm and from Night. That is why each style gets its own file in `src/conf/themes/` with its whole `\definecolor` block, rather than one file with four surfaces swapped. Storm is the one exception, and it earns it: diffing the two tables shows Storm and Night apart on eleven keys and every one is a surface, so `tokyonight-storm.tex` loads Night and overrides those.
 
-Three commands set the surface, and every other color reads against them:
+Three commands set the surface, and every other color reads against them. They name roles, so they are the same three lines in every theme:
 
 ```tex
-\setbeamercolor{background canvas}{bg=tnbg}
-\setbeamercolor{normal text}{fg=tnfg,bg=tnbg}
-\setbeamercolor{structure}{fg=tnblue}
+\setbeamercolor{background canvas}{bg=thcanvas}
+\setbeamercolor{normal text}{fg=think,bg=thcanvas}
+\setbeamercolor{structure}{fg=thaccent}
 ```
 
-| Role | Color | Value | On its ground |
+The table below reads role, then the palette color the default theme maps it to:
+
+| Role | Default theme | Value | On its ground |
 | --- | --- | --- | --- |
-| Slide background | `tnbg` | `#E1E2E7` | — |
-| Header and footer bands | `chromeblack` | `#000000` | 16.23:1 from the slide |
-| Body, table, box and list text | `inkblack` | `#000000` | 16.23:1 |
-| Figure axis labels | `ggrey700` | `#616161` | 4.79:1 |
-| Block titles, captions, box frames | `tnfg` | `#3760BF` | 4.52:1 |
-| Filled bands: frame title, title page, section page | `tnfg` | `#3760BF` | 4.52:1 for `tnbg` on it |
-| Accent: bullets, rules, progress bar | `tnblue` | `#2E7DE9` | 3.11:1 |
-| Current section in the header | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
-| Mini frames | `ggrey400` | `#BDBDBD` | 11.18:1 on the rails |
-| Dim section in the header | `ggrey500` | `#9E9E9E` | 7.84:1 on the rails |
-| Current slide number | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
-| Footer text | `ggrey600` | `#757575` | 4.56:1 on the rails |
-| Progress bar track | `tnfggutter` | `#A8AECB` | 1.69:1 on the slide |
-| `\alert` and alert blocks | `tnmagentatwo` | `#D20065` | 4.13:1 |
-| Example blocks | `tngreen` | `#587539` | 4.04:1 |
+| `thcanvas` Slide background | `tnbg` | `#E1E2E7` | — |
+| `thrail` Header and footer bands | `chromeblack` | `#000000` | 16.23:1 from the slide |
+| `think` Body, table, box and list text | `inkblack` | `#000000` | 16.23:1 |
+| `thmuted` Figure axis labels | `ggrey700` | `#616161` | 4.79:1 |
+| `thlabel` Block titles, captions, box frames | `tnfg` | `#3760BF` | 4.52:1 |
+| `thband` Filled bands: frame title, title page, section page | `tnfg` | `#3760BF` | 4.52:1 for `tnbg` on it |
+| `thaccent` Bullets, rules, progress bar | `tnblue` | `#2E7DE9` | 3.11:1 |
+| `thrailbright` Current section in the header | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
+| `thrailmid` Mini frames | `ggrey400` | `#BDBDBD` | 11.18:1 on the rails |
+| `thraildim` Dim section in the header | `ggrey500` | `#9E9E9E` | 7.84:1 on the rails |
+| `thrailbright` Current slide number | `ggrey300` | `#E0E0E0` | 15.91:1 on the rails |
+| `thrailtext` Footer text | `ggrey600` | `#757575` | 4.56:1 on the rails |
+| `thtrack` Progress bar track | `tnfggutter` | `#A8AECB` | 1.69:1 on the slide |
+| `thalert` `\alert` and alert blocks | `tnmagentatwo` | `#D20065` | 4.13:1 |
+| `thexample` Example blocks | `tngreen` | `#587539` | 4.04:1 |
 
 ## The black rails
 
@@ -319,9 +388,11 @@ The other three places that used to sit here were all in the chrome, and the bla
 Beamer picks its own colors for `\alert` and for the `alertblock` and `exampleblock` environments, and both were chosen for a white slide. `src/conf/settings.tex` repoints both:
 
 ```tex
-\setbeamercolor{alerted text}{fg=tnmagentatwo}
-\setbeamercolor{example text}{fg=tngreen}
+\setbeamercolor{alerted text}{fg=thalert}
+\setbeamercolor{example text}{fg=thexample}
 ```
+
+In the default theme those two roles are `tnmagentatwo` and `tngreen`.
 
 `tnmagentatwo` is the strongest Day color in the red family at 4.13:1, and no Day red reaches 4.5:1. Day's own `tnred` reaches only 3.01:1. An example block is not meant to shout, so it keeps the palette's own green at 4.04:1.
 
@@ -331,12 +402,12 @@ Note what these two numbers now mean. Against black running text at 16.23:1 they
 
 The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles. The `ggrey` ramp among them is the exception: it is live, because it paints the chrome. See [The chrome is grey](#the-chrome-is-grey-and-only-the-slide-is-blue).
 
-Two things do not follow the palette, because they are content and not theme:
+Two things do not follow the palette, because they are content and not theme. [7.2](#72-a-dark-theme-is-not-two-swapped-values) covers what they mean for a dark theme:
 
-- `src/imgs/logo.eps` is black line art, which suits the light slide. A light logo of your own would now be the one that disappears.
-- The post-it block and the white block carry their own paper color, not the slide's. Both set `coltext=inkblack` in `src/conf/environments.tex`, the same ink the slide uses, so a box reads in the same voice as the paragraph beside it. It reaches 18.21:1 on the post-it yellow and 21.0:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. They now take `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1, which is above the 3:1 an edge needs.
+- `src/imgs/logo.eps` is black line art, which suits the light slide. A light logo of your own would be the one that disappears here.
+- The post-it block and the white block carry their own paper color, not the slide's, so they take `thpaperink` rather than `think`. In the default theme the two are the same black, and it reaches 18.21:1 on the post-it yellow and 21.0:1 on white. Their frames moved too. On the black slide a white box was its own edge at 21.0:1, and `ggrey300` reached 15.91:1. Against `tnbg` those fall to 1.29:1 and 1.02:1, so both boxes lost their outline. `thpaperframe` and `thsheetframe` are `tnyellow` at 3.75:1 and `tnfgdark` at 3.57:1 here, and every theme holds them above the 3:1 an edge needs.
 
-# 8. Callouts
+# 9. Callouts
 
 The callout kinds of Markdown, as Obsidian writes them, are available as an environment. A note can move between a vault and a slide without being restyled.
 
@@ -354,17 +425,17 @@ The kind is the mandatory argument, because that is what `[!warning]` is: data, 
 
 | Kind | Aliases | Color | Default title |
 | --- | --- | --- | --- |
-| `note` | `info`, `todo` | `tnfg` | Note |
-| `abstract` | `summary`, `tldr` | `tncyan` | Abstract |
-| `tip` | `hint`, `important` | `tnbluefive` | Tip |
-| `success` | `check`, `done` | `tngreen` | Success |
-| `question` | `help`, `faq` | `tnyellow` | Question |
-| `warning` | `caution`, `attention` | `tnorange` | Warning |
-| `failure` | `fail`, `missing` | `tnmagentatwo` | Failure |
-| `danger` | `error` | `tnmagentatwo` | Danger |
-| `bug` | — | `tnmagentatwo` | Bug |
-| `example` | — | `tnpurple` | Example |
-| `quote` | `cite` | `ggrey700` | Quote |
+| `note` | `info`, `todo` | `thlabel` | Note |
+| `abstract` | `summary`, `tldr` | `thinfo` | Abstract |
+| `tip` | `hint`, `important` | `thtip` | Tip |
+| `success` | `check`, `done` | `thexample` | Success |
+| `question` | `help`, `faq` | `thcaution` | Question |
+| `warning` | `caution`, `attention` | `thwarn` | Warning |
+| `failure` | `fail`, `missing` | `thalert` | Failure |
+| `danger` | `error` | `thalert` | Danger |
+| `bug` | — | `thalert` | Bug |
+| `example` | — | `thnotice` | Example |
+| `quote` | `cite` | `thmuted` | Quote |
 
 `info` and `todo` share `note`'s blue, and `bug` shares the magenta of `danger`, which is how Obsidian groups them too.
 
@@ -378,22 +449,24 @@ An alias inherits both the color **and** the title of the kind it points at. `\b
 
 A callout is a thick colored left rule, a bold colored title, and body text in the slide's own ink on a wash of the kind color. There is no icon: Obsidian draws a Lucide glyph, and reaching those from XeLaTeX needs a font this template does not ship. A missing glyph in a deck is worse than no glyph, and the title already names the kind.
 
-The wash is 8% of the kind color in `tnbg`. Ink on it lands between 14.24:1 for the magenta kinds and 14.91:1 for `question`, against 16.23:1 on the bare slide. The wash costs about a point and a half, which is worth naming. What matters is that it stays far from the floor: the standard block was once filled with `tnbghighlight`, which took its text to 3.52:1 and made a box harder to read than the slide around it.
+The wash is 8% of the kind color mixed into `thcanvas`, so it follows the theme rather than being written down once. In the default theme the ink on it lands between 14.24:1 and 14.91:1, against 16.23:1 on the bare slide. The wash costs about a point and a half, which is worth naming. What matters is that it stays far from the floor: a box filled with `thhighlight` takes its text to 3.52:1 and is harder to read than the slide around it. The dark themes run 8.4:1 to 9.5:1 on the wash against 9:1 to 10.6:1 bare, so the cost there is about half a point.
 
-The titles are the weak point, and **none of them reaches 4.5:1 on its own wash**. They run from 3.35:1 for `warning` and 3.44:1 for `question` up to 4.35:1 for `quote`. They are bold, they are labels of two or three words rather than prose, and Day has no orange or yellow that climbs higher. If a room needs more, set `colbacktitle=tnbg` in the `callout/.style` block in `src/conf/environments.tex`: each title then sits on the bare slide and recovers its full on-slide ratio, from 3.69:1 to 4.79:1, at the cost of a box in two tones instead of one.
+The titles are the weak point, and how weak depends on the theme. In the default theme **none of them reaches 4.5:1 on its own wash**: they run from 3.35:1 for `warning` and 3.44:1 for `question` up to 4.35:1 for `quote`. They are bold, they are labels of two or three words rather than prose, and Day has no orange or yellow that climbs higher. The dark themes clear 4.5:1 on every kind but one, the `quote` title in Moon at 4.13:1.
+
+If a room needs more, set `colbacktitle=thcanvas` in the `callout/.style` block in `src/conf/environments.tex`: each title then sits on the bare slide and recovers its full on-slide ratio, which in the default theme runs from 3.69:1 to 4.79:1, at the cost of a box in two tones instead of one.
 
 ## Adding a kind
 
 Two lines in `src/conf/environments.tex`:
 
 ```tex
-\calloutkind{decision}{tnteal}{Decision}   % key, color, default title
+\calloutkind{decision}{thtip}{Decision}   % key, color, default title
 \calloutalias{call}{decision}              % an alias shares both
 ```
 
 `\calloutkind` stores the color and its wash under names the `callout/.style` block reaches by key alone, which is what keeps that style free of expansion tricks. Check the new color against the wash before you ship it; every ratio above was computed with the WCAG formula, not estimated.
 
-# 9. The demo deck
+# 10. The demo deck
 
 Everything below `\begin{document}` in `src/main.tex` is a demo, not part of the template. Delete it and write your own deck.
 
@@ -404,7 +477,7 @@ It is a fictional go-to-market plan for a product called Meridian Flow. The poin
 | Title | `\subtitle`, which sits under the title inside the band |
 | What we will cover | `\tableofcontents`, and the only content frame with no `\framesubtitle` |
 | Finance teams close the books by hand | `\framesubtitle`, `[<+->]` on `itemize`, `\uncover`, `block` and `alertblock` side by side |
-| The reachable market | TikZ drawn from the palette, `description`, `\pause`, `exampleblock` |
+| The reachable market | TikZ drawn from the roles, `description`, `\pause`, `exampleblock` |
 | Three segments | `booktabs` table with `\toprule`, `\midrule` and `\bottomrule`, `\alert` inside a block |
 | Meridian Flow closes the books | `[<+->]` on `enumerate`, `\only` swapping one block for another |
 | What we have that they do not | A wider `booktabs` table at `\small` |
@@ -422,5 +495,7 @@ Two constraints the demo keeps, and you should too:
 - **Four sections plus an appendix, with short names.** The header bar fits the section names on one line. `\section[short]{long}` puts the short form in the bar and the long form on the section page.
 - **A frame with a subtitle gets about one line less.** The band grows by 12.0pt, `\textheight` is fixed, so the body pays for it. Every content frame carries a subtitle except the table of contents, which the contents list already fills.
 - **A subtitle should say what backs the title.** The titles in the demo deck are claims, and each subtitle gives the source, the sample or the scope behind the claim: `11 accounts, July to October 2026`, `List price, before any discount`, `Plan for FY27, not actuals`. A subtitle that only restates the title is worth 12.0pt less than the space it takes.
+
+- **A figure cannot name three roles and expect three tones.** `thband` and `thaccent` are one color in the dark themes. The nested market-sizing rings build their ladder from `thaccent!15!thcanvas` and `thaccent!35!thcanvas` up to `thband`, whose labels clear 4.5:1 in every theme, from 4.70:1 in Storm to 13.87:1 in the default. The timeline and the bar chart use separate hues instead, and no label sits inside a bar in the bar chart.
 
 The demo uses `booktabs` and nothing else beyond what the template already loads. `booktabs` is in `texlive-latex-recommended`, which the `texlive` package in `Dockerfile.base` pulls in. `pgfplots` and `siunitx` are deliberately not used, because they are not in that set: the two charts are drawn with plain TikZ instead.

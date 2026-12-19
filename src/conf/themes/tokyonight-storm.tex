@@ -1,0 +1,38 @@
+% !TEX encoding = UTF-8 Unicode
+% !TEX TS-program = xelatex
+% !TEX root = ../../main.tex
+%
+% Tokyo Night, the Storm style.
+%
+% Storm is Night with lighter surfaces and nothing else. Diffing the two tables that
+% `nvim -l` prints shows eleven keys apart, and every one of them is a surface: bg, bg_dark,
+% bg_dark1, bg_float, bg_popup, bg_sidebar, bg_statusline, bg_visual, black, border and
+% border_highlight. Not one accent and not one text colour moves.
+%
+% So this file loads Night and overrides the surfaces, rather than repeating thirty values
+% that are already written down one file away. A second copy would be a second place for them
+% to drift.
+\input{\rootpath/conf/themes/tokyonight.tex}
+
+\definecolor{tnbg}{HTML}{24283B}
+\definecolor{tnbgdark}{HTML}{1F2335}
+\definecolor{tnbgdarkone}{HTML}{1B1E2D}
+
+% Every role that touches the slide has to be set again: \colorlet copies a value, so the ones
+% Night already resolved still hold Night's bg.
+%
+%   body text            tnfg on tnbg             9.02:1
+%   muted text           tnfgdark on tnbg         6.90:1
+%   frame title on band  tnbg on tnblue           5.78:1
+%   markers and rules    tnblue on tnbg           5.78:1
+%   alerted text         tnred on tnbg            5.51:1
+%   example text         tngreen on tnbg          7.97:1
+%   post-it frame        tnyellow on tnbg         7.28:1
+%   white block frame    tndarkfive on tnbg       3.49:1
+%
+% The lighter slide costs about a point and a half everywhere, and every role still clears its
+% floor. tnbghighlight is #292E42 in both styles, which on this slide is 1.08:1 rather than
+% Night's 1.27:1, so a highlighted surface is nearly invisible here. The chrome is untouched:
+% it is black and Material grey in every theme.
+\colorlet{thcanvas}{tnbg}
+\colorlet{thonband}{tnbg}

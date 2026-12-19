@@ -1,0 +1,130 @@
+% !TEX encoding = UTF-8 Unicode
+% !TEX TS-program = xelatex
+% !TEX root = ../../main.tex
+%
+% Tokyo Night, the Night style: a dark slide between two black rails.
+%
+% Read out of the installed folke/tokyonight.nvim at commit cdc07ac of 2026-03-24, with
+% `nvim -l` over the table that lua/tokyonight/colors/init.lua returns for style = "night".
+% Night is the style the theme is named after, so a deck that asks for "tokyonight" gets it.
+%
+% A dark slide is not the default theme with two colours swapped. It moves which half of the
+% palette can do which job, and three roles had to be derived rather than mirrored:
+%
+%   The band. Day fills it with its deepest blue and sets the surface colour on top. Night's
+%   blue is a light blue built for a dark ground, so the band is filled with the accent itself
+%   and the slide colour goes on top. That reaches 6.79:1, where filling with blue0 and
+%   setting fg on it reaches only 4.14:1.
+%
+%   The rails. Night's own bg_dark is #16161E and sits 1.05:1 from the slide, so a rail filled
+%   from the palette would not read as a rail at all. They stay black, which is 1.23:1 from
+%   the slide: still a quiet edge, but the chrome text keeps the full ratios it has in every
+%   other theme, and the deck keeps one chrome across all four styles.
+%
+%   The white block's frame. dark3 at #545C7E reaches 2.61:1 on this slide, under the 3:1 a
+%   frame needs. dark5 reaches 4.10:1 and is the one taken.
+
+% ---
+% The palette
+% ---
+% Surfaces
+\definecolor{tnbg}{HTML}{1A1B26}
+\definecolor{tnbgdark}{HTML}{16161E}
+\definecolor{tnbgdarkone}{HTML}{0C0E14}
+\definecolor{tnbghighlight}{HTML}{292E42}
+
+% Text
+\definecolor{tnfg}{HTML}{C0CAF5}
+\definecolor{tnfgdark}{HTML}{A9B1D6}
+\definecolor{tnfggutter}{HTML}{3B4261}
+\definecolor{tncomment}{HTML}{565F89}
+\definecolor{tndarkthree}{HTML}{545C7E}
+\definecolor{tndarkfive}{HTML}{737AA2}
+\definecolor{tnterminalblack}{HTML}{414868}
+
+% Accents
+\definecolor{tnblue}{HTML}{7AA2F7}
+\definecolor{tnbluezero}{HTML}{3D59A1}
+\definecolor{tnblueone}{HTML}{2AC3DE}
+\definecolor{tnbluetwo}{HTML}{0DB9D7}
+\definecolor{tnbluefive}{HTML}{89DDFF}
+\definecolor{tnbluesix}{HTML}{B4F9F8}
+\definecolor{tnblueseven}{HTML}{394B70}
+\definecolor{tncyan}{HTML}{7DCFFF}
+\definecolor{tngreen}{HTML}{9ECE6A}
+\definecolor{tngreenone}{HTML}{73DACA}
+\definecolor{tngreentwo}{HTML}{41A6B5}
+\definecolor{tnteal}{HTML}{1ABC9C}
+\definecolor{tnmagenta}{HTML}{BB9AF7}
+\definecolor{tnmagentatwo}{HTML}{FF007C}
+\definecolor{tnpurple}{HTML}{9D7CD8}
+\definecolor{tnorange}{HTML}{FF9E64}
+\definecolor{tnyellow}{HTML}{E0AF68}
+\definecolor{tnred}{HTML}{F7768E}
+\definecolor{tnredone}{HTML}{DB4B4B}
+
+\definecolor{chromeblack}{HTML}{000000}
+\definecolor{inkblack}{HTML}{000000}
+
+% ---
+% The roles
+% ---
+%   body text            tnfg on tnbg            10.59:1
+%   muted text           tnfgdark on tnbg         8.10:1
+%   frame title on band  tnbg on tnblue           6.79:1
+%   markers and rules    tnblue on tnbg           6.79:1
+%   block title          tnblue on tnbg           6.79:1
+%   alerted text         tnred on tnbg            6.46:1
+%   example text         tngreen on tnbg          9.35:1
+%   active section       ggrey300 on chromeblack 15.91:1
+%   mini frames          ggrey400 on chromeblack 11.18:1
+%   dim section          ggrey500 on chromeblack  7.84:1
+%   footer text          ggrey600 on chromeblack  4.56:1
+%   post-it ink          inkblack on postitcolor 18.21:1
+%   post-it frame        tnyellow on tnbg         8.55:1
+%   white block frame    tndarkfive on tnbg       4.10:1
+%
+% Every role clears its floor here, which the default theme cannot say: Day's \alert and
+% exampleblock sit at 4.13:1 and 4.04:1. The callout titles are the sharpest difference. On
+% Day none of them reaches 4.5:1 on its own wash; here the lowest is the example callout at
+% 4.62:1 and the highest is the abstract at 8.50:1.
+
+\colorlet{thcanvas}{tnbg}
+\colorlet{think}{tnfg}
+\colorlet{thmuted}{tnfgdark}
+\colorlet{thhighlight}{tnbghighlight}
+
+% The slide colour sits on the band, which is the opposite of the default theme. Copying that
+% file's line here would put a light blue on a light blue.
+\colorlet{thband}{tnblue}
+\colorlet{thonband}{tnbg}
+
+\colorlet{thaccent}{tnblue}
+\colorlet{thtrack}{tnfggutter}
+\colorlet{thlabel}{tnblue}
+
+% The chrome is the same black rail and the same Material greys as the default theme, so the
+% header and the footer of a deck do not change when its slide does.
+\colorlet{thrail}{chromeblack}
+\colorlet{thrailbright}{ggrey300}
+\colorlet{thrailmid}{ggrey400}
+\colorlet{thraildim}{ggrey500}
+\colorlet{thrailtext}{ggrey600}
+
+% tip takes teal rather than blue5. In the dark styles blue5 is #89DDFF and cyan is #7DCFFF,
+% which are within a hair of each other, so a tip and an abstract would be the same callout.
+\colorlet{thalert}{tnred}
+\colorlet{thexample}{tngreen}
+\colorlet{thinfo}{tncyan}
+\colorlet{thtip}{tnteal}
+\colorlet{thcaution}{tnyellow}
+\colorlet{thwarn}{tnorange}
+\colorlet{thnotice}{tnpurple}
+
+% The post-it and the white block keep their own paper and their own dark ink in every theme.
+% A blanket swap to the slide's ink would put light text on yellow paper.
+\colorlet{thpaper}{postitcolor}
+\colorlet{thpaperink}{inkblack}
+\colorlet{thpaperframe}{tnyellow}
+\colorlet{thsheet}{white}
+\colorlet{thsheetframe}{tndarkfive}

@@ -28,8 +28,10 @@ A Presentation Template for XeLaTeX
 
 ```
 .
+├── .github
+│   └── workflows
+│       └── ci.yml
 ├── CITATION.cff
-├── CITATION.cff-e
 ├── Dockerfile
 ├── Dockerfile.base
 ├── LICENSE
@@ -60,6 +62,8 @@ A Presentation Template for XeLaTeX
 │   │   └── OFL.txt
 │   ├── imgs
 │   │   └── logo.eps
+│   ├── .theme                  <- Generated: the theme of the last build, see section 4.1
+│   ├── main.pdf                <- The demo deck, built with the default theme
 │   └── main.tex
 └── tex.beamer.code-workspace
 ```
@@ -140,11 +144,11 @@ band gives each item one third of the slide width.
 
 ## 6.3. Changing the layout
 
-The `headline` and `footline` templates sit under the `% Headline` and `% Footline` banners in `src/conf/settings.tex`. `chromeblack` paints both bars. `tnblue` fills the progress bar and `tnfggutter` paints its track; the bar sits on the slide, above the black band, so it is the one part of the chrome that still reads against `tnbg`.
+The `headline` and `footline` templates sit under the `% Headline` and `% Footline` banners in `src/conf/settings.tex`. They name roles, not palette colors: `thrail` paints both bars, `thaccent` fills the progress bar and `thtrack` paints its track. The bar sits on the slide, above the black band, so it is the one part of the chrome that reads against `thcanvas`. The default theme maps those to `chromeblack`, `tnblue`, `tnfggutter` and `tnbg`.
 
 The header bar centers its contents with the `ht` and `dp` keys of its `beamercolorbox`. Their
 sum sets the height of the bar. Change one and change the other by the same amount, or the
-title page and the section pages move too. Those pages draw a `tnfg` band down to `\headheight`.
+title page and the section pages move too. Those pages draw a `thband` band down to `\headheight`.
 
 The `frametitle` template sits under the `% Frametitle` banner in the same file. Its `sep` key
 sets the padding on all four sides at once. It therefore sets the height of the blue band and
@@ -375,13 +379,13 @@ Day is a low-contrast palette. Its foreground on its background reaches 4.52:1, 
 
 The deck still carries two blues, but both are labels rather than text. `tnfg` is Day's deep foreground blue; it fills every band and marks out every box, because the surface color on it reaches 4.52:1. `tnblue` is Day's mid accent and paints the item markers, the rules and the progress bar, where it reaches 3.11:1 against the slide. That clears the 3:1 a mark or a rule needs, but not the 4.5:1 text needs, so **`tnblue` never carries a line of text**. Keep that rule when you add a band of your own.
 
-`beamercolorthemedefault.sty` hands `structure` down to four colors that do set text: `block title`, `caption name`, `titlelike` and `abstract title`, and the table of contents entries take it as well. `frametitle` gets its own color from `titlelike`. The other four are given `tnfg` in `src/conf/settings.tex`, so no line of text in a deck is left running at 3.11:1.
+`beamercolorthemedefault.sty` hands `structure` down to four colors that do set text: `block title`, `caption name`, `titlelike` and `abstract title`. `frametitle` takes its own color from `titlelike`, so `src/conf/settings.tex` gives the other three `thlabel`, which every theme holds at 4.5:1 or better and which the default theme maps to `tnfg` at 4.52:1. The table of contents entries are not left on the accent either: they are read rather than labelled, so they take `think`. No line of text in a deck is left running at 3.11:1.
 
-One place is left that cannot reach 4.5:1. `src/conf/settings.tex` names the number and the escape hatch there, rather than hiding it:
+One place in the default theme cannot reach 4.5:1. `src/conf/settings.tex` names the number and the escape hatch there, rather than hiding it:
 
 | Place | Ratio | Why it stays |
 | --- | --- | --- |
-| Digit in an enumerate marker | 3.11:1 | It sits on `tnblue` so that every marker in a deck stays on one blue. Move the `bg` of `enumerate item` and `item projected` to `tnfg` to lift it to 4.52:1, at the cost of an enumerate marker that no longer matches the itemize one. The `fg` must stay `tnbg`, or the digit and its box become the same color. |
+| Digit in an enumerate marker | 3.11:1 | The `[square]` marker fills its box with `item projected`, so the digit takes `thonband` on a box of `thaccent`. It stays on the accent so that every marker in a deck is one color. Move both `bg` keys to `thband` to lift it to 4.52:1, at the cost of an enumerate marker that no longer matches the itemize one. The dark themes do not need it: the digit reaches 5.78:1 or better there. |
 
 The other three places that used to sit here were all in the chrome, and the black rails fixed them. See [The black rails](#the-black-rails).
 
@@ -400,7 +404,7 @@ Note what these two numbers now mean. Against black running text at 16.23:1 they
 
 `block title alerted` and `block title example` inherit from those two, so the block titles follow. No block title in this template carries a filled background, so an alert title can never land on a band.
 
-The Material colors that earlier versions of this template used stay defined above the Tokyo Night block, so a deck that names `gblue700` or `gred500` still compiles. The `ggrey` ramp among them is the exception: it is live, because it paints the chrome. See [The chrome is grey](#the-chrome-is-grey-and-only-the-slide-is-blue).
+The Material colors that earlier versions of this template used stay defined in `src/conf/settings.tex`, above the theme loader and outside every theme, so a deck that names `gblue700` or `gred500` still compiles. The `ggrey` ramp among them is the exception: it is live, because every theme paints its chrome from it. See [The chrome is grey](#the-chrome-is-grey-and-only-the-slide-is-blue).
 
 Two things do not follow the palette, because they are content and not theme. [7.2](#72-a-dark-theme-is-not-two-swapped-values) covers what they mean for a dark theme:
 
